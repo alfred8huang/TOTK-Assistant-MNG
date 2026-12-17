@@ -118,6 +118,7 @@ private final class NS2OverlayState: ObservableObject {
     @Published var cheatWishExpanded = false
     @Published var cheatWishPillHovering = false
     @Published var cheatWishTab: NS2CheatWishTab = .cheats
+    @Published var cheatWishRailOnRight = false
 }
 
 // MARK: - 液态玻璃辅助修饰器（macOS 26+ 原生 + ultraThinMaterial 回退）
@@ -379,79 +380,16 @@ private struct NS2CheatWishOverlayRootView: View {
     private var expandedWindow: some View {
         let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
 
-        return VStack(spacing: 0) {
-            // 顶部拖拽栏 + 液态玻璃「金手指 / 许愿台 / 蓝图」三页签切换（≥ 44pt 触控热区）+ 关闭按钮
+        let contentCard = VStack(spacing: 0) {
+            // 顶部细长拖拽抓手（与侧边 Duo 栏一样均可自由拖动）
             ZStack {
                 NS2PanelDragHandle(onDragDelta: onDragDelta, onDragEnd: onDragEnd)
-
-                VStack(spacing: 5) {
-                    Capsule()
-                        .fill(Color.white.opacity(0.34))
-                        .frame(width: 36, height: 4)
-                        .padding(.top, 7)
-
-                    HStack(spacing: 8) {
-                        HStack(spacing: 3) {
-                            ForEach(NS2CheatWishTab.allCases) { tab in
-                                let selected = state.cheatWishTab == tab
-                                Button {
-                                    withAnimation(.spring(response: 0.26, dampingFraction: 0.84)) {
-                                        state.cheatWishTab = tab
-                                    }
-                                    if tab == .wish {
-                                        model.loadWishCatalogIfNeeded()
-                                    }
-                                    model.refresh()
-                                } label: {
-                                    HStack(spacing: 5) {
-                                        Image(systemName: tab.symbol)
-                                            .font(.system(size: 13, weight: .semibold))
-                                        Text(tab.title)
-                                            .font(.system(size: 13, weight: selected ? .bold : .semibold))
-                                            .lineLimit(1)
-                                    }
-                                    .foregroundColor(selected ? Color.white : TOTKPalette.textPrimary.opacity(0.86))
-                                    .padding(.horizontal, 13)
-                                    .frame(minHeight: 44)
-                                    .background(
-                                        Capsule().fill(
-                                            selected ? tab.accentColor.opacity(0.28) : Color.clear
-                                        )
-                                    )
-                                    .overlay(
-                                        Capsule().strokeBorder(
-                                            selected ? tab.accentColor.opacity(0.68) : Color.clear,
-                                            lineWidth: 0.9
-                                        )
-                                    )
-                                    .contentShape(Capsule())
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                        .padding(3)
-                        .totkGlassControl(Capsule(), tint: Color.white.opacity(0.06), interactive: true)
-
-                        Spacer(minLength: 4)
-
-                        Button(action: onCollapse) {
-                            Image(systemName: "xmark")
-                                .font(.system(size: 12.5, weight: .bold))
-                                .foregroundColor(TOTKPalette.textPrimary.opacity(0.92))
-                                .frame(width: 34, height: 34)
-                                .totkGlassControl(Circle(), tint: Color.white.opacity(0.08))
-                                .frame(width: 44, height: 44)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .help("收起「金手指 · 许愿 · 蓝图」浮窗 (Esc)")
-                    }
-                    .padding(.leading, 12)
-                    .padding(.trailing, 6)
-                    .padding(.bottom, 5)
-                }
+                Capsule()
+                    .fill(Color.white.opacity(0.32))
+                    .frame(width: 36, height: 4)
+                    .allowsHitTesting(false)
             }
-            .frame(height: 68)
+            .frame(height: 18)
 
             if let notice = model.notice, state.cheatWishTab != .blueprints {
                 HStack(spacing: 6) {
@@ -468,9 +406,6 @@ private struct NS2CheatWishOverlayRootView: View {
                 .padding(.vertical, 6)
                 .background(TOTKPalette.purahBlue.opacity(0.16))
             }
-
-            Divider()
-                .overlay(Color.white.opacity(0.12))
 
             Group {
                 switch state.cheatWishTab {
@@ -490,7 +425,109 @@ private struct NS2CheatWishOverlayRootView: View {
         )
         .clipShape(shape)
         .shadow(color: Color.black.opacity(0.36), radius: 22, x: 0, y: 10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+        return HStack(spacing: 8) {
+            if !state.cheatWishRailOnRight {
+                cheatWishDuoRail
+            }
+            contentCard
+            if state.cheatWishRailOnRight {
+                cheatWishDuoRail
+            }
+        }
         .padding(8)
+        .animation(.spring(response: 0.28, dampingFraction: 0.86), value: state.cheatWishRailOnRight)
+    }
+
+    // Duo 风格 56pt 竖向液态玻璃侧边栏（拖到左半屏自动贴左，拖到右半屏自动贴右）
+    private var cheatWishDuoRail: some View {
+        ZStack {
+            NS2PanelDragHandle(onDragDelta: onDragDelta, onDragEnd: onDragEnd)
+
+            VStack(spacing: 10) {
+                // 上段：收起按钮
+                VStack(spacing: 6) {
+                    Button(action: onCollapse) {
+                        Image(systemName: state.cheatWishRailOnRight ? "chevron.right" : "chevron.left")
+                            .font(.system(size: 15.5, weight: .semibold))
+                            .foregroundColor(TOTKPalette.textPrimary)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .help("收起「金手指 · 许愿 · 蓝图」浮窗 (Esc)")
+                }
+                .padding(.vertical, 6)
+                .padding(.horizontal, 4)
+                .totkGlassControl(
+                    Capsule(),
+                    tint: Color(red: 0.04, green: 0.09, blue: 0.14).opacity(0.22),
+                    interactive: true
+                )
+
+                // 中段：触控/鼠标拖拽抓手
+                Spacer(minLength: 6)
+                Capsule()
+                    .fill(Color.white.opacity(0.32))
+                    .frame(width: 4, height: 30)
+                    .allowsHitTesting(false)
+                Spacer(minLength: 6)
+
+                // 下段（拇指区）：金手指 / 许愿台 / 蓝图 竖向页签切换
+                VStack(spacing: 6) {
+                    ForEach(NS2CheatWishTab.allCases) { tab in
+                        let selected = state.cheatWishTab == tab
+                        Button {
+                            withAnimation(.spring(response: 0.26, dampingFraction: 0.84)) {
+                                state.cheatWishTab = tab
+                            }
+                            if tab == .wish {
+                                model.loadWishCatalogIfNeeded()
+                            }
+                            model.refresh()
+                        } label: {
+                            VStack(spacing: 2) {
+                                Image(systemName: tab.symbol)
+                                    .font(.system(size: 15, weight: .semibold))
+                                Text(tab.title)
+                                    .font(.system(size: 9.5, weight: selected ? .bold : .medium))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
+                            }
+                            .foregroundColor(selected ? Color.white : TOTKPalette.textPrimary.opacity(0.86))
+                            .frame(width: 46, height: 48)
+                            .background(
+                                RoundedRectangle(cornerRadius: 16, style: .continuous).fill(
+                                    selected ? tab.accentColor.opacity(0.30) : Color.clear
+                                )
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(
+                                    selected ? tab.accentColor.opacity(0.72) : Color.clear,
+                                    lineWidth: 0.95
+                                )
+                            )
+                            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .help(tab.title)
+                    }
+                }
+                .padding(.vertical, 6)
+                .padding(.horizontal, 4)
+                .totkGlassControl(
+                    Capsule(),
+                    tint: Color(red: 0.04, green: 0.09, blue: 0.14).opacity(0.22),
+                    interactive: true
+                )
+            }
+            .totkGlassGroup(spacing: 8)
+            .padding(.vertical, 4)
+        }
+        .frame(width: 56)
+        .frame(maxHeight: .infinity)
+        .shadow(color: Color.black.opacity(0.26), radius: 14, x: 0, y: 6)
     }
 }
 
@@ -1020,7 +1057,7 @@ final class NS2FloatingOverlayController {
     private let miniRadarSize = NSSize(width: 256, height: 256)
     private let radarHandleSize = NSSize(width: 146, height: 62)
     private let cheatWishPillSize = NSSize(width: 172, height: 58)
-    private let cheatWishWindowSize = NSSize(width: 500, height: 660)
+    private let cheatWishWindowSize = NSSize(width: 544, height: 660)
     private let compactMapSize = NSSize(width: 520, height: 700)
     private var savedCompactOrigin: NSPoint? = nil
 
@@ -1239,8 +1276,8 @@ final class NS2FloatingOverlayController {
         }
     }
 
-    private func showAllActivePanels() {
-        guard !isVisible else { return }
+    private func showAllActivePanels(forceReorder: Bool = false) {
+        guard !isVisible || forceReorder || !panel.isVisible || !cheatWishPanel.isVisible else { return }
         isVisible = true
         panel.orderFrontRegardless()
         if mapMode == .miniRadar {
@@ -1250,6 +1287,11 @@ final class NS2FloatingOverlayController {
         for mod in overlayState.openModules {
             modulePanels[mod]?.orderFrontRegardless()
         }
+    }
+
+    func refreshOverlayOrder() {
+        guard userEnabled, model.gameRunning else { return }
+        showAllActivePanels(forceReorder: true)
     }
 
     private func hideAllPanels() {
@@ -1285,9 +1327,19 @@ final class NS2FloatingOverlayController {
         }
         cheatWishPillDrag.isHidden = true
         cheatWishPanel.setFrame(restoredCheatWishWindowFrame(), display: true)
+        syncCheatWishRailEdge()
         overlayState.cheatWishExpanded = true
         if isVisible {
             cheatWishPanel.makeKeyAndOrderFront(nil)
+        }
+    }
+
+    private func syncCheatWishRailEdge() {
+        guard isCheatWishExpanded else { return }
+        let vf = activeVisibleFrame(for: cheatWishPanel)
+        let onRight = cheatWishPanel.frame.midX >= vf.midX
+        if overlayState.cheatWishRailOnRight != onRight {
+            overlayState.cheatWishRailOnRight = onRight
         }
     }
 
@@ -1538,6 +1590,7 @@ final class NS2FloatingOverlayController {
         let vf = activeVisibleFrame(for: cheatWishPanel)
         let next = clampOrigin(NSPoint(x: cheatWishPanel.frame.origin.x + dx, y: cheatWishPanel.frame.origin.y + dy), size: cheatWishPanel.frame.size, in: vf)
         cheatWishPanel.setFrameOrigin(next)
+        syncCheatWishRailEdge()
     }
 
     private func dragModulePanel(_ module: NS2FloatingModule, dx: CGFloat, dy: CGFloat) {

@@ -144,7 +144,7 @@ enum HostControls {
 }
 
 
-final class NS2Assistant: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavigationDelegate {
+final class NS2Assistant: NSObject, NSApplicationDelegate, NSWindowDelegate, WKScriptMessageHandler, WKNavigationDelegate {
     static weak var shared: NS2Assistant?
     let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1220, height: 800),
                           styleMask: [.titled, .closable, .resizable, .miniaturizable, .fullSizeContentView], backing: .buffered, defer: false)
@@ -316,9 +316,6 @@ final class NS2Assistant: NSObject, NSApplicationDelegate, WKScriptMessageHandle
 
     private var statusItem: NSStatusItem?
     @objc func reopen() {
-        if NSApp.activationPolicy() != .regular {
-            NSApp.setActivationPolicy(.regular)
-        }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
     }
@@ -326,9 +323,10 @@ final class NS2Assistant: NSObject, NSApplicationDelegate, WKScriptMessageHandle
         home?.setStarting(false)
         showHome()
         window.orderOut(nil)
-        if NSApp.activationPolicy() != .accessory {
-            NSApp.setActivationPolicy(.accessory)
-        }
+        floatingOverlay?.refreshOverlayOrder()
+    }
+    func windowWillClose(_ notification: Notification) {
+        floatingOverlay?.refreshOverlayOrder()
     }
     func applicationShouldHandleReopen(_ sender:NSApplication, hasVisibleWindows flag:Bool) -> Bool {
         reopen(); return true
@@ -460,6 +458,7 @@ final class NS2Assistant: NSObject, NSApplicationDelegate, WKScriptMessageHandle
         NS2Assistant.shared = self
         NS2Restore.shared.start()
         installMenu()
+        window.delegate = self
         window.title = "王国之泪 NS2 · 冒险助手"
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
