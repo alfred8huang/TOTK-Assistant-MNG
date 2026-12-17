@@ -316,8 +316,19 @@ final class NS2Assistant: NSObject, NSApplicationDelegate, WKScriptMessageHandle
 
     private var statusItem: NSStatusItem?
     @objc func reopen() {
+        if NSApp.activationPolicy() != .regular {
+            NSApp.setActivationPolicy(.regular)
+        }
         window.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps:true)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+    func closeLauncherWindow() {
+        home?.setStarting(false)
+        showHome()
+        window.orderOut(nil)
+        if NSApp.activationPolicy() != .accessory {
+            NSApp.setActivationPolicy(.accessory)
+        }
     }
     func applicationShouldHandleReopen(_ sender:NSApplication, hasVisibleWindows flag:Bool) -> Bool {
         reopen(); return true
@@ -351,17 +362,15 @@ final class NS2Assistant: NSObject, NSApplicationDelegate, WKScriptMessageHandle
         config.environment = HostControls.environment()
         home?.setStarting(true)
         home?.showNotice("正在启动王国之泪 NS2…", duration: 3)
+        closeLauncherWindow()
         NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: config) { [weak self] _, error in
             DispatchQueue.main.async {
                 if let error {
+                    self?.reopen()
                     self?.home?.setStarting(false)
                     NSApp.presentError(error)
                 } else {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
-                        self?.home?.setStarting(false)
-                        self?.showHome()
-                        self?.window.orderOut(nil)
-                    }
+                    self?.closeLauncherWindow()
                 }
             }
         }
@@ -472,6 +481,9 @@ final class NS2Assistant: NSObject, NSApplicationDelegate, WKScriptMessageHandle
             onLaunch: { [weak self] in self?.launchGame() },
             onOpenWeb: { [weak self] p in self?.nativeOpen(p) }
         )
+        overlay.onGameStarted = { [weak self] in
+            self?.closeLauncherWindow()
+        }
         floatingOverlay = overlay
 
         window.contentView = container

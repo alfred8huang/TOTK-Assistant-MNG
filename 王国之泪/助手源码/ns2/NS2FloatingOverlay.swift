@@ -207,33 +207,65 @@ private extension View {
     }
 }
 
-// MARK: - 原生 AppKit 窗口拖拽句柄（零抖动 X/Y 自由拖动）
+// MARK: - 原生 AppKit 窗口拖拽句柄（非激活窗口首击即拖 + 同步事件追踪，零抖动 X/Y 自由拖动）
 private final class NS2DragHandleNSView: NSView {
     var onDragDelta: ((CGFloat, CGFloat) -> Void)?
     var onDragEnd: (() -> Void)?
     var onDragStateChange: ((Bool) -> Void)?
-    private var lastMouse: NSPoint = .zero
-    private var dragging = false
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        wantsLayer = true
+        layer?.backgroundColor = NSColor.white.withAlphaComponent(0.001).cgColor
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        wantsLayer = true
+        layer?.backgroundColor = NSColor.white.withAlphaComponent(0.001).cgColor
+    }
+
+    override var mouseDownCanMoveWindow: Bool { false }
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: .openHand)
+    }
 
     override func mouseDown(with event: NSEvent) {
-        lastMouse = NSEvent.mouseLocation
-        dragging = true
+        guard let win = self.window else { return }
+        var lastMouse = NSEvent.mouseLocation
         onDragStateChange?(true)
-    }
-
-    override func mouseDragged(with event: NSEvent) {
-        guard dragging else { return }
-        let now = NSEvent.mouseLocation
-        let dx = now.x - lastMouse.x
-        let dy = now.y - lastMouse.y
-        lastMouse = now
-        onDragDelta?(dx, dy)
-    }
-
-    override func mouseUp(with event: NSEvent) {
-        if dragging {
-            dragging = false
-            onDragStateChange?(false)
+        NSCursor.closedHand.push()
+        var finished = false
+        win.trackEvents(
+            matching: [.leftMouseDragged, .leftMouseUp],
+            timeout: NSEvent.foreverDuration,
+            mode: .eventTracking
+        ) { [weak self] ev, stop in
+            guard let ev else {
+                stop.pointee = true
+                return
+            }
+            switch ev.type {
+            case .leftMouseDragged:
+                let now = NSEvent.mouseLocation
+                let dx = now.x - lastMouse.x
+                let dy = now.y - lastMouse.y
+                lastMouse = now
+                if dx != 0 || dy != 0 {
+                    self?.onDragDelta?(dx, dy)
+                }
+            case .leftMouseUp:
+                finished = true
+                stop.pointee = true
+            default:
+                break
+            }
+        }
+        NSCursor.pop()
+        onDragStateChange?(false)
+        if finished {
             onDragEnd?()
         }
     }
@@ -341,7 +373,6 @@ private struct NS2CheatWishOverlayRootView: View {
         } else {
             NS2CheatWishPillView(model: model, state: state)
                 .padding(6)
-                .onTapGesture { onExpand() }
         }
     }
 
@@ -539,7 +570,6 @@ private struct NS2MapOverlayRootView: View {
         if state.mapMode == .pill {
             NS2FloatingPillView(model: model, state: state)
                 .padding(6)
-                .onTapGesture { onExpandToRadar() }
         } else {
             let isRadar = (state.mapMode == .miniRadar)
             mapStage(isRadar: isRadar)
@@ -870,35 +900,77 @@ private struct NS2ModulePanelRootView: View {
     }
 }
 
-// MARK: - 悬浮胶囊 X/Y 自由拖动视图
+// MARK: - 悬浮胶囊 X/Y 自由拖动视图（WindowServer 实体命中 + 首击即拖 + 同步事件循环，游戏全屏前台下稳定拖动与点击）
 private final class NS2PillDragView: NSView {
     var onClick: (() -> Void)?
     var onDragDelta: ((CGFloat, CGFloat) -> Void)?
     var onDragEnd: (() -> Void)?
-    private var startMouse: NSPoint = .zero
-    private var lastMouse: NSPoint = .zero
-    private var moved = false
+
+    override init(frame frameRect: NSRect) {
+        super.init(frame: frameRect)
+        wantsLayer = true
+        layer?.backgroundColor = NSColor.white.withAlphaComponent(0.001).cgColor
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        wantsLayer = true
+        layer?.backgroundColor = NSColor.white.withAlphaComponent(0.001).cgColor
+    }
+
+    override var mouseDownCanMoveWindow: Bool { false }
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        guard !isHidden, alphaValue > 0 else { return nil }
+        let local = convert(point, from: superview)
+        return bounds.contains(local) ? self : nil
+    }
+
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: .openHand)
+    }
 
     override func mouseDown(with event: NSEvent) {
-        startMouse = NSEvent.mouseLocation
-        lastMouse = startMouse
-        moved = false
-    }
-
-    override func mouseDragged(with event: NSEvent) {
-        let now = NSEvent.mouseLocation
-        if hypot(now.x - startMouse.x, now.y - startMouse.y) > 3.5 {
-            moved = true
+        guard let win = self.window else { return }
+        let startMouse = NSEvent.mouseLocation
+        var lastMouse = startMouse
+        var moved = false
+        var cursorPushed = false
+        win.trackEvents(
+            matching: [.leftMouseDragged, .leftMouseUp],
+            timeout: NSEvent.foreverDuration,
+            mode: .eventTracking
+        ) { [weak self] ev, stop in
+            guard let ev else {
+                stop.pointee = true
+                return
+            }
+            switch ev.type {
+            case .leftMouseDragged:
+                let now = NSEvent.mouseLocation
+                if !moved && hypot(now.x - startMouse.x, now.y - startMouse.y) > 3.5 {
+                    moved = true
+                    NSCursor.closedHand.push()
+                    cursorPushed = true
+                }
+                if moved {
+                    let dx = now.x - lastMouse.x
+                    let dy = now.y - lastMouse.y
+                    lastMouse = now
+                    if dx != 0 || dy != 0 {
+                        self?.onDragDelta?(dx, dy)
+                    }
+                }
+            case .leftMouseUp:
+                stop.pointee = true
+            default:
+                break
+            }
         }
-        if moved {
-            let dx = now.x - lastMouse.x
-            let dy = now.y - lastMouse.y
-            lastMouse = now
-            onDragDelta?(dx, dy)
+        if cursorPushed {
+            NSCursor.pop()
         }
-    }
-
-    override func mouseUp(with event: NSEvent) {
         if moved {
             onDragEnd?()
         } else {
@@ -1112,6 +1184,9 @@ final class NS2FloatingOverlayController {
         }
     }
 
+    var onGameStarted: (() -> Void)?
+    private var lastGameRunning = false
+
     private static func makeFloatingPanel(size: NSSize) -> NS2OverlayPanel {
         let p = NS2OverlayPanel(
             contentRect: NSRect(origin: .zero, size: size),
@@ -1125,18 +1200,26 @@ final class NS2FloatingOverlayController {
         p.backgroundColor = .clear
         p.hasShadow = false
         p.isReleasedWhenClosed = false
+        p.hidesOnDeactivate = false
+        p.isMovable = false
+        p.isMovableByWindowBackground = false
         return p
     }
 
     // MARK: - 前台跟随（TOTK2 前台或任意助手浮窗为 keyWindow 时显示，切走自动统一隐藏，切回自动恢复）
     func syncVisibilityWithFrontApp() {
+        if model.gameRunning && !lastGameRunning {
+            lastGameRunning = true
+            onGameStarted?()
+        } else if !model.gameRunning && lastGameRunning {
+            lastGameRunning = false
+        }
         guard userEnabled, model.gameRunning else {
             hideAllPanels()
             return
         }
         let front = NSWorkspace.shared.frontmostApplication
         let frontPid = front?.processIdentifier ?? -1
-        let selfPid = ProcessInfo.processInfo.processIdentifier
 
         let isGameFront: Bool = {
             if let gpid = model.gamePid, frontPid == gpid { return true }
@@ -1145,7 +1228,6 @@ final class NS2FloatingOverlayController {
         }()
 
         let isAnyOverlayKey: Bool = {
-            guard frontPid == selfPid else { return false }
             if panel.isKeyWindow || radarControlPanel.isKeyWindow || cheatWishPanel.isKeyWindow { return true }
             return modulePanels.values.contains { $0.isKeyWindow }
         }()
@@ -1413,21 +1495,21 @@ final class NS2FloatingOverlayController {
     // MARK: - X/Y 自由拖动、屏幕钳制、UserDefaults 持久化与智能对侧避让
     private func dragPill(dx: CGFloat, dy: CGFloat) {
         guard mapMode == .pill else { return }
-        let vf = activeVisibleFrame()
+        let vf = activeVisibleFrame(for: panel)
         let next = clampOrigin(NSPoint(x: panel.frame.origin.x + dx, y: panel.frame.origin.y + dy), size: panel.frame.size, in: vf)
         panel.setFrameOrigin(next)
     }
 
     private func dragMiniRadar(dx: CGFloat, dy: CGFloat) {
         guard mapMode == .miniRadar else { return }
-        let vf = activeVisibleFrame()
+        let vf = activeVisibleFrame(for: panel)
         let next = clampOrigin(NSPoint(x: panel.frame.origin.x + dx, y: panel.frame.origin.y + dy), size: panel.frame.size, in: vf)
         panel.setFrameOrigin(next)
         positionRadarHandle(for: panel.frame)
     }
 
     private func positionRadarHandle(for radarFrame: NSRect) {
-        let vf = activeVisibleFrame()
+        let vf = activeVisibleFrame(for: panel)
         let rawOrigin = NSPoint(
             x: radarFrame.maxX - radarHandleSize.width + 8,
             y: radarFrame.maxY - radarHandleSize.height + 10
@@ -1438,7 +1520,7 @@ final class NS2FloatingOverlayController {
 
     private func dragMapPanel(dx: CGFloat, dy: CGFloat) {
         guard mapMode == .full else { return }
-        let vf = activeVisibleFrame()
+        let vf = activeVisibleFrame(for: panel)
         let next = clampOrigin(NSPoint(x: panel.frame.origin.x + dx, y: panel.frame.origin.y + dy), size: panel.frame.size, in: vf)
         panel.setFrameOrigin(next)
         syncMapRailEdge()
@@ -1446,21 +1528,21 @@ final class NS2FloatingOverlayController {
 
     private func dragCheatWishPill(dx: CGFloat, dy: CGFloat) {
         guard !isCheatWishExpanded else { return }
-        let vf = activeVisibleFrame()
+        let vf = activeVisibleFrame(for: cheatWishPanel)
         let next = clampOrigin(NSPoint(x: cheatWishPanel.frame.origin.x + dx, y: cheatWishPanel.frame.origin.y + dy), size: cheatWishPanel.frame.size, in: vf)
         cheatWishPanel.setFrameOrigin(next)
     }
 
     private func dragCheatWishWindow(dx: CGFloat, dy: CGFloat) {
         guard isCheatWishExpanded else { return }
-        let vf = activeVisibleFrame()
+        let vf = activeVisibleFrame(for: cheatWishPanel)
         let next = clampOrigin(NSPoint(x: cheatWishPanel.frame.origin.x + dx, y: cheatWishPanel.frame.origin.y + dy), size: cheatWishPanel.frame.size, in: vf)
         cheatWishPanel.setFrameOrigin(next)
     }
 
     private func dragModulePanel(_ module: NS2FloatingModule, dx: CGFloat, dy: CGFloat) {
         guard let modPanel = modulePanels[module] else { return }
-        let vf = activeVisibleFrame()
+        let vf = activeVisibleFrame(for: modPanel)
         let next = clampOrigin(NSPoint(x: modPanel.frame.origin.x + dx, y: modPanel.frame.origin.y + dy), size: modPanel.frame.size, in: vf)
         modPanel.setFrameOrigin(next)
     }
@@ -1600,8 +1682,9 @@ final class NS2FloatingOverlayController {
         )
     }
 
-    private func activeVisibleFrame() -> NSRect {
-        NSScreen.main?.visibleFrame
+    private func activeVisibleFrame(for target: NSWindow? = nil) -> NSRect {
+        target?.screen?.visibleFrame
+            ?? NSScreen.main?.visibleFrame
             ?? NSScreen.screens.first?.visibleFrame
             ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
     }
