@@ -5,6 +5,12 @@
 > **不想自己看文档配环境？**  
 > 直接克隆仓库，把根目录的 [`AI_SETUP_PROMPT.md`](./AI_SETUP_PROMPT.md) 全文复制发给你的 **WorkBuddy / DeepSeek / Codex / Cursor**，让 AI 自动识别你的本机路径、NS1/NS2 版本并完成安装与自检。
 
+## 实机效果预览（NS2 原生 Liquid Glass 双悬浮窗）
+
+| 左侧 Duo 金手指 / 许愿 / 蓝图 + 右侧 Duo 完整地图 | 左侧 Duo 金手指 + 右上角 50% 透明圆形迷你雷达 |
+| :---: | :---: |
+| ![双侧 Duo 浮窗：金手指与完整实时地图](./docs/screenshots/totk-ns2-duo-map-cheats.jpg) | ![双侧浮窗：金手指与圆形迷你雷达](./docs/screenshots/totk-ns2-duo-cheats-miniradar.jpg) |
+
 ## NS1 与 NS2 功能对照
 
 | 功能模块 | NS1 版本（`王国之泪/补丁/`） | NS2 版本（`王国之泪/NS2补丁/`） | 说明 |
