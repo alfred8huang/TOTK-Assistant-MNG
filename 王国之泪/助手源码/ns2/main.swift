@@ -316,17 +316,32 @@ final class NS2Assistant: NSObject, NSApplicationDelegate, NSWindowDelegate, WKS
 
     private var statusItem: NSStatusItem?
     @objc func reopen() {
+        if NSApp.activationPolicy() != .regular {
+            NSApp.setActivationPolicy(.regular)
+        }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+    }
+    private func switchToAccessoryKeepingOverlays() {
+        if NSApp.activationPolicy() != .accessory {
+            NSApp.setActivationPolicy(.accessory)
+        }
+        floatingOverlay?.refreshOverlayOrder()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
+            self?.floatingOverlay?.refreshOverlayOrder()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.40) { [weak self] in
+            self?.floatingOverlay?.refreshOverlayOrder()
+        }
     }
     func closeLauncherWindow() {
         home?.setStarting(false)
         showHome()
         window.orderOut(nil)
-        floatingOverlay?.refreshOverlayOrder()
+        switchToAccessoryKeepingOverlays()
     }
     func windowWillClose(_ notification: Notification) {
-        floatingOverlay?.refreshOverlayOrder()
+        switchToAccessoryKeepingOverlays()
     }
     func applicationShouldHandleReopen(_ sender:NSApplication, hasVisibleWindows flag:Bool) -> Bool {
         reopen(); return true
