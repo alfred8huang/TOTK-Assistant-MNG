@@ -1,0 +1,19 @@
+diff --git a/games/totk/runtime/settings_blueprints.h b/games/totk/runtime/settings_blueprints.h
+index 1a0f3d4b..1945cce6 100644
+--- a/games/totk/runtime/settings_blueprints.h
++++ b/games/totk/runtime/settings_blueprints.h
+@@ -30,7 +30,13 @@ static NSString *blueprint_data_dir(void) {   /* <data>: the profile's folder (a
+ }
+ static NSString *blueprint_folder(void) { NSString *d=blueprint_data_dir();return d?[d stringByAppendingPathComponent:@"blueprints"]:nil; }
+ static NSString *blueprint_info(NSString *key) {
+- id v=NSBundle.mainBundle.infoDictionary[key];return [v isKindOfClass:NSString.class]&&[v length]?v:nil;
++ /* The merged app starts this runtime as a sibling of CFBundleExecutable.
++    Its main bundle path is correct, but the dictionary can come from the executable. */
++ NSBundle *bundle=NSBundle.mainBundle;
++ NSDictionary *appInfo=[NSDictionary dictionaryWithContentsOfURL:
++                        [bundle.bundleURL URLByAppendingPathComponent:@"Contents/Info.plist"]];
++ id v=appInfo[key]?:bundle.infoDictionary[key];
++ return [v isKindOfClass:NSString.class]&&[v length]?v:nil;
+ }
+ static NSString *blueprint_json(NSDictionary *object) {
+  return [[NSString alloc] initWithData:[NSJSONSerialization dataWithJSONObject:object options:NSJSONWritingSortedKeys error:NULL] encoding:NSUTF8StringEncoding];

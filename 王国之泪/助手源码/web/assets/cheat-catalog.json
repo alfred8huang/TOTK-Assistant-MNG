@@ -1,0 +1,475 @@
+{
+  "source": "Switch 1.2.1 大气层金手指（Eiffel2018 制作）",
+  "version": "1.2.1",
+  "entries": [
+    {
+      "source_id": "1a",
+      "name": "生命上限 40（第四座神庙之后才可用）",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "set_int` 心心上限（0xfbe01da1）",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "1b",
+      "name": "生命上限 3（初始空岛神庙开门试用）",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "set_int` 心心上限（0xfbe01da1）",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "2",
+      "name": "体力上限 最大",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "set_float` 体力上限（0xf9212c74）",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "3",
+      "name": "生命常满（瘴气不侵）",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "lock` 锁定心心",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "4",
+      "name": "体力常满",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "lock` 锁定体力",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "5a",
+      "name": "武器耐久 最大",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "repair`（按类别）",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "5b",
+      "name": "武器耐久 保持 2",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "durability` 濒临损坏模式",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "5c",
+      "name": "武器耐久 99999",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "durability` 永不损坏模式",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "6",
+      "name": "弓耐久 最大",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "repair`（按类别）",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "7",
+      "name": "盾耐久 最大",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "repair`（按类别）",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "8",
+      "name": "888 支木箭",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "arrows",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "9",
+      "name": "卢比 999998",
+      "group": "A 档 · 助手已经有入口，Codex 只需实现对应命令（数值、锁定、耐久、箭矢）（12 条）",
+      "note": "set_int` 卢比（0xa77921d7）",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "10",
+      "name": "弓 槽位最大 14",
+      "group": "C 档 · 需要 Codex 新实现：背包与槽位（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "11",
+      "name": "盾 槽位最大 20",
+      "group": "C 档 · 需要 Codex 新实现：背包与槽位（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "12",
+      "name": "武器 槽位最大 20",
+      "group": "C 档 · 需要 Codex 新实现：背包与槽位（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "13",
+      "name": "已收集材料 888",
+      "group": "C 档 · 需要 Codex 新实现：背包与槽位（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "14a",
+      "name": "烹调食物 888",
+      "group": "C 档 · 需要 Codex 新实现：背包与槽位（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "14b",
+      "name": "烹调食物 1",
+      "group": "C 档 · 需要 Codex 新实现：背包与槽位（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "15",
+      "name": "重要物品 9999",
+      "group": "C 档 · 需要 Codex 新实现：背包与槽位（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "16",
+      "name": "左纳乌装置 888",
+      "group": "C 档 · 需要 Codex 新实现：背包与槽位（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "17",
+      "name": "奔月跳（长按 ZL+X）",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "18",
+      "name": "极限速度提升（长按 ZL+B）",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "19",
+      "name": "增强移动速度提升效果",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "20",
+      "name": "增强游泳速度提升效果",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "21",
+      "name": "增强攀爬速度提升效果",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "22",
+      "name": "增强攻击力提升效果",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "23",
+      "name": "增强防御力提升效果",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "24",
+      "name": "增强滑落减轻效果",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "25",
+      "name": "增强俯冲机动力效果",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "26",
+      "name": "增强宁静隐身效果",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "27",
+      "name": "增强能源持久效果",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "28",
+      "name": "无限能源（无限电池）",
+      "group": "B 档 · 已有入口，但要游戏组件实现 `cheat` 开关（1 条）",
+      "note": "cheat` 开关，列表里名称叫“无限电池”（需要组件实现）",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "29",
+      "name": "能源容量上限 最大",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "30",
+      "name": "传送标记追随红色标记",
+      "group": "E 档 · 需要 Codex 新实现：地图相关（2 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "31",
+      "name": "提升效果 LV3 · 30 分钟",
+      "group": "D 档 · 需要 Codex 新实现：能力与移动效果（13 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "32",
+      "name": "添加 妖精",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "33",
+      "name": "移除 妖精",
+      "group": "F 档 · “移除”类，无替代，低优先（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "34",
+      "name": "添加 金苹果",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "35",
+      "name": "移除 金苹果",
+      "group": "F 档 · “移除”类，无替代，低优先（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "36",
+      "name": "添加 生命大萝卜",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "37",
+      "name": "移除 生命大萝卜",
+      "group": "F 档 · “移除”类，无替代，低优先（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "38",
+      "name": "添加 白银莱尼尔的角",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "39",
+      "name": "移除 白银莱尼尔的角",
+      "group": "F 档 · “移除”类，无替代，低优先（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "40",
+      "name": "添加 古代之刃",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "41",
+      "name": "移除 古代之刃",
+      "group": "F 档 · “移除”类，无替代，低优先（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "42",
+      "name": "添加 大师之剑",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "43",
+      "name": "添加 瘴气之剑",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "44",
+      "name": "添加 瘴气金属棒",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "45",
+      "name": "添加 瘴气之枪",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "46",
+      "name": "添加 海拉鲁之盾",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "47",
+      "name": "添加 魔王之弓",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "48",
+      "name": "添加 黄昏之弓",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "49",
+      "name": "添加 钢铁蜥蜴弓",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "50",
+      "name": "添加 兽神弓",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "51",
+      "name": "添加 传送标记器",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "52",
+      "name": "移除 传送标记器",
+      "group": "F 档 · “移除”类，无替代，低优先（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "53",
+      "name": "添加 操纵杆",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "54",
+      "name": "移除 操纵杆",
+      "group": "F 档 · “移除”类，无替代，低优先（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "55",
+      "name": "添加 浮游石",
+      "group": "G 档 · “添加”类：用许愿代替，不需要单独做（17 条）",
+      "note": "用“向女神许愿”生成，不需要单独实现",
+      "classification": "wish"
+    },
+    {
+      "source_id": "56",
+      "name": "移除 浮游石",
+      "group": "F 档 · “移除”类，无替代，低优先（8 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    },
+    {
+      "source_id": "57a",
+      "name": "装备合集 1（慎用）",
+      "group": "H 档 · 不做（慎用）（6 条）",
+      "note": "风险高，会改动整个背包；用户确认前不要实现",
+      "classification": "excluded"
+    },
+    {
+      "source_id": "57b",
+      "name": "装备合集 2（慎用）",
+      "group": "H 档 · 不做（慎用）（6 条）",
+      "note": "风险高，会改动整个背包；用户确认前不要实现",
+      "classification": "excluded"
+    },
+    {
+      "source_id": "57c",
+      "name": "装备合集 3（慎用）",
+      "group": "H 档 · 不做（慎用）（6 条）",
+      "note": "风险高，会改动整个背包；用户确认前不要实现",
+      "classification": "excluded"
+    },
+    {
+      "source_id": "57d",
+      "name": "装备合集 4（慎用）",
+      "group": "H 档 · 不做（慎用）（6 条）",
+      "note": "风险高，会改动整个背包；用户确认前不要实现",
+      "classification": "excluded"
+    },
+    {
+      "source_id": "57e",
+      "name": "装备合集 5（慎用）",
+      "group": "H 档 · 不做（慎用）（6 条）",
+      "note": "风险高，会改动整个背包；用户确认前不要实现",
+      "classification": "excluded"
+    },
+    {
+      "source_id": "58",
+      "name": "移除所有装备（慎用）",
+      "group": "H 档 · 不做（慎用）（6 条）",
+      "note": "风险高，会改动整个背包；用户确认前不要实现",
+      "classification": "excluded"
+    },
+    {
+      "source_id": "59",
+      "name": "地图显示所有克洛格",
+      "group": "E 档 · 需要 Codex 新实现：地图相关（2 条）",
+      "note": "1.2.1 地址需在 1.4.3 重新定位并实测",
+      "classification": "adaptation"
+    }
+  ]
+}

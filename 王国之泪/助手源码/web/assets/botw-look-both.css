@@ -1,0 +1,67 @@
+/* 与「荒野之息助手」同款的启动页布局：单栏顶栏 + 标签条 + 矢量大图。只改外观与排版，不改功能。
+   想还原：把 launcher.html 恢复为 launcher.before-botwlook-1105.html。 */
+.shell{display:block;min-height:100vh;grid-template-columns:none}
+.wrap{position:relative;max-width:1100px;margin:0 auto;padding:34px 34px 40px}
+header.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+header.top .brand{padding:0}
+header.top .status{margin:0}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.tabs .nav{display:flex;align-items:center;gap:8px;padding:9px 14px 10px;border-radius:0;font-size:12px;letter-spacing:1px;color:#9dc3c1;position:relative}
+.tabs .nav:hover{background:#5effe40f;color:#e7f7f5}
+.tabs .nav svg{width:15px;height:15px}
+.tabs .nav .ext{margin-left:2px;color:#5d9291}
+.tabs .nav.active{background:linear-gradient(180deg,#5effe400,#5effe414);color:#ffffff;box-shadow:none}
+.tabs .nav.active:before{left:0;right:0;top:auto;bottom:-1px;width:auto;height:2px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+.main{min-width:0}
+main{padding:0;max-width:none}
+.hero-eyebrow{font:10px ui-monospace,Menlo,monospace;letter-spacing:2px;color:#5d9291;margin:0 0 10px}
+.hero{position:relative;min-height:380px;border-radius:0;border:1px solid #1a5d5d;overflow:hidden;background:#061a1c;box-shadow:0 0 0 1px #5effe40d,0 18px 50px #0009}
+.hero svg.art{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px)}
+.hero .hero-content{position:relative;z-index:1;padding:54px 40px;max-width:520px}
+.hero h1{font-size:42px;line-height:1.2;margin:18px 0 10px;font-weight:600;letter-spacing:3px;text-shadow:0 2px 18px #000c,0 0 30px #5effe41a}
+.hero p{color:#b7d2d1;margin:0 0 26px}
+.hero .hero-coordinate{position:absolute;right:22px;bottom:16px;z-index:1;font:9px ui-monospace,Menlo,monospace;letter-spacing:3px;color:var(--glow);text-shadow:0 0 8px #5effe480}
+.summary{margin:18px 0 26px}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0 0 26px}
+.nums div{position:relative;padding:12px 10px;text-align:center;background:linear-gradient(180deg,#0b2226,#081b1e);border:1px solid var(--line);box-shadow:inset 0 1px 0 #5effe40f,0 8px 24px #0006}
+.nums b{display:block;font:600 17px ui-monospace,Menlo,monospace;color:var(--glow)}
+.nums small{font-size:10px;color:var(--muted)}
+.section-title{border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 14px}
+.section-title span{font:10px ui-monospace,Menlo,monospace;letter-spacing:2px}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font:10px ui-monospace,Menlo,monospace;letter-spacing:1px;color:#568281;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot-svc{display:flex;gap:18px;flex-wrap:wrap}.foot-svc .service{display:flex;align-items:center;gap:7px;color:#7ba5a4}
+@media(max-width:900px){.nums{grid-template-columns:repeat(3,1fr)}.wrap{padding:22px 16px 30px}.hero .hero-content{padding:36px 22px}.hero h1{font-size:32px}}
+.hero .hero-content{margin:0 auto 0 0;text-align:left;transform:none;left:0;right:auto}
+#page-home:not([hidden]){display:flex;flex-direction:column}
+#page-home>.hero-eyebrow{order:1}#page-home>.hero{order:2}#page-home>.summary{order:3}#page-home>.section-title{order:4}#page-home>.tool-grid{order:5}
+#page-home>.home-split{order:6;margin-top:26px}#page-home>.progress-card{order:7}#page-home>.quiet-note{order:8}
+.hero{display:block}.hero .hero-content{max-width:520px;margin:0;text-shadow:none}
+.hero .hero-content p,.hero .launch-hint{color:#b7d2d1}.hero .launch-hint{color:#9cc0bd}
+
+
+/* ===== 塞尔达元素 ===== */
+.hero svg.art{color:#5effe4}
+.hero svg.art .g-xika,.hero svg.art .g-both,.hero svg.art .g-zonai{display:none}
+html[data-theme=xika] .hero svg.art .g-xika,html:not([data-theme]) .hero svg.art .g-both,html[data-theme=both] .hero svg.art .g-both,html[data-theme=zonai] .hero svg.art .g-zonai{display:inline}
+.section-title{display:flex;align-items:center;gap:10px}
+.section-title::before{content:"";width:22px;height:19px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 21'%3E%3Cg fill='%23e6cf93'%3E%3Cpath d='M12 0L8 7H16Z'/%3E%3Cpath d='M8 7L4 14H12Z'/%3E%3Cpath d='M16 7L12 14H20Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px #e6cf9388)}
+.section-title>span{margin-left:auto}
+header.top .brand-mark{box-shadow:0 0 0 1px #e6cf9366,0 0 18px #5effe444}
+.tabs{position:relative}
+.tabs::after{content:"";position:absolute;right:0;bottom:-1px;width:150px;height:1px;background:linear-gradient(90deg,transparent,#e6cf93)}
+.hero{box-shadow:inset 0 0 0 1px #e6cf9333,0 0 40px #5effe41a}
+.hero::after{content:"";position:absolute;right:14px;bottom:12px;width:24px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 21'%3E%3Cg fill='%23e6cf93'%3E%3Cpath d='M12 0L8 7H16Z'/%3E%3Cpath d='M8 7L4 14H12Z'/%3E%3Cpath d='M16 7L12 14H20Z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.9}
+html[data-theme=both] .main,html[data-theme=both] .shell,html:not([data-theme]) .shell{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84' viewBox='0 0 96 84'%3E%3Cg fill='none' stroke='%235effbc' stroke-opacity='.07'%3E%3Cpath d='M48 6L28 40H68Z'/%3E%3Cpath d='M28 40L8 74H48Z'/%3E%3Cpath d='M68 40L48 74H88Z'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-theme=zonai] .main,html[data-theme=zonai] .shell{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%235effab' stroke-opacity='.08'%3E%3Cpath d='M0 60H40V20H80V60H120M60 120V84M60 0V20'/%3E%3C/g%3E%3Cg fill='%235effab' fill-opacity='.14'%3E%3Ccircle cx='40' cy='60' r='3'/%3E%3Ccircle cx='80' cy='20' r='3'/%3E%3Ccircle cx='60' cy='84' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-theme=both] .btn.primary,html[data-theme=both] #start-game{box-shadow:0 0 0 1px #e6cf9399,0 0 22px #5effbc55}
+
+header.top .brand-mark.tri{background:none;border:0;box-shadow:none;display:grid;place-items:center;width:44px;height:44px}
+.brand-mark.tri svg{width:42px;height:40px;filter:drop-shadow(0 0 6px #e6cf93aa)}
+header.top .themes{margin-left:auto;margin-right:14px;display:flex;gap:8px;align-items:center}
+.themes button{width:22px;height:22px;border-radius:50%;padding:0;border:1px solid #e6cf9355;background:#0b1418;cursor:pointer;display:grid;place-items:center}
+.themes button i{width:12px;height:12px;border-radius:50%;display:block}
+.themes button[data-th=xika] i{background:#5ef2ff;box-shadow:0 0 6px #5ef2ff}
+.themes button[data-th=both] i{background:linear-gradient(90deg,#5ef2ff 50%,#5effab 50%);box-shadow:0 0 6px #5effe4}
+.themes button[data-th=zonai] i{background:#5effab;box-shadow:0 0 6px #5effab}
+.themes button.on{border-color:#e6cf93;box-shadow:0 0 0 2px #e6cf9344}

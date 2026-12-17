@@ -1,0 +1,62 @@
+diff --git a/games/totk/app/launcher.m b/games/totk/app/launcher.m
+--- a/games/totk/app/launcher.m
++++ b/games/totk/app/launcher.m
+@@ -227,14 +227,33 @@
+ /* Returns -1 with *boot set to the arguments the game boots with (rewritten folder, "boot"), or the status to exit with. */
+ int runtime_app_launch(int argc, char **argv, char ***boot) {
+     @autoreleasepool {
+-        NSString *root = [NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:@"totk"];
++        NSString *resources = NSBundle.mainBundle.resourcePath;
++        NSDictionary *info = NSBundle.mainBundle.infoDictionary;
++#ifdef HC_EMBEDDED_COMPANION
++        /* TOTKLauncher execs this sibling. CoreFoundation can select the runtime's embedded
++           metadata instead of the enclosing App metadata when CFBundleExecutable names the assistant. */
++        NSString *exe = [NSString stringWithUTF8String:argv[0]];
++        NSString *macos = exe.stringByStandardizingPath.stringByDeletingLastPathComponent;
++        NSString *contents = macos.stringByDeletingLastPathComponent;
++        if ([macos.lastPathComponent isEqualToString:@"MacOS"] &&
++            [contents.lastPathComponent isEqualToString:@"Contents"]) {
++            NSDictionary *combined = [NSDictionary dictionaryWithContentsOfFile:
++                [contents stringByAppendingPathComponent:@"Info.plist"]];
++            if ([combined[@"CFBundleExecutable"] isEqual:@"TOTKLauncher"] &&
++                [combined[@"CFBundleIdentifier"] isEqual:@"org.macnativegames.totk"]) {
++                info = combined;
++                resources = [contents stringByAppendingPathComponent:@"Resources"];
++            }
++        }
++#endif
++        NSString *root = [resources stringByAppendingPathComponent:@"totk"];
+         NSString *binary = [root stringByAppendingPathComponent:@"rewritten/" TOTK_GAME_DIR "/main.patched.bin"];   // the game's code
+         /* --check (build_app.py, once after packaging): only look that the game is there and exit. The first run of a new
+            app is when macOS scans the whole bundle (minutes for 16 GB, with nothing on screen); doing it during the build
+            makes the player's first start immediate. */
+         if (argc > 1 && !strcmp(argv[1], "--check")) {
+             int ok = access(binary.fileSystemRepresentation, R_OK) == 0;
+-            NSString *declared = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
++            NSString *declared = info[@"CFBundleShortVersionString"];
+             ok = ok && [declared isEqualToString:@TOTK_GAME_VERSION];
+             printf("%s: game version %s\n", ok ? "ok" : "missing game files or version mismatch", TOTK_GAME_VERSION);
+             return ok ? 0 : 1;
+@@ -315,7 +334,7 @@
+             if (!size) { show_error(@"The game files are missing from this app. Build it again with build_app.py."); return 1; }
+             NSMutableArray<NSString *> *places = [NSMutableArray array];
+             for (id place in @[[NSUserDefaults.standardUserDefaults stringForKey:@"MNGGameDataFolder." TOTK_GAME_DIR] ?: @"",
+-                               [NSBundle.mainBundle objectForInfoDictionaryKey:@"MNGGameDataFolder"] ?: @"",
++                               info[@"MNGGameDataFolder"] ?: @"",
+                                [data stringByAppendingPathComponent:@"GameData"]])
+                 if ([place isKindOfClass:NSString.class] && [place length] && ![places containsObject:place]) [places addObject:place];
+             NSString *library = nil;
+@@ -353,11 +372,11 @@
+         setenv("TOTK_SLOT_OWNER", "user", 0);
+         setenv("TOTK_SLOT_PURPOSE", "player", 0);
+         /* The commit the app was built from (build_app.py MNGSourceCommit): the HUD box shows it (runtime/frontend.m). */
+-        NSString *commit = [NSBundle.mainBundle objectForInfoDictionaryKey:@"MNGSourceCommit"];
++        NSString *commit = info[@"MNGSourceCommit"];
+         if ([commit isKindOfClass:NSString.class] && commit.length) setenv("TOTK_SOURCE_COMMIT", commit.UTF8String, 1);
+         /* The MNG Launcher that built or last updated the app (build_app.py MNGLauncherVersion): before the commit in the
+            HUD box's build line (shared/runtime/hud_box.h hud_build_text). */
+-        NSString *builder = [NSBundle.mainBundle objectForInfoDictionaryKey:@"MNGLauncherVersion"];
++        NSString *builder = info[@"MNGLauncherVersion"];
+         if ([builder isKindOfClass:NSString.class] && builder.length) setenv("TOTK_LAUNCHER_VERSION", builder.UTF8String, 1);
+         NSString *contrib = totk_inbox_claim(env_or("TOTK_SHADER_CONTRIB", contrib_file(data)));   // this game's file only
+         setenv("TOTK_SHADER_CONTRIB", contrib.fileSystemRepresentation, 1);

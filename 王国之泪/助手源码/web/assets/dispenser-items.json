@@ -1,0 +1,284 @@
+{
+"RBox_Field_M_02": {
+"place": "Bravery Island",
+"items": [
+"Light",
+"Flame Emitter",
+"Battery",
+"Construct Head"
+]
+},
+"RBox_Field_D": {
+"place": "Courage Island",
+"items": [
+"Balloon",
+"Fan",
+"Portable Pot",
+"Time Bomb"
+]
+},
+"RBox_Field_J_02": {
+"place": "Dragonhead Island",
+"items": [
+"Wing",
+"Cart",
+"Fan",
+"Steering Stick"
+]
+},
+"RBox_Field_I_02": {
+"place": "Ganos Shrine's island",
+"items": [
+"Wing",
+"Frost Emitter",
+"Small Wheel",
+"Mirror"
+]
+},
+"RBox_Field_B": {
+"place": "Great Sky Island (East)",
+"items": [
+"Flame Emitter",
+"Wing",
+"Fan",
+"Portable Pot"
+]
+},
+"RBox_Field_A": {
+"place": "Great Sky Island (South)",
+"items": [
+"Flame Emitter",
+"Fan",
+"Portable Pot"
+]
+},
+"RBox_Field_E": {
+"place": "Ijo-o Shrine's island",
+"items": [
+"Rocket",
+"Flame Emitter",
+"Portable Pot",
+"Time Bomb"
+]
+},
+"RBox_Field_D_02": {
+"place": "Jinodok Shrine's island",
+"items": [
+"Time Bomb",
+"Small Wheel",
+"Light",
+"Rocket"
+]
+},
+"RBox_Field_G_02": {
+"place": "Jirutagumac Shrine's island",
+"items": [
+"Cart",
+"Wing",
+"Fan",
+"Beam Emitter"
+]
+},
+"RBox_Field_R": {
+"place": "Josiu Shrine's island",
+"items": [
+"Cannon",
+"Wing",
+"Spring",
+"Time Bomb"
+]
+},
+"RBox_Field_F": {
+"place": "Kadaunar Shrine's island",
+"items": [
+"Big Wheel",
+"Hydrant",
+"Battery",
+"Fan"
+]
+},
+"RBox_Field_K_02": {
+"place": "Kumamayn Shrine's island",
+"items": [
+"Steering Stick",
+"Small Wheel",
+"Cannon",
+"Light"
+]
+},
+"RBox_Field_S": {
+"place": "Lightcast Island",
+"items": [
+"Mirror",
+"Balloon",
+"Spring",
+"Wing",
+"Hover Stone"
+]
+},
+"RBox_Field_M": {
+"place": "Mayam Shrine's island",
+"items": [
+"Shock Emitter",
+"Light",
+"Steering Stick",
+"Homing Cart"
+]
+},
+"RBox_Field_N": {
+"place": "Mayanas Shrine's island",
+"items": [
+"Frost Emitter",
+"Wing",
+"Battery",
+"Mirror"
+]
+},
+"RBox_Field_L": {
+"place": "Natak Shrine's island",
+"items": [
+"Homing Cart",
+"Stake",
+"Cart",
+"Cannon",
+"Construct Head"
+]
+},
+"RBox_Field_H": {
+"place": "Rakashog Shrine's island",
+"items": [
+"Beam Emitter",
+"Sled",
+"Mirror",
+"Steering Stick",
+"Stake"
+]
+},
+"RBox_Field_Q": {
+"place": "Sky Mine",
+"items": [
+"Hover Stone",
+"Time Bomb",
+"Homing Cart",
+"Hydrant"
+]
+},
+"RBox_Field_I": {
+"place": "Starview Island",
+"items": [
+"Stake",
+"Shock Emitter",
+"Sled",
+"Stabilizer",
+"Frost Emitter"
+]
+},
+"RBox_Field_E_02": {
+"place": "Taninoud Shrine's island",
+"items": [
+"Wing",
+"Sled",
+"Fan",
+"Cart",
+"Light"
+]
+},
+"RBox_Field_K": {
+"place": "Thunderhead Isles",
+"items": [
+"Shock Emitter",
+"Fan",
+"Portable Pot",
+"Battery"
+]
+},
+"RBox_Field_J": {
+"place": "Ukoojisi Shrine's island",
+"items": [
+"Construct Head",
+"Cart",
+"Balloon",
+"Stabilizer",
+"Hydrant"
+]
+},
+"RBox_Field_G": {
+"place": "Valor Island",
+"items": [
+"Spring",
+"Hydrant",
+"Beam Emitter",
+"Steering Stick"
+]
+},
+"RBox_Field_C": {
+"place": "Wellspring Island",
+"items": [
+"Fan",
+"Hover Stone",
+"Wing",
+"Battery",
+"Stabilizer"
+]
+},
+"RBox_Field_T": {
+"place": "Zonaite Forge Island",
+"items": [
+"Homing Cart",
+"Beam Emitter",
+"Flame Emitter",
+"Frost Emitter",
+"Time Bomb"
+]
+},
+"RBox_Field_H_02": {
+"place": "Digdogg Suspension Bridge",
+"items": [
+"Stake",
+"Big Wheel",
+"Spring",
+"Portable Pot",
+"Battery"
+]
+},
+"RBox_Field_L_02": {
+"place": "Hudson Construction Site",
+"items": [
+"Fan",
+"Small Wheel",
+"Balloon",
+"Big Wheel",
+"Rocket",
+"Steering Stick"
+]
+},
+"RBox_Field_R_02": {
+"place": "Kakariko Village",
+"items": [
+"Balloon",
+"Fan",
+"Big Wheel",
+"Stabilizer"
+]
+},
+"RBox_Field_K_03": {
+"place": "Left-Leg Depot",
+"items": [
+"Wing",
+"Small Wheel",
+"Big Wheel",
+"Rocket",
+"Steering Stick",
+"Construct Head"
+]
+},
+"RBox_Field_F_02": {
+"place": "West of Mustis Lightroot",
+"items": [
+"Big Wheel",
+"Steering Stick",
+"Portable Pot",
+"Battery"
+]
+}
+}

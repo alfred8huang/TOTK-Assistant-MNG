@@ -1,0 +1,115 @@
+--- a/games/totk/runtime/settings_game.h
++++ b/games/totk/runtime/settings_game.h
+@@ -410,6 +410,23 @@
+   if(end!=word&&!*end&&isfinite(ratio)&&ratio>=0.5f&&ratio<=8)settingsPendingAspect=ratio;
+  }
+ #if !defined(GAME_DKB) && !defined(GAME_POKOPIA)
++#ifdef GAME_TOTK2
++ const char *quality=getenv("TOTK2_GRAPHICS"), *res=getenv("TOTK_RENDER_RES");
++ if(quality && res){
++  int mode=OUTPUT_MODE_OFF;
++  if(!strcmp(quality,"native5k"))mode=OUTPUT_MODE_NATIVE_5K;
++  else if(!strcmp(quality,"native4k"))mode=OUTPUT_MODE_NATIVE_4K;
++  else if(!strcmp(quality,"mfx5k"))mode=OUTPUT_MODE_4K_TO_5K_METALFX;
++  else {
++   int fx=!strcmp(quality,"metalfx");
++   if(!strcmp(res,"1280x720"))mode=fx?OUTPUT_MODE_720P_METALFX:OUTPUT_MODE_720P;
++   else if(!strcmp(res,"2560x1440"))mode=fx?OUTPUT_MODE_NATIVE_METALFX:OUTPUT_MODE_NATIVE;
++   else if(fx)mode=OUTPUT_MODE_METALFX;
++  }
++  settingsWindowRes=settingsPendingWindowRes=0;
++  settingsPendingOutput=mode;
++ }
++#endif
+  if(settingsWindowRes)settingsPendingAspect=0;   /* 自适应窗口分辨率: the window's shape, not the saved ratio */
+ #endif
+ }
+--- a/games/totk/runtime/cheats.c
++++ b/games/totk/runtime/cheats.c
+@@ -307,6 +307,12 @@
+ }
+ 
+ /* --- the chosen cheats and the profile copy ---------------------------------------------------------------------- */
++#ifdef GAME_TOTK2
++#include "ns2_catalog.h"
++extern uintptr_t tk2_position_base(void);
++static int assistant_start=-1;
++int tk2_cheat_start(void){return assistant_start;}
++#endif
+ static void load_choices(void) {
+     char path[1100], line[CHEAT_NAME + 4];
+     if (!runtime_cheats_path(path, sizeof path, ".enabled")) return;
+@@ -370,6 +376,13 @@
+         own = cheat_parse(mng_cheats_text, cheats, CHEAT_MAX, err, sizeof err);
+         if (own < 0) { fprintf(stderr, "[cheats] the app's own cheats do not parse: %s\n", err); own = 0; }
+     }
++#ifdef GAME_TOTK2
++    assistant_start=-1;
++    if (tk2_position_base() && !strcmp(build_id,MNG_CHEATS_BID) && rewrite_known && main_alias) {
++        int n=cheat_parse(ns2_catalog, cheats+own, CHEAT_MAX-own, err, sizeof err);
++        if(n==27){ assistant_start=own; own+=n; }
++    }
++#endif
+     ncheat = own;
+     int r = 0;
+     char path[1100];
+@@ -391,6 +404,10 @@
+         if (!(atomic_load(&state[k]) & CHEAT_REFUSED)) fprintf(stderr, "[cheats] %d \"%s\"%s\n", k, cheats[k].name, atomic_load(&state[k]) & CHEAT_CODE ? " (changes code)" : "");
+     }
+     load_choices();
++#ifdef GAME_TOTK2
++    // Companion entries always require explicit activation through the backup/conflict gate.
++    if(assistant_start>=0)for(int i=assistant_start;i<assistant_start+27;i++)atomic_fetch_and(&state[i],~CHEAT_ON);
++#endif
+     fprintf(stderr, "[cheats] %d of the app's own, %s: %d sections, %d change main's code, %d refused\n", own,
+             r > 0 ? path : r < 0 ? "the file not read" : "no file", ncheat - own, code, refused);
+     return r;
+--- a/games/totk/runtime/frontend.m
++++ b/games/totk/runtime/frontend.m
+@@ -279,6 +279,32 @@
+ #ifdef GAME_TOTK2
+ #include "position_ns2.h"
+ extern uintptr_t tk2_position_base(void);
++extern int tk2_cheat_start(void),runtime_cheats_state(int),runtime_cheats_set(int,int);
++extern const char *runtime_cheats_name(int);
++extern void runtime_cheats_problem(int,char *,size_t);
++static void tk2_cheat_poll(NSString *dir,NSString *session){
++ int first=tk2_cheat_start();
++ if(first<0)return;
++ static NSString *ack;
++ NSDictionary *cmd=[NSDictionary dictionaryWithContentsOfFile:[dir stringByAppendingPathComponent:@"toggle.plist"]];
++ NSString *token=cmd[@"token"];
++ if([cmd[@"session"] isEqual:session] && token && ![token isEqual:ack]){
++  int i=[cmd[@"id"] intValue];
++  if(i>=0 && i<27 && [token isKindOfClass:NSString.class]){
++   runtime_cheats_set(first+i,[cmd[@"enabled"] boolValue]);
++   ack=[token copy];
++  }
++ }
++ NSMutableArray *rows=[NSMutableArray array];
++ for(int i=0;i<27;i++){
++  int st=runtime_cheats_state(first+i);
++  char msg[512]={0};runtime_cheats_problem(first+i,msg,sizeof msg);
++  [rows addObject:@{@"id":@(i),@"name":@(runtime_cheats_name(first+i)),@"enabled":@((st&1)!=0),
++    @"available":@(!(st&26)),@"error":[NSString stringWithUTF8String:msg]?:@"error"}];
++ }
++ [@{@"pid":@(getpid()),@"time":@([NSDate date].timeIntervalSince1970),@"session":session,
++    @"ack":ack?:@"",@"cheats":rows} writeToFile:[dir stringByAppendingPathComponent:@"cheats.plist"] atomically:YES];
++}
+ static void tk2_start_tracking(void){
+  const char *dir=getenv("TOTK2_FRAME_DIR");
+  uintptr_t base=tk2_position_base();
+@@ -299,6 +325,13 @@
+   }
+  });
+  dispatch_resume(sampling);
++ NSString *folder=[NSString stringWithUTF8String:dir], *session=NSUUID.UUID.UUIDString;
++ // Same queue as the native cheat tab and reload. A blocked main queue cannot accumulate requests.
++ static dispatch_source_t controls;
++ controls=dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER,0,0,dispatch_get_main_queue());
++ dispatch_source_set_timer(controls,DISPATCH_TIME_NOW,500*NSEC_PER_MSEC,50*NSEC_PER_MSEC);
++ dispatch_source_set_event_handler(controls,^{tk2_cheat_poll(folder,session);});
++ dispatch_resume(controls);
+ }
+ #endif
+ static void boot_overlay_hide(void){

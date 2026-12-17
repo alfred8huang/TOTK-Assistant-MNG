@@ -1,0 +1,49 @@
+# macOS 系统与编辑器垃圾文件
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*.swp
+*.swo
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 构建中心本机状态、缓存与产物
+.zelda-build/
+**/out/
+**/.build/
+**/build/
+**/build.log
+**/selftest.json
+**/_备份/
+*.log
+
+# 严禁上传任何游戏本体、romfs、存档、密钥或编译后应用包
+*.app/
+*.ipa
+*.dmg
+*.nsp
+*.xci
+*.nca
+*.sav
+*.sav.*.bak
+**/romfs/
+**/romfs-patches-out/
+**/extracted/
+**/saves/
+**/keys/
+prod.keys
+title.keys
+
+# 个人交接日志、原始 PDF 攻略库、OCR 缓存与其他作品目录（本次仅上传王国之泪）
+SYNC_HANDOFF.md
+攻略/
+荒野之息/
+时之笛/
+**/_ocr*/
+.env
+.env.local
+local_paths.json

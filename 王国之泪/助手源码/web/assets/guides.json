@@ -1,0 +1,1284 @@
+[
+ {
+  "id": "guide-main-order",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 41.599999999999994,
+  "lng": -314.12,
+  "name": "Main Quest Order",
+  "zh": "主线推荐顺序",
+  "summary": "主线共 23 条，大部分可以按任意顺序做。下面是 Den of Geek 给出的大致顺序和限制。",
+  "listTitle": "大致顺序",
+  "list": [
+   "大天空岛（教程）：The Closed Door → To the Kingdom of Hyrule。",
+   "监视堡垒：Regional Phenomena、Crisis at Hyrule Castle、Camera Work in the Depths。",
+   "利特村：Tulin of Rito Village。",
+   "鼓隆城：Yunobo of Goron City。",
+   "卓拉领地：The Sludge-Covered Statue、The Broken Slate、Restoring the Zora Armor、Clues to the Sky、Sidon of the Zora。",
+   "格鲁德沙漠：Riju of Gerudo Town。",
+   "最后：Find the Fifth Sage、Trail of the Master Sword、Recovering the Hero's Sword、Secret of the Ring Ruins、Guidance from Ages Past、A Mystery in the Depths、Impa and the Geoglyphs、The Dragon's Tears，然后是 Find Princess Zelda 和 Destroy Ganondorf。"
+  ],
+  "notes": [
+   "Find the Fifth Sage 之后的几条，要在四个主要神殿通关后才能完成。",
+   "Find Princess Zelda 很早就接到，但最后才完成。",
+   "Destroy Ganondorf 建议最后做。"
+  ],
+  "links": [
+   {
+    "label": "Den of Geek：主线攻略顺序（英文）",
+    "url": "https://www.denofgeek.com/?p=834429",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：主线 流程（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20%E6%B5%81%E7%A8%8B",
+    "lang": "zh"
+   }
+  ],
+  "src": "Den of Geek 的主线顺序。该来源只给出了顺序，没有逐条步骤。"
+ },
+ {
+  "id": "guide-closed-door",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "sky",
+  "lat": -800.35,
+  "lng": 453.46,
+  "name": "The Closed Door",
+  "zh": "紧闭的大门",
+  "summary": "大天空岛上的任务，目标是打开时之神殿的门。",
+  "steps": [
+   "找到大天空岛上的神庙，收集 3 个祝福之光。",
+   "回到时之神殿，打开那扇门。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：The Closed Door（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20The%20Closed%20Door",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-to-hyrule",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "sky",
+  "lat": -850.35,
+  "lng": 503.46,
+  "name": "To the Kingdom of Hyrule",
+  "zh": "前往海拉鲁王国",
+  "summary": "触发条件：把腐朽的大师之剑供奉到祭坛上方的光里。完成后离开天空岛，前往地表。",
+  "notes": [
+   "拿到滑翔伞后才能下到地表。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：To the Kingdom of Hyrule（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20To%20the%20Kingdom%20of%20Hyrule",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-regional",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 156.6,
+  "lng": -199.12,
+  "name": "Regional Phenomena",
+  "zh": "各地异变",
+  "summary": "在监视堡垒登记地图后，找瞭望塔上的 Purah 等人接取。接着要去利特村、鼓隆城、卓拉领地和格鲁德小镇，各自处理当地的异变。",
+  "steps": [
+   "利特村 → Tulin 篇。",
+   "鼓隆城 → Yunobo 篇。",
+   "卓拉领地 → Sidon 篇。",
+   "格鲁德小镇 → Riju 篇。"
+  ],
+  "notes": [
+   "四个地区基本可以按任意顺序做；每个地区最后都会进入一座神殿。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Regional Phenomena（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Regional%20Phenomena",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-crisis-castle",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 211.6,
+  "lng": -144.12,
+  "name": "Crisis at Hyrule Castle",
+  "zh": "海拉鲁城堡危机",
+  "summary": "在监视堡垒的瞭望塔找 Purah 接取。目标是在海拉鲁城堡找到塞尔达，并击败幻影盖侬。",
+  "notes": [
+   "一般和「各地异变」一起，作为拿到滑翔伞之后最先做的几条主线之一。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Crisis at Hyrule Castle（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Crisis%20at%20Hyrule%20Castle",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-camera-work",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 266.6,
+  "lng": -89.12,
+  "name": "Camera Work in the Depths",
+  "zh": "地底的相机工作",
+  "summary": "在监视堡垒找 Josha 接取。去地底探索，找到第一个深穴，并获得镜头能力。",
+  "notes": [
+   "这条是后面「A Mystery in the Depths」（自动建造）的前置任务。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Camera Work in the Depths（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Camera%20Work%20in%20the%20Depths",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-tulin",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 1854.82,
+  "lng": -3565.76,
+  "name": "Tulin of Rito Village",
+  "zh": "利特村的 Tulin",
+  "summary": "在利特村和 Tulin 对话接取。",
+  "steps": [
+   "在利特村的一个洞穴里找到 Tulin。",
+   "前往风之神殿（Wind Temple，在天空层）。",
+   "解开 5 个锁。",
+   "击败 Boss Colgera。"
+  ],
+  "notes": [
+   "神殿在地图的天空层。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Tulin of Rito Village（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Tulin%20of%20Rito%20Village",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-yunobo",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 2495.0,
+  "lng": 1712.25,
+  "name": "Yunobo of Goron City",
+  "zh": "鼓隆城的 Yunobo",
+  "summary": "在鼓隆城和 Yunobo 对话接取。",
+  "steps": [
+   "先和 Yunobo 战斗并获胜。",
+   "面对 Moragia。",
+   "前往火之神殿（Fire Temple，在地底层）。",
+   "解开 5 个锁。",
+   "击败 Boss Marbled Gohma。"
+  ],
+  "notes": [
+   "神殿在地图的地底层。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Yunobo of Goron City（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Yunobo%20of%20Goron%20City",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-sludge-statue",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 600.11,
+  "lng": 3385.61,
+  "name": "The Sludge-Covered Statue",
+  "zh": "被泥浆覆盖的雕像",
+  "summary": "和卓拉领地的 Yona 对话接取。目标是清除雕像上的泥浆。",
+  "notes": [
+   "完成后会解锁「Sidon of the Zora」和「Restoring the Zora Armor」。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：The Sludge-Covered Statue（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20The%20Sludge-Covered%20Statue",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-broken-slate",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 889.85,
+  "lng": 3478.03,
+  "name": "The Broken Slate",
+  "zh": "破碎的石板",
+  "summary": "和 Toto 湖的 Jiahto 对话接取。",
+  "notes": [
+   "完成后可以接「Clues to the Sky」。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：The Broken Slate（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20The%20Broken%20Slate",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-zora-armor",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 655.11,
+  "lng": 3440.61,
+  "name": "Restoring the Zora Armor",
+  "zh": "修复卓拉铠甲",
+  "summary": "完成「The Sludge-Covered Statue」后，再找卓拉领地的 Yona 接取。",
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Restoring the Zora Armor（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Restoring%20the%20Zora%20Armor",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-clues-sky",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 944.85,
+  "lng": 3533.03,
+  "name": "Clues to the Sky",
+  "zh": "天空的线索",
+  "summary": "触发条件：完成「The Broken Slate」。在 Toto 湖继续追查线索。",
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Clues to the Sky（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Clues%20to%20the%20Sky",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-sidon",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 710.11,
+  "lng": 3495.61,
+  "name": "Sidon of the Zora",
+  "zh": "卓拉的 Sidon",
+  "summary": "触发条件：完成「The Sludge-Covered Statue」。",
+  "steps": [
+   "前往 Toto 湖，完成「The Broken Slate」和「Clues to the Sky」。",
+   "到 Wellspring Island 上的水之神殿（Water Temple，天空层）。",
+   "打开 4 个水龙头。",
+   "击败 Boss Mucktorok。"
+  ],
+  "notes": [
+   "神殿在地图的天空层。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Sidon of the Zora（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Sidon%20of%20the%20Zora",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-riju",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": -2871.2,
+  "lng": -3789.5,
+  "name": "Riju of Gerudo Town",
+  "zh": "格鲁德小镇的 Riju",
+  "summary": "到达格鲁德小镇后接取。",
+  "steps": [
+   "前往卡拉卡拉集市（Kara Kara Bazaar）。",
+   "保卫格鲁德小镇。",
+   "找到沙漠里的石柱。",
+   "在雷之神殿（Lightning Temple）给 4 个电池充电。",
+   "击败 Boss Queen Gibdo。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Riju of Gerudo Town（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Riju%20of%20Gerudo%20Town",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-fifth-sage",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 321.6,
+  "lng": -34.120000000000005,
+  "name": "Find the Fifth Sage",
+  "zh": "寻找第五位贤者",
+  "summary": "触发条件：与幻影盖侬战斗之后，再去瞭望塔找 Purah。",
+  "steps": [
+   "前往卡卡利科村，完成「Secret of the Ring Ruins」和「Guidance from Ages Past」。",
+   "收集全部 Mineru 的零件。",
+   "击败被夺取的构造体（Seized Construct）。"
+  ],
+  "notes": [
+   "要在四个主要神殿都通关之后才能完成。",
+   "完整结局似乎需要完成这一条。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Find the Fifth Sage（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Find%20the%20Fifth%20Sage",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-ring-ruins",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": -906.71,
+  "lng": 1810.37,
+  "name": "Secret of the Ring Ruins",
+  "zh": "环形遗迹的秘密",
+  "summary": "起点在卡卡利科村一带的 Ring Ruins。",
+  "notes": [
+   "不同资料对发布任务的 NPC 说法不一（Tauro 或 Paya），以游戏内为准。",
+   "是「Find the Fifth Sage」的一部分。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Secret of the Ring Ruins（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Secret%20of%20the%20Ring%20Ruins",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-ages-past",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "sky",
+  "lat": -3380.75,
+  "lng": 1460.0,
+  "name": "Guidance from Ages Past",
+  "zh": "来自古代的指引",
+  "summary": "调查龙头岛（Dragonhead Island）上的 Zonai 遗物后开始。",
+  "notes": [
+   "是「Find the Fifth Sage」的一部分。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Guidance from Ages Past（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Guidance%20from%20Ages%20Past",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-trail-master-sword",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "depths",
+  "lat": -3170.4,
+  "lng": 1418.69,
+  "name": "Trail of the Master Sword",
+  "zh": "大师之剑的踪迹",
+  "summary": "在地底的精神神殿（Spirit Temple）与 Mineru 对话接取。顺着线索找到大师之剑。",
+  "steps": [
+   "沿线索前往，与大德库树对话。",
+   "击败 Gloom Hands 和幻影盖侬。",
+   "从龙身上拔出大师之剑。"
+  ],
+  "notes": [
+   "拔剑部分的详细步骤见「大师之剑（拔剑任务）」。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Trail of the Master Sword（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Trail%20of%20the%20Master%20Sword",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-master-sword",
+  "type": "guide",
+  "layer": "surface",
+  "lat": 2140.0,
+  "lng": 419.0,
+  "name": "Master Sword",
+  "zh": "大师之剑（拔剑任务）",
+  "summary": "地表的迷失森林进不去，要从地底绕进克洛格森林。先在地底打赢幻影盖侬，再去追在天上飞的光龙，落到龙身上把剑拔出来。",
+  "steps": [
+   "从地底进入克洛格森林：在地底的 Korok Grove 附近找到向上的柱子爬上去（地表的迷失森林无法直接进入）。",
+   "回到地底的 Deku Tree Chasm 底部，击败 Gloom Spawn 和幻影盖侬（Phantom Ganon）。",
+   "与大德库树（Great Deku Tree）对话，接到任务 Recovering the Hero's Sword；它会让你的 Purah Pad 获得追踪剑位置的能力。",
+   "找到在海拉鲁上空飞行的光龙（Light Dragon）：从鸟望台发射出去，落到龙身上，走到剑前拔出。",
+   "拔出后解锁最后一段记忆「Zelda's Wish」，任务完成。"
+  ],
+  "notes": [
+   "拔剑只看体力：需要至少 2 个满格耐力轮，不要求红心数量。",
+   "光龙的位置会变，用 Purah Pad 的追踪功能定位。"
+  ],
+  "links": [
+   {
+    "label": "Zelda Dungeon 百科：Recovering the Hero's Sword（英文）",
+    "url": "https://zeldadungeon.net/wiki/Recovering_the_Hero's_Sword",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：大师之剑 获取（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E5%A4%A7%E5%B8%88%E4%B9%8B%E5%89%91%20%E8%8E%B7%E5%8F%96",
+    "lang": "zh"
+   }
+  ],
+  "src": "Zelda Dungeon 百科，Recovering the Hero's Sword。任务和人物的中文名以游戏内为准，这里保留了英文原名。",
+  "cat": "主线任务"
+ },
+ {
+  "id": "guide-autobuild",
+  "type": "guide",
+  "layer": "depths",
+  "lat": -1829.06,
+  "lng": -732.7,
+  "name": "A Mystery in the Depths",
+  "zh": "解锁自动建造（地底任务）",
+  "summary": "Josha 发布的第二个主线任务，终点是地底的大废弃中央矿坑（Great Abandoned Central Mine）。完成后获得「自动建造」能力，并拿到前两块图纸石。",
+  "steps": [
+   "先完成与 Robbie 的任务 Camera Work in the Depths，拿到镜头能力。",
+   "离开监视堡垒（Lookout Landing），去做别的任务，再回来。Josha 会重新出现在她的工作台前，这时接取任务。",
+   "从地底的 Iayusus Lightroot 出发，沿着一座座雕像的指向前进，每座雕像都指向下一座。带上亮光花种子（Brightbloom Seed），以及瘴气防护和回复用品。",
+   "到达大废弃中央矿坑，先与两位研究员对话，再与里面的构造体（Construct）对话，获得自动建造。",
+   "之后会遇到一场与回归敌人的 Boss 战（另一来源称是 Master Kohga）。胜利后回构造体处，领取第一块图纸石。",
+   "Josha 会让你用自动建造修好 Robbie 的热气球（Hot Air Balloon），再得一块图纸石，任务完成。"
+  ],
+  "notes": [
+   "Iayusus Lightroot 在地图的地底层，破魔之根图标，可先点亮作为起点。",
+   "GamePressure 也写明这条任务里要击败 Master Kohga；另一来源称触发条件是调查完四个区域后找 Josha。"
+  ],
+  "links": [
+   {
+    "label": "Shacknews：How to get Autobuild（英文）",
+    "url": "https://www.shacknews.com/article/135665/how-to-get-autobuild-zelda-totk",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：自动建造 解锁（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E8%87%AA%E5%8A%A8%E5%BB%BA%E9%80%A0%20%E8%A7%A3%E9%94%81",
+    "lang": "zh"
+   }
+  ],
+  "src": "Shacknews，How to get Autobuild。Boss 的名字来自 Nintendo Life，尚未核对。",
+  "cat": "主线任务"
+ },
+ {
+  "id": "guide-impa-geoglyphs",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 779.0,
+  "lng": -1306.0,
+  "name": "Impa and the Geoglyphs",
+  "zh": "Impa 与地上绘",
+  "summary": "在新塞蕾娜驿站（New Serenne Stable）与 Cado 对话接取。",
+  "steps": [
+   "找到 Impa。",
+   "修好热气球。",
+   "收集第一个龙之泪。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Impa and the Geoglyphs（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Impa%20and%20the%20Geoglyphs",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-dragons-tears",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 2293.15,
+  "lng": -1387.7,
+  "name": "The Dragon's Tears",
+  "zh": "龙之泪",
+  "summary": "在遗忘神殿（Forgotten Temple）找到 Impa，收集剩余的龙之泪，包括全部 11 处地上绘。",
+  "notes": [
+   "地图上已有「龙之泪」图标和各处地点。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：The Dragon's Tears（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20The%20Dragon%27s%20Tears",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-find-zelda",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "sky",
+  "lat": -1259.85,
+  "lng": 394.48,
+  "name": "Find Princess Zelda",
+  "zh": "找到塞尔达公主",
+  "summary": "开局就会接到的任务，由大天空岛上的管家构造体（Steward Construct）发布。要到最后才会完成。",
+  "steps": [
+   "在大天空岛上推进到第四座神庙，然后离开初始空岛。"
+  ],
+  "notes": [
+   "这条任务接得早，但完成得最晚。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Find Princess Zelda（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Find%20Princess%20Zelda",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-destroy-ganondorf",
+  "type": "guide",
+  "cat": "主线任务",
+  "layer": "surface",
+  "lat": 1061.91,
+  "lng": -253.95,
+  "name": "Destroy Ganondorf",
+  "zh": "击败盖侬多夫",
+  "summary": "触发条件：拿到大师之剑后，找瞭望塔的 Purah。最终任务。",
+  "steps": [
+   "完成大天空岛上的全部神庙，拿到滑翔伞。",
+   "去海拉鲁城堡，从城堡深穴跳进地底，进入「Gloom's Approach」。",
+   "与四个小 Boss 连战（改版的神殿 Boss，资料未给出名字）。",
+   "与魔王盖侬多夫战斗。前两阶段是近身战，部分攻击会降低最大红心；第三阶段要骑光龙，并用大师之剑（如果还没拿到）攻击魔龙发光的弱点。"
+  ],
+  "notes": [
+   "建议最后做。"
+  ],
+  "links": [
+   {
+    "label": "GamePressure：主线任务列表（英文）",
+    "url": "https://www.gamepressure.com/the-legend-of-zelda-tears-of-the-kingdom/list-of-all-main-quests/z710bc1",
+    "lang": "en"
+   },
+   {
+    "label": "Zelda Dungeon：主线任务列表（英文）",
+    "url": "https://www.zeldadungeon.net/wiki/Tears_of_the_Kingdom_Main_Quests",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：Destroy Ganondorf（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E4%B8%BB%E7%BA%BF%20Destroy%20Ganondorf",
+    "lang": "zh"
+   }
+  ],
+  "src": "任务清单来自 Thonky、GamePressure 和 Zelda Dungeon 的主线列表；这条的触发条件与目标取自这些列表，细节步骤请看链接。中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-call-from-depths",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "surface",
+  "lat": -1454.75,
+  "lng": -609.93,
+  "name": "A Call From the Depths",
+  "zh": "来自地底的呼唤",
+  "summary": "早期支线，会介绍「魔人像」（Bargainer statue）。",
+  "steps": [
+   "拿到滑翔伞后，去 Great Plateau North Chasm，打碎挡路的石头，沿主路走到废墟神殿，与那里的雕像互动。",
+   "揭开魔人像后，把它的四只眼睛从深穴里移回雕像的眼窝。",
+   "这会把你带到高原上四座原始神庙所在的位置。"
+  ],
+  "notes": [
+   "奖励：免费的体力或红心升级，以及地底套装；魔人像还能用物品换到 Dark Tunic、炸弹花等。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：A Call From the Depths（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20A%20Call%20From%20the%20Depths",
+    "lang": "zh"
+   }
+  ],
+  "src": "Common Sense Gamer、Den of Geek、AV Club 的描述，三者在细节上略有出入。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-gloom-illness",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "surface",
+  "lat": -933.04,
+  "lng": 1872.43,
+  "name": "Gloom-Borne Illness",
+  "zh": "瘴气之病",
+  "summary": "在卡卡利科村与 Lasli 对话接取。",
+  "steps": [
+   "与 Lasli 对话，把所有对话选项都走一遍。",
+   "一个来源说要为她的奶奶找齐药方的材料。"
+  ],
+  "notes": [
+   "奖励：卡卡利科村防具店降价，可以更便宜地买潜行套装；也有来源说会得到瘴气药方。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：Gloom-Borne Illness（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20Gloom-Borne%20Illness",
+    "lang": "zh"
+   }
+  ],
+  "src": "Common Sense Gamer 与 Den of Geek，两者对任务内容的描述不完全一致，以游戏内为准。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-hateno-lab",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "surface",
+  "lat": -2127.36,
+  "lng": 3777.71,
+  "name": "Hateno Village Research Lab",
+  "zh": "哈特诺村研究所",
+  "summary": "去哈特诺村，研究所在附近的山丘上，与 Robbie 对话。",
+  "notes": [
+   "奖励：Purah Pad 的神庙感应器升级，以及 Hero's Path、Sensor+ 和 3 项传送勋章升级。",
+   "有来源说要先完成地底的两条 Josha 任务才会解锁。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：Hateno Village Research Lab（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20Hateno%20Village%20Research%20Lab",
+    "lang": "zh"
+   }
+  ],
+  "src": "Common Sense Gamer、Den of Geek。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-princess-sightings",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "surface",
+  "lat": 1757.58,
+  "lng": -3255.84,
+  "name": "Potential Princess Sightings!",
+  "zh": "疑似公主目击情报！",
+  "summary": "从 Lucky Clover Gazette 的 Traysi 接取，会拆成一系列小任务。",
+  "steps": [
+   "在利特村外的 Lucky Clover Gazette 与 Traysi 对话。",
+   "在地图上跑遍各处，调查塞尔达公主的目击传闻。"
+  ],
+  "notes": [
+   "奖励：稳定的收入、蛙装的各个部件；还会解锁 Zelda's Golden Horse 任务（拿到特殊马）和「Serenade to a Great Fairy」。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：Potential Princess Sightings!（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20Potential%20Princess%20Sightings%21",
+    "lang": "zh"
+   }
+  ],
+  "src": "Common Sense Gamer、Den of Geek、AV Club。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-serenade-fairy",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "surface",
+  "lat": 1135.34,
+  "lng": 1062.3,
+  "name": "Serenade to a Great Fairy",
+  "zh": "献给大妖精的小夜曲",
+  "summary": "需要先开始「Potential Princess Sightings!」。在林地驿站（Woodland Stable）遇到乐手。",
+  "steps": [
+   "在林地驿站与乐队成员见面，Tera 会解释规则。",
+   "为每位大妖精演奏她想听的乐器，把她唤醒。",
+   "把 Stable Trotters 乐队带到各个大妖精那里，用你造的载具护送。"
+  ],
+  "notes": [
+   "奖励：每位唤醒的大妖精都会加入乐队，并解锁在大妖精泉强化防具。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：Serenade to a Great Fairy（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20Serenade%20to%20a%20Great%20Fairy",
+    "lang": "zh"
+   }
+  ],
+  "src": "Common Sense Gamer、Den of Geek、AV Club。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-lurelin",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "surface",
+  "lat": -3418.63,
+  "lng": 3062.31,
+  "name": "Lurelin Village Restoration Project",
+  "zh": "沃托里村重建计划",
+  "summary": "走近沃托里村（Lurelin Village），Rozel 会告诉你村子被占领了（任务名 Ruffian-Infested Village）。",
+  "steps": [
+   "清除村里的怪物（海盗）。",
+   "用究极手修复被破坏的地方。"
+  ],
+  "notes": [
+   "奖励：村子重新开放，有餐厅、小游戏、商店和旅馆；村民会让你免费使用他们的商品和服务；还可能解锁其他任务。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：Lurelin Village Restoration Project（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20Lurelin%20Village%20Restoration%20Project",
+    "lang": "zh"
+   }
+  ],
+  "src": "Den of Geek、AV Club。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-mattison",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "surface",
+  "lat": 1666.18,
+  "lng": 4020.64,
+  "name": "Mattison's Independence",
+  "zh": "Mattison 的独立",
+  "summary": "在一始村（Tarrey Town）与 Hudson 对话接取。",
+  "steps": [
+   "帮 Mattison 做家务。",
+   "与她的奶奶对话。",
+   "布置她要乘坐的热气球。"
+  ],
+  "notes": [
+   "奖励：一家人送她离开的过场，以及他们出售的一座房子（给林克）。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：Mattison's Independence（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20Mattison%27s%20Independence",
+    "lang": "zh"
+   }
+  ],
+  "src": "Den of Geek、AV Club。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-mayor-election",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "surface",
+  "lat": -2034.92,
+  "lng": 3600.03,
+  "name": "The Mayoral Election",
+  "zh": "村长选举",
+  "summary": "哈特诺村的选举，两位候选人是 Reede 和 Cece，对应任务 Reede's Secret、Cece's Secret、Team Cece or Team Reede?。",
+  "steps": [
+   "暗中调查两位候选人。",
+   "用蘑菇贿赂村民。",
+   "之后两位候选人会合作改善村子。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：The Mayoral Election（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20The%20Mayoral%20Election",
+    "lang": "zh"
+   }
+  ],
+  "src": "AV Club。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-yiga-infiltration",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "surface",
+  "lat": -1353.27,
+  "lng": -3611.61,
+  "name": "Infiltrating the Yiga Clan",
+  "zh": "潜入雷吉族",
+  "summary": "地表的雷吉族据点会触发。",
+  "steps": [
+   "击败每个据点里守着的雷吉族成员。",
+   "救出被抓的裁缝。",
+   "收集防具部件来伪装自己。",
+   "最后进入格鲁德的雷吉族总部。"
+  ],
+  "notes": [
+   "奖励：防具部件，以及 Lightning Helmet 和 Earthwake 技能。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：Infiltrating the Yiga Clan（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20Infiltrating%20the%20Yiga%20Clan",
+    "lang": "zh"
+   }
+  ],
+  "src": "Den of Geek、AV Club。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-sky-island-legend",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "sky",
+  "lat": -750.35,
+  "lng": 403.46,
+  "name": "Legend of the Great Sky Island",
+  "zh": "大天空岛传说",
+  "summary": "在大天空岛的时之神殿顶端接取，拿到滑翔伞和卓拉铠甲之后。",
+  "steps": [
+   "在大天空岛上点燃三处篝火。",
+   "不碰地面回到时之神殿。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：Legend of the Great Sky Island（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20Legend%20of%20the%20Great%20Sky%20Island",
+    "lang": "zh"
+   }
+  ],
+  "src": "AV Club。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-misko",
+  "type": "guide",
+  "cat": "支线任务",
+  "layer": "surface",
+  "lat": 1330.45,
+  "lng": 2593.65,
+  "name": "Misko's Treasure",
+  "zh": "Misko 的宝藏",
+  "summary": "先完成 Misko's Cave of Chests（Cephla Lake Cave），之后各处 NPC 会给出藏宝线索。",
+  "steps": [
+   "按线索找到 Misko 藏起来的宝藏。"
+  ],
+  "notes": [
+   "奖励：Fierce Deity 套装，以及 Rubber Armor、Climbing Gear 等实用防具。"
+  ],
+  "links": [
+   {
+    "label": "B站搜索：Misko's Treasure（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20Misko%27s%20Treasure",
+    "lang": "zh"
+   }
+  ],
+  "src": "Den of Geek、Thonky。 中文标题是暂译，不是官方译名。"
+ },
+ {
+  "id": "guide-schema-stones",
+  "type": "guide",
+  "layer": "depths",
+  "lat": -1715.0,
+  "lng": -856.54,
+  "name": "Schema Stones",
+  "zh": "自动建造图纸石（蓝图）",
+  "summary": "每块图纸石会把一种机器加入自动建造的图鉴。除任务奖励外，其余在地底各座「废弃矿坑」里，激活后与构造体对话获得。",
+  "listTitle": "已知位置（单一来源，进游戏后请核对）",
+  "list": [
+   "大废弃中央矿坑：Fanplane。拿到自动建造后击败 Master Kohga，再与构造体对话。",
+   "监视堡垒：Hot Air Balloon。是 A Mystery in the Depths 的奖励，找 Josha。",
+   "废弃 Lurelin 矿坑（东南角）：Dirigible。从 Meda Mountain Chasm 下去后一直向南。",
+   "废弃 Hateno 矿坑：Bridge。在 Hateno Village 正下方；从 Meda Mountain 或 Naydra Snowfield 深穴跳下，或在村庄做标记后直接下去。",
+   "废弃 Lanayru 矿坑：Bolt Boat。在 Zora's Domain 正下方，用 South Akkala Plains Chasm。（有读者对这一条有异议，待核对）",
+   "废弃 Hebra 矿坑：Rocket Platform。从 Rito Village Chasm 下去。",
+   "废弃 Eldin 矿坑：Automated Ally。在火之神殿旁、鼓隆城正下方；从 Death Mountain Chasm 下去往西走。",
+   "废弃 Gerudo 矿坑（西南）：Hovercraft。要打一场空中的 Master Kohga；从 East Gerudo 或 Birida Lookout 深穴进入。",
+   "地表 Temple of Time 西侧：Beam Cycle。进入有 Shrine of Resurrection 的洞窟，从 Bubbulfrog 房间尽头的洞掉下去，击败两名 Yiga Clan 后找构造体。"
+  ],
+  "notes": [
+   "该来源列出 9 块，另有读者称游戏里共 12 块，数量未核对。"
+  ],
+  "links": [
+   {
+    "label": "Nintendo Life：所有图纸石位置（英文）",
+    "url": "https://nintendolife.com/guides/zelda-tears-of-the-kingdom-all-schema-stones-and-autobuild-blueprint-locations",
+    "lang": "en"
+   },
+   {
+    "label": "B站搜索：图纸石 位置（中文视频）",
+    "url": "https://search.bilibili.com/all?keyword=%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E8%87%AA%E5%8A%A8%E5%BB%BA%E9%80%A0%20%E5%9B%BE%E7%BA%B8%20%E4%BD%8D%E7%BD%AE",
+    "lang": "zh"
+   }
+  ],
+  "src": "Nintendo Life，All Schema Stones and Autobuild Blueprint Locations。机器名保留英文，未翻译。",
+  "cat": "专题"
+ },
+ {
+  "id": "guide-atlas-plants",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "sky",
+  "lat": -1684.0,
+  "lng": 469.0,
+  "name": "Useful Plants",
+  "zh": "图鉴 · 植物与增益材料",
+  "summary": "向阳草、松露、萝卜、香蕉、毅力胡萝卜、烟雾蘑菇、炸弹花的采集地。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ },
+ {
+  "id": "guide-atlas-lynel",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "surface",
+  "lat": 996.0,
+  "lng": -4440.0,
+  "name": "Silver Lynels",
+  "zh": "图鉴 · 白银人马分布",
+  "summary": "白银莱尼尔的刃角、碎角是面板最高的融合材料，列出地表与地底的刷新点。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ },
+ {
+  "id": "guide-atlas-dragons",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "surface",
+  "lat": 3560.0,
+  "lng": 370.0,
+  "name": "Dragon Routes",
+  "zh": "图鉴 · 四龙出入深坑",
+  "summary": "白龙、火龙、冰龙、雷龙的出入深坑与巡航建议。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ },
+ {
+  "id": "guide-atlas-octorok",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "surface",
+  "lat": 2355.0,
+  "lng": 1434.0,
+  "name": "Rock Octoroks",
+  "zh": "图鉴 · 岩石章鱼怪（修复耐久）",
+  "summary": "死亡之山一带的岩石章鱼怪可以吞下武器、弓、盾并吐出修复后的装备。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ },
+ {
+  "id": "guide-atlas-weapons",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "depths",
+  "lat": 3000.0,
+  "lng": -4411.0,
+  "name": "Pristine Weapons",
+  "zh": "图鉴 · 洁净武器与英杰神器",
+  "summary": "地底黑影士兵与英杰神器的获取位置。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ },
+ {
+  "id": "guide-atlas-relics",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "surface",
+  "lat": 1159.0,
+  "lng": -161.0,
+  "name": "Hylian Shield & Relics",
+  "zh": "图鉴 · 海利亚之盾与城堡神器",
+  "summary": "海利亚之盾、新式英杰服、黄昏之弓。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ },
+ {
+  "id": "guide-atlas-sets",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "surface",
+  "lat": 3426.0,
+  "lng": 3325.0,
+  "name": "Armor Sets",
+  "zh": "图鉴 · 核心套装",
+  "summary": "鬼神、蛮族、滑翔、采矿、异次元恶灵五套的各件位置。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ },
+ {
+  "id": "guide-atlas-camps",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "surface",
+  "lat": -510.0,
+  "lng": -406.0,
+  "name": "Monster Control Camps",
+  "zh": "图鉴 · 怪物讨伐队阵地",
+  "summary": "各地讨伐队的集结点与打法建议。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ },
+ {
+  "id": "guide-atlas-taluses",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "surface",
+  "lat": 804.0,
+  "lng": -778.0,
+  "name": "Battle Taluses",
+  "zh": "图鉴 · 步哨巨人",
+  "summary": "四处步哨巨人的位置与击破方法。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ },
+ {
+  "id": "guide-atlas-yiga",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "surface",
+  "lat": -1365.0,
+  "lng": -3686.0,
+  "name": "Yiga Hideouts",
+  "zh": "图鉴 · 依盖队据点",
+  "summary": "依盖队总基地、各支部与地底工坊。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ },
+ {
+  "id": "guide-atlas-coliseums",
+  "type": "guide",
+  "cat": "图鉴",
+  "layer": "depths",
+  "lat": -1195.0,
+  "lng": -1131.0,
+  "name": "Depths Coliseums",
+  "zh": "图鉴 · 地底竞技场",
+  "summary": "地底竞技场的位置、对手与通关奖励。",
+  "src": "用户自备的《材料·装备·营地全要素图鉴》整理，坐标未逐项在游戏里核对；个别条目已用英文攻略补注。"
+ }
+]

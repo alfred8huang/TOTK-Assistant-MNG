@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>王国之泪助手 · 简洁版</title><link rel="stylesheet" href="/launcher.css"><link rel="stylesheet" href="/assets/cheats.css"><script>(function(){var t='zonai';try{t=localStorage.getItem('totk-theme')||'zonai'}catch(e){}if(!/^(xika|both|zonai)$/.test(t))t='zonai';window.__theme=t;document.documentElement.setAttribute('data-theme',t);document.write('<link rel="stylesheet" id="th-a" href="/assets/sheikah-'+t+'.css?v=2"><link rel="stylesheet" id="th-b" href="/assets/botw-look-'+t+'.css?v=2">')})()</script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z M10 20v-6h4v6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10 M18 7h2 M4 17h4 M12 17h8 M16 5v4 M10 15v4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M11 18h2"/></symbol>
+<symbol id="i-cheat" viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></symbol>
+<symbol id="z-map" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10.5" stroke-width="1.6" opacity=".75"/><path d="M24 11.5L29 24L24 36.5L19 24Z" fill="currentColor" fill-opacity=".28"/><circle cx="24" cy="24" r="2.8" fill="currentColor"/><path d="M24 2.5V8M24 40V45.5M2.5 24H8M40 24H45.5"/></symbol><symbol id="z-book" viewBox="0 0 48 48"><path d="M5.5 11.5Q15 8.5 24 13Q33 8.5 42.5 11.5V37.5Q33 34.5 24 39Q15 34.5 5.5 37.5Z"/><path d="M24 13V39"/><path d="M33.5 17.5L38 25.5H29Z" fill="currentColor" fill-opacity=".3"/><path d="M10.5 18Q15 17 19.5 19M10.5 24Q15 23 19.5 25" stroke-width="1.6" opacity=".7"/></symbol><symbol id="z-sword" viewBox="0 0 48 48"><path d="M24 2.5L29.5 11V29.5H18.5V11Z" fill="currentColor" fill-opacity=".18"/><path d="M24 8V26" stroke-width="1.6" opacity=".7"/><path d="M9 29.5H39V34.5H9Z"/><path d="M21 34.5V41H27V34.5"/><circle cx="24" cy="44" r="2.4" fill="currentColor"/></symbol><symbol id="z-gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" stroke-width="5.2" stroke-dasharray="6.2 7.1" stroke-linecap="butt"/><circle cx="24" cy="24" r="12.2"/><circle cx="24" cy="24" r="4.6" fill="currentColor" fill-opacity=".3"/></symbol><symbol id="z-phone" viewBox="0 0 48 48"><rect x="14.5" y="5" width="19" height="38" rx="4.5"/><path d="M21 37H27"/><circle cx="24" cy="12" r="1.6" fill="currentColor"/><path d="M39 17A9 9 0 0 1 39 29M44 12A16 16 0 0 1 44 34"/><path d="M9 17A9 9 0 0 0 9 29M4 12A16 16 0 0 0 4 34"/></symbol><symbol id="z-chest" viewBox="0 0 48 48"><rect x="6" y="24" width="36" height="16" rx="2.5"/><path d="M6 24Q6 9 24 9Q42 9 42 24"/><rect x="20" y="20.5" width="8" height="9.5" rx="1.8" fill="currentColor" fill-opacity=".3"/><circle cx="24" cy="25" r="1.4" fill="currentColor"/></symbol><symbol id="z-play" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M20 15L34 24L20 33Z" fill="currentColor"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h10"/></symbol></defs></svg>
+<button class="back" data-page="home" id="back" hidden>‹ 返回</button><div class="shell"><div class="wrap"><header class="top"><a class="brand" href="#home"><span class="brand-mark tri"><svg viewBox="-40 -40 80 76" aria-hidden="true"><g fill="#e6cf93" stroke="#fff3c4" stroke-opacity=".6" stroke-width="1.2" stroke-linejoin="round"><path d="M0 -34L-18 0H18Z"/><path d="M-18 0L-36 32H0Z"/><path d="M18 0L0 32H36Z"/></g></svg></span><span><strong>王国之泪</strong><small>冒 险 助 手</small></span></a><span class="themes" id="themes" title="主题"><button data-th="xika" title="希卡 · 荒野之息"><i></i></button><button data-th="both" title="两代合一"><i></i></button><button data-th="zonai" title="左纳乌 · 王国之泪"><i></i></button></span><span class="status" id="status"><i></i><span>等待开始冒险</span></span></header><div class="main"><span id="breadcrumb" hidden>冒险首页</span><main>
+<section class="page" id="page-home"><div class="hero stage"><div class="bgimg"></div><svg class="art" viewBox="640 -20 440 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset=".35" stop-color="#000"/><stop offset=".62" stop-color="#fff"/></linearGradient><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1100" height="380"><rect width="1100" height="380" fill="url(#fade)"/></mask>
+<radialGradient id="sun" cx=".78" cy=".4" r=".5"><stop offset="0" stop-color="#5ef2ff" stop-opacity=".30"/><stop offset="1" stop-color="#5ef2ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="1100" height="380" fill="url(#sun)"/>
+<g class="g-xika" transform="translate(860 150) scale(1.1)"><g fill="none" stroke="currentColor"><circle r="96" stroke-opacity=".45"/><circle r="128" stroke-opacity=".22" stroke-dasharray="3 9"/></g><circle r="112" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="5" stroke-dasharray="1 12.9"/><g class="eye" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+<path d="M-74 0Q0 -52 74 0Q0 52 -74 0Z"/><circle r="23"/><circle r="9" fill="currentColor"/>
+<path d="M0 -52V-84M-26 -47Q-32 -68 -50 -80M26 -47Q32 -68 50 -80" /><path d="M0 52V66M0 66q-9 10 0 20q9 -10 0 -20z"/></g></g>
+<g class="g-both" transform="translate(860 150)"><g fill="none" stroke="currentColor"><circle r="96" stroke-opacity=".45"/><circle r="128" stroke-opacity=".22" stroke-dasharray="3 9"/></g><circle r="112" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="5" stroke-dasharray="1 12.9"/><g transform="translate(0 -6)"><g class="sword" fill="#0d1a1f" stroke="#e6cf93" stroke-width="1.6" stroke-linejoin="round"><path d="M0 -150L8 -128V30H-8V-128Z"/><path d="M-34 38Q-18 24 0 40Q18 24 34 38Q18 58 0 54Q-18 58 -34 38Z" fill="#e6cf93" fill-opacity=".25"/><path d="M-5 54H5V104H-5Z"/><circle cy="110" r="7"/></g></g><g transform="translate(0 -4) scale(1.15)"><g class="tri" fill="#e6cf93" fill-opacity=".92" stroke="#fff3c4" stroke-opacity=".55" stroke-width="1"><path d="M0 -60L-34 0H34Z"/><path d="M-34 0L-68 60H0Z"/><path d="M34 0L0 60H68Z"/></g></g></g>
+<g class="g-zonai"><g transform="translate(860 150) scale(1.2)"><g class="zon" fill="none" stroke="currentColor" stroke-width="2.2"><circle r="52"/><circle r="14" fill="currentColor"/><path d="M0 -52V-14M0 14V52M-52 0H-14M14 0H52"/><path d="M-37 -37l14 14M37 37l-14 -14M37 -37l-14 14M-37 37l14 -14" stroke-opacity=".5"/><g fill="currentColor" stroke="none"><rect x="-6" y="-66" width="12" height="12"/><rect x="-6" y="54" width="12" height="12"/><rect x="-66" y="-6" width="12" height="12"/><rect x="54" y="-6" width="12" height="12"/></g><path d="M-96 0A96 96 0 0 1 0 -96M96 0A96 96 0 0 1 0 96" stroke-width="3"/></g></g><g transform="translate(660 70) scale(1)" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".8"><path d="M-44 0Q0 -12 44 0L28 16L12 46L0 62L-12 34L-30 16Z"/><path d="M-44 0Q0 10 44 0" fill="none"/></g><g transform="translate(1000 250) scale(0.8)" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".8"><path d="M-44 0Q0 -12 44 0L28 16L12 46L0 62L-12 34L-30 16Z"/><path d="M-44 0Q0 10 44 0" fill="none"/></g><g transform="translate(990 60) scale(0.55)" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".8"><path d="M-44 0Q0 -12 44 0L28 16L12 46L0 62L-12 34L-30 16Z"/><path d="M-44 0Q0 10 44 0" fill="none"/></g><g transform="translate(700 265) scale(0.6)" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-opacity=".8"><path d="M-44 0Q0 -12 44 0L28 16L12 46L0 62L-12 34L-30 16Z"/><path d="M-44 0Q0 10 44 0" fill="none"/></g></g>
+<g mask="url(#m)" class="mt"><path d="M0 300 L120 230 L210 280 L330 190 L450 270 L560 215 L690 285 L800 235 L930 290 L1100 220 V380 H0z" fill="#000" fill-opacity=".28"/>
+<path d="M0 335 L150 285 L260 320 L400 265 L540 322 L700 280 L860 330 L1010 285 L1100 305 V380 H0z" fill="#000" fill-opacity=".4"/>
+<path d="M0 335 L150 285 L260 320 L400 265 L540 322 L700 280 L860 330 L1010 285 L1100 305" fill="none" stroke="currentColor" stroke-opacity=".6"/>
+<g fill="currentColor"><circle cx="330" cy="190" r="2.5"/><circle cx="560" cy="215" r="2.5"/><circle cx="800" cy="235" r="2.5"/><circle cx="400" cy="265" r="2"/></g></g></svg>
+<div class="dock dl"><button class="dk" data-open="map" aria-label="实时地图"><svg><use href="#z-map"/></svg><span>实时地图</span></button><button class="dk" data-open="guide" aria-label="攻略"><svg><use href="#z-book"/></svg><span>攻略</span></button><button class="dk" data-page="cheats" aria-label="金手指"><svg><use href="#z-sword"/></svg><span>金手指</span></button></div>
+<div class="center"><svg class="ttl-tri" viewBox="-40 -40 80 76" aria-hidden="true"><g fill="#e6cf93" stroke="#fff3c4" stroke-opacity=".6" stroke-width="1.2" stroke-linejoin="round"><path d="M0 -34L-18 0H18Z"/><path d="M-18 0L-36 32H0Z"/><path d="M18 0L0 32H36Z"/></g></svg><h1 class="ttl">王国之泪<small><span class="zh">冒 险 助 手</span><i class="en">TEARS OF THE KINGDOM</i></small></h1><div class="startcard"><button class="primary big" id="start-game">启动游戏<svg class="go"><use href="#z-play"/></svg></button><div class="meta"><span class="launch-hint" id="launch-hint">启动后选择存档，地图会自动连接。</span><span class="picture-chip" id="picture-chip">画质模式读取中</span></div></div></div>
+<div class="dock dr"><button class="dk" data-page="settings" aria-label="启动设置"><svg><use href="#z-gear"/></svg><span>启动设置</span></button><button class="dk" data-page="devices" aria-label="手机连接"><svg><use href="#z-phone"/></svg><span>手机连接</span></button><button class="dk" data-page="save" aria-label="存档编辑"><svg><use href="#z-chest"/></svg><span>存档编辑</span></button></div></div>
+<div id="legacy" hidden><div class="summary"><button data-page="settings"><span>渲染分辨率</span><strong id="summary-resolution">—</strong><small>启动设置 ↗</small></button><button data-page="settings"><span>目标帧率</span><strong id="summary-fps">—</strong><small>按设备性能运行</small></button><button data-page="settings"><span>游戏语言</span><strong id="summary-language">—</strong><small>下次启动时生效</small></button></div><div class="home-split"><div class="panel ready-card"><div class="panel-heading"><h2>出发前检查</h2><span class="badge neutral" id="ready-badge">读取中</span></div><ul class="checklist" id="checklist"></ul></div><div class="panel phone-card"><div class="panel-heading"><h2>手机连接</h2><label class="switch"><input id="lan-home" type="checkbox" aria-label="允许局域网设备访问"><span></span></label></div><div class="phone-body"><div class="qr-mini"><img id="qr-home" width="132" height="132" alt="连接实时地图的二维码" hidden><div id="qr-home-off">共享已关闭</div></div><div class="phone-info"><code id="url-home">正在获取地址…</code><div class="phone-row"><button class="secondary small" id="copy-home" disabled>复制地址</button><span class="pw">密码 <strong id="code-home">—</strong></span></div><p class="inline-note" id="phone-hint">打开开关后生成二维码。</p></div></div></div></div><div class="section-title"><h2>冒险工具</h2><span>让探索更从容</span></div><div class="tool-grid"><button class="tool" data-open="map"><span class="tool-icon"><svg><use href="#i-map"/></svg></span><strong>实时地图</strong><p>三层地图、地点详情与路书。</p><span class="tool-link">进入地图 <span>↗</span></span></button><button class="tool" data-page="devices"><span class="tool-icon"><svg><use href="#i-phone"/></svg></span><strong>把地图放在手边</strong><p>连接手机或平板，边玩边查看。</p><span class="tool-link">连接设备 <span>→</span></span></button><button class="tool" data-page="resources"><span class="tool-icon"><svg><use href="#i-folder"/></svg></span><strong>离线资源</strong><p>下载完整地图，没网也能用。</p><span class="tool-link">查看资源 <span>→</span></span></button><button class="tool" data-open="guide"><span class="tool-icon"><svg><use href="#i-map"/></svg></span><strong>攻略与收藏</strong><p>神庙、鸟望台、破魔之根，完成标记与笔记。</p><span class="tool-link">查看攻略 <span>↗</span></span></button><button class="tool" data-page="save"><span class="tool-icon"><svg><use href="#i-save"/></svg></span><strong>随身神手通</strong><p>自定义存档位置，打开离线存档编辑器。</p><span class="tool-link">管理存档 <span>→</span></span></button><button class="tool" data-page="settings"><span class="tool-icon"><svg><use href="#i-settings"/></svg></span><strong>画面与启动</strong><p>MetalFX 2K、渲染分辨率与目标帧率。</p><span class="tool-link">调整设置 <span>→</span></span></button></div><div class="progress-card" id="progress-card"><h3>探索进度</h3><div class="progress-rows" id="progress-rows">读取中…</div><small>完成状态来自你在地图详情里的手动标记。</small></div><div class="quiet-note"><svg><use href="#i-check"/></svg>关闭助手窗口后，菜单栏服务继续运行。游戏独立运行。</div></div></section>
+<section class="page" id="page-settings" hidden><div class="page-heading"><span class="eyebrow">MAKE IT YOURS</span><h1>准备你的冒险</h1><p>保留顺手的画面设置，每次从这里出发。</p></div><div class="panel"><div class="panel-heading"><h2>2K 画质模式</h2><span class="badge" id="graphics-status">读取中</span></div><div class="field"><div><label for="picture-mode">超分与输出</label><p>游戏内按键盘 <kbd>3</kbd>，也可以循环切换同一组模式。</p></div><select id="picture-mode"><option value="off">关闭超分</option><option value="metalfx">MetalFX 2K</option><option value="native-2k">原生 2K</option></select></div><div class="mode-explanation"><p><b>MetalFX 2K</b> 使用超分提升输出画面；<b>原生 2K</b> 切换至 2560 × 1440 的游戏输出画布。下方的内部渲染分辨率单独设置。</p></div><div class="form-actions"><span id="graphics-note">启动器会读取游戏保存的画质模式。</span><button class="primary small" id="apply-picture" disabled>保存画质模式</button></div><p class="fine-print">这里控制超分，不开启 MetalFX 插帧。原生 2K 的实际帧率取决于设备与场景。</p></div><div class="panel"><div class="panel-heading"><h2>画面与语言</h2><span class="badge">下次启动生效</span></div><form id="settings-form"><div class="field"><div><label for="resolution">渲染分辨率</label><p>选择适合这台 Mac 的清晰度。</p></div><select id="resolution"><option value="1280x720">720p · 1280 × 720</option><option value="1600x900">900p · 1600 × 900</option><option value="1920x1080">1080p · 1920 × 1080</option><option value="2560x1440">1440p · 2560 × 1440</option></select></div><div class="field"><div><label for="fps">目标帧率</label><p>实际帧率取决于场景与设备性能。</p></div><select id="fps"><option value="30">30 FPS</option><option value="40">40 FPS</option><option value="60">60 FPS</option><option value="90">90 FPS</option><option value="120">120 FPS</option></select></div><div class="field"><div><label for="fpslock">启动锁帧</label><p>指定帧率会关闭 MetalFX 补帧。</p></div><select id="fpslock"><option value="auto">沿用游戏设置</option><option value="0">关闭</option><option value="30">30 FPS</option><option value="40">40 FPS</option><option value="60">60 FPS</option></select></div><div class="field"><div><label for="language">游戏语言</label><p>每次从助手启动时传给游戏。</p></div><select id="language"><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en-US">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="ru">Русский</option><option value="pt-BR">Português (Brasil)</option></select></div><div class="form-actions"><span id="settings-note">正在读取已保存的设置…</span><button class="primary small" id="save-settings" type="submit">保存启动设置</button></div></form></div><div class="panel" style="display:none"><div class="panel-heading"><h2>游戏位置</h2><span class="badge" id="game-found">读取中</span></div><p class="description">支持选择 Mac 或外置硬盘上的游戏应用。移动或重新构建后，在这里重新选择并确认。</p><div class="path-box" id="game-path">正在读取…</div><div class="button-row"><button class="secondary" data-native="choose-game">选择游戏…</button><button class="secondary" data-native="trust-game" id="trust-game">确认这是我的游戏</button><button class="text-button" data-reveal="game">在访达中显示 ↗</button></div><p class="fine-print" id="game-note">启动前会检查游戏版本为 1.4.3，并核对你确认过的游戏程序。</p></div><div class="panel"><div class="panel-heading"><h2>游戏内快捷键</h2><span class="badge">完整选项 · F1 随时展开</span></div><div class="shortcut-grid"><div><kbd>1</kbd><span>性能浮层</span><small>精简 → 详细 → 隐藏</small></div><div><kbd>2</kbd><span>补帧</span><small>切换帧生成</small></div><div><kbd>3</kbd><span>画质</span><small>切换渲染模式</small></div><div><kbd>4</kbd><span>画面比例</span><small>切换宽高比</small></div><div><kbd>5</kbd><span>边缘平滑</span><small>切换抗锯齿</small></div><div><kbd>6</kbd><span>手柄类型</span><small>切换按键布局</small></div><div><kbd>7</kbd><span>鼠标操作</span><small>开启或关闭</small></div></div></div><div class="panel"><div class="panel-heading"><h2>存档位置</h2><span class="badge">本机</span></div><p class="description">编辑存档前请先在游戏里保存并退出。覆盖存档时，助手会在旁边自动留一份带时间的备份。</p><label class="caption">存档文件夹</label><div class="path-box" id="save-directory">读取中…</div><label class="caption">当前存档</label><div class="path-box" id="save-file">读取中…</div><div class="button-row"><button class="secondary" data-native="choose-save-folder">选择文件夹…</button><button class="secondary" data-native="choose-save-file">选择存档…</button><button class="text-button" data-reveal="saves">在访达中显示 ↗</button></div></div></section>
+<section class="page" id="page-devices" hidden><div class="page-heading"><span class="eyebrow">A SECOND SCREEN FOR YOUR JOURNEY</span><h1>地图，就在手边</h1><p>在同一局域网，用手机或平板继续查看。</p></div><div class="panel"><div class="panel-heading"><h2>允许其他设备连接</h2><label class="switch"><input id="lan" type="checkbox" aria-label="允许局域网设备访问"><span></span></label></div><div class="share-layout"><div><div class="steps"><span>01</span><p>手机与 Mac 接入可互访的同一网络。</p><span>02</span><p>扫描二维码，或在浏览器输入下方地址。</p><span>03</span><p>输入访问密码，打开地图。</p></div><label class="caption">访问地址</label><div class="copy-row"><code id="url">正在获取地址…</code><button class="secondary small" id="copy-url">复制</button></div><div id="more-urls" class="more-urls" hidden></div><label class="caption">访问密码</label><div class="copy-row code-row"><strong id="code">—</strong><button class="text-button" id="rotate">更换密码 ↻</button></div></div><div class="qr-wrap"><img id="qr" width="152" height="152" alt="连接实时地图的二维码" hidden><div id="qr-off">共享已关闭</div><p>用手机相机扫码</p></div></div><p class="inline-note" id="share-hint">Mac 需保持开机，助手服务需保持运行。</p></div><div class="panel subtle"><h2>公共 Wi-Fi 连不上？</h2><p class="description">部分网络禁止设备互访，即使 Wi-Fi 名称相同也无法连接。换网络后，访问地址也可能改变。</p><div class="planned"><span class="badge">Tailscale</span><p id="tailscale-note">这台 Mac 和手机都登录同一个 Tailscale 账号后，打开上面的共享开关，就能用 Tailscale 地址跨网络访问。</p></div><div class="copy-row" id="tailscale-row" hidden><code id="tailscale-url"></code><button class="secondary small" id="copy-tailscale">复制</button></div></div></section>
+<section class="page" id="page-cheats" hidden><div class="page-heading"><span class="eyebrow">CHEATS</span><h1>金手指</h1><p>开关与游戏同步；每一项都由你手动开启。</p></div><div class="panel"><div class="cheat-stats"><div><span>当前可用</span><strong id="cheat-count-current">0</strong></div><div><span>已开启</span><strong id="cheat-count-enabled">0</strong></div><div><span>游戏连接</span><strong id="cheat-connection">等待游戏连接</strong></div></div><div class="cheat-toolbar"><h3 class="cheat-toolbar-title">当前游戏的功能</h3><input id="cheat-search" type="search" placeholder="搜索功能" aria-label="搜索金手指"></div><p class="inline-note" id="cheat-status">从助手启动游戏并读取存档后，可以操作当前已支持的功能。</p><div id="cheat-actions"></div></div></section>
+<section class="page" id="page-save" hidden><div class="page-heading"><span class="eyebrow">SHEIKAH SLATE, SORT OF</span><h1>随身神手通</h1><p>打开存档，修改物品、武器、马匹等，保存时会自动备份。</p></div><div class="panel editor-panel"><div class="panel-heading"><h2>存档编辑器</h2><span class="badge">离线 · MIT</span></div><iframe id="save-editor-frame" title="存档编辑器" allowtransparency="true"></iframe></div></section>
+<section class="page" id="page-resources" hidden><div class="page-heading"><span class="eyebrow">OFFLINE</span><h1>离线资源</h1><p>地图底图在浏览时自动缓存；也可以一次性下载，没网也能用。</p></div><div class="panel"><div class="panel-heading"><h2>离线地图</h2><span class="badge" id="tiles-badge">— / —</span></div><p class="description" id="tiles-desc">天空、地表、地底三层。</p><div class="segmented mode-switch"><button data-mode="lite">精简（约 80 MB）</button><button data-mode="full">完整（约 280 MB）</button></div><div class="meter"><i id="tiles-meter"></i></div><p class="inline-note" id="tiles-note">读取中…</p><ul class="coverage" id="coverage"></ul><div class="button-row"><button class="primary small" id="download-tiles">下载离线地图</button><button class="secondary small" id="cancel-download" hidden>暂停</button></div></div><div class="panel"><div class="panel-heading"><h2>保存位置</h2><span class="badge" id="offline-size">—</span></div><div class="path-box" id="cache-path">读取中…</div><div class="button-row"><button class="secondary" data-native="choose-resources">更换位置…</button><button class="text-button" data-reveal="resources">在访达中显示 ↗</button></div></div></section>
+<footer><span class="foot-svc"><span class="service"><i id="service-dot"></i><span id="service-label">正在启动本地服务</span></span><span class="service"><i id="game-dot"></i><span id="game-label">游戏未运行</span></span><span class="service"><i id="save-dot"></i><span id="save-label">存档 · 读取中</span></span></span><button class="nav foot-link" data-page="resources">离线资源</button><span id="position">王泪助手</span></footer></main></div></div></div><div class="toast" id="toast" hidden role="status" aria-live="polite"></div><script src="/launcher.js"></script><script src="/assets/cheats.js"></script><script>(function(){var b=document.querySelectorAll('#themes button');function mark(t){b.forEach(function(x){x.classList.toggle('on',x.dataset.th===t)})}mark(window.__theme);b.forEach(function(x){x.onclick=function(){var t=x.dataset.th;try{localStorage.setItem('totk-theme',t)}catch(e){}document.getElementById('th-a').href='/assets/sheikah-'+t+'.css?v=2';document.getElementById('th-b').href='/assets/botw-look-'+t+'.css?v=2';document.documentElement.setAttribute('data-theme',t);mark(t)}})})()</script><style>/* ===== 简洁版:主页只有中心一个按钮 + 两侧各 3 个大图标;其余页面以浮层打开 ===== */
+.wrap{max-width:1180px}
+header.top{margin-bottom:12px}
+#page-home{display:block}
+.stage{min-height:min(620px,calc(100vh - 150px));display:grid;grid-template-columns:140px 1fr 140px;align-items:center;padding:28px 22px}
+.stage svg.art .mt{display:none}
+.stage .center{position:relative;z-index:1;grid-column:2;align-self:end;display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:18px;text-align:center}
+.stage .eyebrow-mini{font:10px ui-monospace,Menlo,monospace;letter-spacing:4px;color:#5d9291}
+.stage .center .launch-hint{display:block;font-size:12px;opacity:.75;margin:0}
+.stage .center .picture-chip{margin:0}
+.primary.big{padding:16px 46px;font-size:18px;letter-spacing:4px;display:inline-flex;align-items:center;gap:12px}
+.stage .hero-content,.stage .hero-coordinate{display:none}
+.dock{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px;align-items:center}
+.dk{position:relative;width:96px;height:96px;display:grid;place-items:center;border:1px solid var(--glow-line,#5effe455);background:#041a1dcc;color:#cfeeed;cursor:pointer;clip-path:var(--chamfer,none);transition:transform .15s,background .15s,box-shadow .15s}
+.dk svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dk span{position:absolute;left:50%;bottom:7px;transform:translateX(-50%);font-size:12px;letter-spacing:2px;white-space:nowrap;opacity:0;transition:opacity .15s;color:var(--gold,#e6cf93)}
+.dk:hover,.dk:focus-visible,.dk.hl{background:#0d3a3fe6;color:#fff;transform:scale(1.08);box-shadow:0 0 22px var(--glow-soft,#5effe426);outline:0}
+.dk:hover svg,.dk:focus-visible svg,.dk.hl svg{transform:translateY(-8px);color:var(--glow,#5effe4)}
+.dk svg{transition:transform .15s}
+.dk:hover span,.dk:focus-visible span,.dk.hl span{opacity:1}
+/* 其余页面:浮层 */
+.page:not(#page-home){position:fixed;inset:0;z-index:40;overflow:auto;padding:70px max(24px,calc((100vw - 860px)/2)) 50px;background:var(--bg,#040e11)}
+.back{position:fixed;top:18px;left:22px;z-index:50;padding:8px 18px;border:1px solid var(--glow-line,#5effe455);background:#041a1de6;color:#e7f7f5;cursor:pointer;letter-spacing:2px}
+.back[hidden]{display:none}
+.foot-link{background:none;border:0;color:inherit;font:inherit;cursor:pointer;letter-spacing:2px;opacity:.8}
+.foot-link:hover{opacity:1;color:var(--glow,#5effe4)}
+@media(max-width:760px){.stage{grid-template-columns:1fr;gap:14px}.dock{flex-direction:row;justify-content:center}.stage .center{grid-column:1;order:3}.dock.dl{order:1}.dock.dr{order:2}.dk{width:84px;height:84px}}
+
+.stage svg.art{inset:auto;left:0;right:0;top:2%;width:100%;height:60%}
+.stage svg.art>rect{display:none}
+.stage .center{align-self:end;padding-bottom:26px}
+/* ===== iPad / 触屏准备 ===== */
+.dk,.primary.big,.back,.foot-link{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.dk:active{background:#0d3a3fe6;color:#fff;transform:scale(.97)}
+.dk:active span{opacity:1}
+.wrap{padding-left:max(34px,env(safe-area-inset-left));padding-right:max(34px,env(safe-area-inset-right));padding-bottom:max(40px,env(safe-area-inset-bottom))}
+.back{top:max(18px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));padding:12px 22px}
+@media(min-width:1000px) and (min-height:700px){.stage{grid-template-columns:200px 1fr 200px}.dk{width:116px;height:116px}.dk svg{width:52px;height:52px}.dk span{font-size:13px;bottom:9px}.dock{gap:24px}.primary.big{padding:20px 60px;font-size:20px}}
+.stage{min-height:clamp(560px,calc(100vh - 170px),860px)}
+/* ===== 插画版:整幅背景图,图标做成磨砂玻璃块 ===== */
+#page-home .stage{position:fixed;inset:0;z-index:0;min-height:0;border:0;box-shadow:none;padding:70px max(48px,env(safe-area-inset-left)) 64px;grid-template-columns:128px 1fr 128px;background:#050b14 url(assets/totk-bg.jpg) 40% center/cover no-repeat}
+#page-home .stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,10,20,.62) 0,rgba(4,10,20,0) 22%),linear-gradient(0deg,rgba(4,10,20,.80) 0,rgba(4,10,20,0) 38%)}
+#page-home .stage::after{display:none}
+.stage svg.art{display:none}
+header.top{position:relative;z-index:3;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:3;margin:0;padding:12px max(28px,env(safe-area-inset-left));border:0;background:none;text-shadow:0 1px 8px rgba(0,0,0,.8);color:#cfe3e2}
+footer *{color:inherit}
+.dk{width:104px;height:104px;border-radius:24px;clip-path:none;background:rgba(6,16,30,.42);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.dk svg{filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.dk span{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.dk:hover,.dk:focus-visible,.dk.hl,.dk:active{background:rgba(10,40,52,.62);border-color:var(--glow,#5effe4);box-shadow:0 0 26px rgba(94,255,228,.35),0 10px 30px rgba(0,0,0,.4)}
+.stage .center{align-self:end;padding-bottom:34px}
+.stage .center .launch-hint{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.85);opacity:.9}
+.primary.big{border-radius:999px;clip-path:none;box-shadow:0 12px 36px rgba(94,255,228,.28),0 0 0 1px rgba(255,255,255,.35) inset}
+@media(min-width:1000px) and (min-height:700px){#page-home .stage{grid-template-columns:150px 1fr 150px}.dk{width:120px;height:120px;border-radius:28px}}
+@media(max-width:760px){#page-home .stage{grid-template-columns:1fr;align-content:center}}
+body>svg[aria-hidden]{width:0!important;height:0!important;overflow:hidden;visibility:hidden}
+#page-home .stage::before{background:linear-gradient(180deg,rgba(4,10,20,.78) 0,rgba(4,10,20,0) 26%),linear-gradient(0deg,rgba(4,10,20,.82) 0,rgba(4,10,20,0) 38%)}
+header.top .brand small{color:#e8f4f3!important}
+header.top .brand strong{text-shadow:0 1px 12px rgba(0,0,0,.9)}
+#page-home .stage::before{border:0!important;width:auto!important;height:auto!important;right:0!important;bottom:0!important;top:0!important;left:0!important;box-shadow:none!important}
+/* 居中大标题 */
+.stage .center{align-self:center;gap:16px;padding-bottom:0;margin-top:4vh}
+.stage .center::before{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:140%;height:150%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(4,10,20,.5),rgba(4,10,20,0));pointer-events:none}
+.stage h1.ttl{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:clamp(48px,7.2vw,92px);font-weight:600;line-height:1;letter-spacing:.22em;padding-left:.22em;color:var(--gold,#e6cf93);text-shadow:0 2px 24px rgba(0,0,0,.75),0 0 40px rgba(94,255,228,.25)}
+.stage h1.ttl small{font:500 clamp(10px,1.1vw,13px)/1 ui-monospace,Menlo,monospace;letter-spacing:.5em;padding-left:.5em;color:#fff;opacity:.85;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.stage .center::before{width:120%;height:100%;background:radial-gradient(closest-side,rgba(4,10,20,.32),rgba(4,10,20,0))}
+header.top .brand{display:none}
+header.top{justify-content:flex-end}
+.stage .ttl-tri{width:clamp(44px,5vw,64px);height:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(230,207,147,.35));margin-bottom:-4px}
+@media(max-width:1300px){.stage h1.ttl small .en{display:none}}
+.stage h1.ttl small .en{font-style:normal}
+/* ===== 液态玻璃(WKWebView 可用的纯 CSS 版):半透明 + 背景模糊增饱和 + 内高光 ===== */
+.dk,.primary.big,.back{position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 48%,rgba(255,255,255,.13));
+ -webkit-backdrop-filter:blur(22px) saturate(1.9) brightness(1.08);backdrop-filter:blur(22px) saturate(1.9) brightness(1.08);
+ border:1px solid rgba(255,255,255,.34);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.22),0 14px 34px rgba(0,0,0,.32)}
+.dk::before,.primary.big::before,.back::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(120% 70% at 28% -8%,rgba(255,255,255,.42),rgba(255,255,255,0) 58%),radial-gradient(80% 50% at 80% 112%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%)}
+.dk{color:#fff}
+.dk:hover,.dk:focus-visible,.dk.hl,.dk:active{background:linear-gradient(145deg,rgba(150,255,240,.34),rgba(94,255,228,.10) 48%,rgba(150,255,240,.2));border-color:rgba(190,255,248,.8);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.2),0 0 30px rgba(94,255,228,.4),0 14px 34px rgba(0,0,0,.35)}
+.primary.big{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.55);font-weight:600;
+ background:linear-gradient(145deg,rgba(120,255,238,.58),rgba(40,190,180,.26) 52%,rgba(120,255,238,.4));border-color:rgba(200,255,250,.7);
+ box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.2),0 0 34px rgba(94,255,228,.35),0 14px 34px rgba(0,0,0,.35)}
+.primary.big:hover{filter:brightness(1.12)}
+.primary.big svg{stroke:#fff}
+.back{color:#fff;border-radius:999px}
+.foot-link{position:relative}
+/* 次级页面:整页半透明,透出背景插画 */
+.page:not(#page-home){background:rgba(4,12,22,.34);-webkit-backdrop-filter:blur(34px) saturate(1.5);backdrop-filter:blur(34px) saturate(1.5)}
+.page:not(#page-home) .panel{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.22);border-radius:24px;clip-path:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 34px rgba(0,0,0,.28)}
+.page:not(#page-home) .panel::before,.page:not(#page-home) .panel::after{display:none}
+.page:not(#page-home) .page-heading h1,.page:not(#page-home) .page-heading p{text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.page:not(#page-home) input:not([type=checkbox]),.page:not(#page-home) select,.page:not(#page-home) code,.page:not(#page-home) .path-box{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.2)}
+.page:not(#page-home) .secondary,.page:not(#page-home) .primary.small{border-radius:12px;clip-path:none}
+.page:not(#page-home){--muted:rgba(255,255,255,.76);color:#fff}
+.page:not(#page-home) p,.page:not(#page-home) small,.page:not(#page-home) label,.page:not(#page-home) .eyebrow,.page:not(#page-home) .caption,.page:not(#page-home) .inline-note,.page:not(#page-home) .fine-print{color:rgba(255,255,255,.78)}
+.page:not(#page-home) h1,.page:not(#page-home) h2,.page:not(#page-home) strong{color:#fff}
+/* 放大标志与副标题;启动按钮 + 提示 + 画质 合成一块玻璃 */
+.stage .ttl-tri{width:clamp(76px,8.4vw,120px)}
+.stage h1.ttl{gap:16px}
+.stage h1.ttl small{font-size:clamp(14px,1.75vw,24px);letter-spacing:.42em;padding-left:.42em;font-weight:500}
+.startcard{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:10px 10px 14px;min-width:min(380px,80vw);border-radius:40px;
+ background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 48%,rgba(255,255,255,.12));-webkit-backdrop-filter:blur(22px) saturate(1.9) brightness(1.08);backdrop-filter:blur(22px) saturate(1.9) brightness(1.08);
+ border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.14),0 16px 40px rgba(0,0,0,.35)}
+.startcard::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 28% -8%,rgba(255,255,255,.4),rgba(255,255,255,0) 58%)}
+.startcard .primary.big{width:100%;justify-content:center;padding:20px 30px;font-size:clamp(18px,1.7vw,22px);-webkit-backdrop-filter:none;backdrop-filter:none}
+.startcard .meta{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 8px}
+.startcard .launch-hint{margin:0;font-size:13px;color:#fff;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.startcard .picture-chip{margin:0;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);color:#fff;font-size:12px;clip-path:none}
+.stage .center{gap:22px}
+/* 加大间距 */
+.stage .center{gap:clamp(30px,5vh,56px);margin-top:0}
+.stage h1.ttl{gap:clamp(22px,3.4vh,34px)}
+.stage .ttl-tri{margin-bottom:clamp(10px,2vh,22px)}
+.startcard{gap:16px;padding:12px 12px 20px}
+.startcard .meta{gap:14px;padding:0 12px}
+/* 副标题上下排:中文在上,英文在下 */
+.stage h1.ttl small{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,14px);letter-spacing:0;padding-left:0}
+.stage h1.ttl small .zh{font:600 clamp(18px,2.2vw,30px)/1 inherit;font-family:inherit;letter-spacing:.5em;padding-left:.5em;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.85)}
+.stage h1.ttl small .en{display:block!important;font:500 clamp(11px,1.15vw,16px)/1 ui-monospace,Menlo,monospace;letter-spacing:.55em;padding-left:.55em;color:#fff;opacity:.82;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+/* ===== 统一间距 / 加大三角 / 副标题与标题等宽 ===== */
+.stage{--gap:clamp(26px,4.2vh,42px)}
+.stage .center{gap:var(--gap)}
+.stage h1.ttl{gap:var(--gap)}
+.stage h1.ttl small{gap:var(--gap);width:100%}
+.stage .ttl-tri{width:clamp(92px,10.5vw,148px);margin-bottom:0}
+.stage h1.ttl{width:max-content}
+.stage h1.ttl small .zh,.stage h1.ttl small .en{display:block;white-space:nowrap;text-align:center}
+.stage h1.ttl small .zh{font-size:clamp(20px,2.4vw,34px)}
+.stage h1.ttl small .en{font-size:clamp(12px,1.3vw,18px)}
+/* ===== 更接近苹果液态玻璃:更通透、边缘高光环、内发光 ===== */
+.dk,.primary.big,.back,.startcard{
+ background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 40%,rgba(255,255,255,.07));
+ -webkit-backdrop-filter:blur(10px) saturate(2.2) brightness(1.14) contrast(1.05);backdrop-filter:blur(10px) saturate(2.2) brightness(1.14) contrast(1.05);
+ border:0;
+ box-shadow:inset 0 0 22px rgba(255,255,255,.16),inset 0 -10px 18px -10px rgba(255,255,255,.22),0 16px 36px rgba(0,0,0,.30)}
+.dk::after,.primary.big::after,.back::after,.startcard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;
+ background:linear-gradient(140deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.18) 26%,rgba(255,255,255,.04) 50%,rgba(255,255,255,.2) 74%,rgba(255,255,255,.85) 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.dk::before,.primary.big::before,.back::before,.startcard::before{background:radial-gradient(90% 55% at 30% -6%,rgba(255,255,255,.34),rgba(255,255,255,0) 60%)}
+.startcard .primary.big{-webkit-backdrop-filter:none;backdrop-filter:none}
+.dk:hover,.dk:focus-visible,.dk.hl,.dk:active{background:linear-gradient(160deg,rgba(170,255,245,.30),rgba(94,255,228,.06) 45%,rgba(170,255,245,.16));box-shadow:inset 0 0 26px rgba(160,255,245,.3),inset 0 -10px 18px -10px rgba(255,255,255,.3),0 0 32px rgba(94,255,228,.38),0 16px 36px rgba(0,0,0,.32)}
+.stage h1.ttl small .zh{font-size:clamp(26px,3.1vw,44px)}
+.stage h1.ttl small .en{font-size:clamp(14px,1.6vw,22px)}
+.startcard .primary.big{background:linear-gradient(160deg,rgba(120,255,238,.62),rgba(40,196,186,.24) 55%,rgba(120,255,238,.4));box-shadow:inset 0 0 22px rgba(200,255,250,.3),inset 0 -10px 18px -10px rgba(255,255,255,.3),0 0 30px rgba(94,255,228,.3),0 12px 28px rgba(0,0,0,.3);text-shadow:0 1px 10px rgba(0,60,60,.6)}
+/* ===== 明亮天空背景:压暗力度减轻,文字加深阴影保证可读 ===== */
+#page-home .stage::before{background:linear-gradient(180deg,rgba(6,20,40,.40) 0,rgba(6,20,40,0) 24%),linear-gradient(0deg,rgba(6,20,40,.55) 0,rgba(6,20,40,0) 40%)!important}
+.stage .center::before{background:radial-gradient(closest-side,rgba(6,24,48,.42),rgba(6,24,48,0))!important}
+.stage h1.ttl{text-shadow:0 2px 3px rgba(10,40,70,.55),0 4px 26px rgba(10,40,70,.65),0 0 40px rgba(255,236,170,.25)}
+.stage h1.ttl small .zh,.stage h1.ttl small .en{text-shadow:0 1px 3px rgba(10,40,70,.7),0 2px 14px rgba(10,40,70,.7)}
+.dk{background-color:rgba(10,36,64,.16)}
+.dk svg{filter:drop-shadow(0 1px 4px rgba(10,40,70,.8))}
+.startcard .launch-hint{text-shadow:0 1px 3px rgba(10,40,70,.7),0 1px 10px rgba(10,40,70,.6)}
+/* 背景图单独一层:放大并靠右对齐,让林克移到左边,不被居中标题盖住 */
+#page-home .stage{background:#0a1c30}
+.stage .bgimg{position:absolute;inset:0;z-index:-1;background:url(assets/totk-bg.jpg) center/cover no-repeat;transform:scale(1.14);transform-origin:100% 50%}
+/* 亮背景下玻璃加深一点,白色图标与文字才看得清 */
+.dk{background-color:rgba(8,30,56,.34)}
+.startcard{background-color:rgba(8,30,56,.38)}
+.startcard .launch-hint{opacity:1}
+.startcard .picture-chip{background:rgba(8,30,56,.4)}
+footer{background:linear-gradient(0deg,rgba(6,20,40,.62),rgba(6,20,40,0));padding-top:28px}
+/* ===== 更大的侧边图标 + 自绘 Zelda 风格图标 ===== */
+.stage{--dk:clamp(112px,min(11vw,20vh),176px)}
+#page-home .stage{grid-template-columns:var(--dk) 1fr var(--dk)}
+.stage .dk{width:var(--dk);height:var(--dk);border-radius:calc(var(--dk)*.3)}
+.stage .dock{gap:clamp(16px,2.8vh,28px)}
+.stage .dk svg{width:54%;height:54%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.stage .dk:hover svg,.stage .dk:focus-visible svg,.stage .dk.hl svg{transform:translateY(-12%) scale(1.04)}
+.stage .dk span{font-size:clamp(13px,1.1vw,16px);bottom:calc(var(--dk)*.1)}
+.startcard .primary.big svg.go{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.4}
+.startcard .primary.big svg.go path{fill:#fff}
+/* ===== 王国之泪 金色/左纳乌 边框 ===== */
+:root{--gold1:#f3dc9a;--gold2:#c9a24d;--gold3:#8a6a2c}
+.stage .dk,.startcard,.back{
+  box-shadow:inset 0 0 0 1px rgba(243,220,154,.28),inset 0 0 0 5px rgba(8,22,34,.18),inset 0 0 0 6px rgba(201,162,77,.38),0 10px 30px rgba(0,0,0,.35)!important}
+.stage .dk::after,.startcard::after,.back::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;
+  background:linear-gradient(145deg,var(--gold1),var(--gold2) 38%,var(--gold3) 62%,var(--gold1));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* 左纳乌式四角切口 */
+.stage .dk{background-image:
+  linear-gradient(var(--gold1),var(--gold1)),linear-gradient(var(--gold1),var(--gold1)),
+  linear-gradient(var(--gold1),var(--gold1)),linear-gradient(var(--gold1),var(--gold1)),
+  linear-gradient(var(--gold1),var(--gold1)),linear-gradient(var(--gold1),var(--gold1)),
+  linear-gradient(var(--gold1),var(--gold1)),linear-gradient(var(--gold1),var(--gold1));
+  background-repeat:no-repeat;
+  background-size:14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px,14px 2px,2px 14px;
+  background-position:16px 12px,12px 16px,calc(100% - 16px) 12px,calc(100% - 12px) 16px,16px calc(100% - 12px),12px calc(100% - 16px),calc(100% - 16px) calc(100% - 12px),calc(100% - 12px) calc(100% - 16px)}
+.stage .dk:hover,.stage .dk:focus-visible,.stage .dk.hl{box-shadow:inset 0 0 0 1px rgba(255,236,170,.6),inset 0 0 0 6px rgba(201,162,77,.55),0 0 28px rgba(243,200,100,.45),0 10px 30px rgba(0,0,0,.35)!important}
+.stage .dk svg{color:#f6e7b8;filter:drop-shadow(0 0 6px rgba(243,200,100,.35))}
+/* 标题下金色分隔线 */
+.startcard .primary.big{box-shadow:inset 0 0 0 1px rgba(255,236,170,.5)}
+/* ===== 左纳乌风图标:更粗描边 + 更暖的古金色 ===== */
+:root{--gold1:#f0cf7a;--gold2:#c08a2e;--gold3:#7a5418}
+.stage .dk svg{stroke-width:2.9;color:#f4d98c;filter:drop-shadow(0 1px 0 rgba(90,55,10,.55)) drop-shadow(0 0 7px rgba(240,190,80,.4))}
+.stage .dk{background-color:rgba(10,26,40,.42)}
+/* ===== 标题区能见度:柔和暗晕 + 加粗 + 强阴影 ===== */
+#page-home .center{position:relative;isolation:isolate}
+#page-home .center::before{content:"";position:absolute;inset:-4% -16% -2%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 52% 50% at 50% 46%,rgba(3,14,28,.62),rgba(3,14,28,.34) 55%,rgba(3,14,28,0) 78%);filter:blur(8px)}
+.ttl small .zh{color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 10px rgba(3,14,28,.95),0 0 24px rgba(3,14,28,.7)}
+.ttl small .en{color:#f6e6b4;font-weight:600;opacity:1;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 10px rgba(3,14,28,.95)}
+/* 副标题全金色:中文浅香槟金,英文略深,与标题层次分明 */
+.ttl small .zh{color:#f7e8b8}
+.ttl small .en{color:#e3c47c}
+/* 返回按钮避开窗口红黄绿按钮 */
+.back{top:max(54px,calc(env(safe-area-inset-top) + 18px));left:max(26px,env(safe-area-inset-left));padding:10px 20px}
+.page:not(#page-home){padding-top:max(110px,calc(env(safe-area-inset-top) + 100px))}
+/* ===== 内页统一:与首页同一套 金边玻璃 ===== */
+.page:not(#page-home){background:linear-gradient(180deg,rgba(3,12,24,.58),rgba(3,12,24,.46))!important}
+.page:not(#page-home) .eyebrow{color:#d9b866!important;letter-spacing:5px}
+.page:not(#page-home) .page-heading h1{color:#f4de9f!important;text-shadow:0 2px 14px rgba(3,14,28,.8);font-weight:700}
+.page:not(#page-home) .page-heading p{color:rgba(255,246,222,.82)!important}
+.page:not(#page-home) .panel{
+  border:1.6px solid transparent!important;border-radius:28px!important;clip-path:none!important;
+  background:linear-gradient(rgba(6,20,34,.62),rgba(6,20,34,.52)) padding-box,
+             linear-gradient(145deg,#f0cf7a,#c08a2e 40%,#7a5418 65%,#f0cf7a) border-box!important;
+  box-shadow:inset 0 0 0 5px rgba(8,22,34,.0),inset 0 0 0 6px rgba(201,162,77,.22),0 14px 40px rgba(0,0,0,.35)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.page:not(#page-home) .panel-heading{border-bottom:1px solid transparent!important;
+  border-image:linear-gradient(90deg,rgba(240,207,122,.75),rgba(240,207,122,.12)) 1}
+.page:not(#page-home) .panel-heading h2{color:#f4de9f!important;letter-spacing:2px}
+.page:not(#page-home) .field label{color:#fbf0cc!important}
+.page:not(#page-home) .badge{background:rgba(201,162,77,.14)!important;color:#f4de9f!important;border:1px solid rgba(240,207,122,.55)!important;border-radius:999px!important;clip-path:none!important;padding:5px 16px}
+.page:not(#page-home) kbd{background:rgba(201,162,77,.16)!important;color:#f4de9f!important;border:1px solid rgba(240,207,122,.5)!important;border-radius:6px}
+.page:not(#page-home) select,.page:not(#page-home) input[type=text],.page:not(#page-home) textarea{
+  background:rgba(4,14,26,.65)!important;color:#fff!important;border:1px solid rgba(240,207,122,.5)!important;border-radius:12px!important;clip-path:none!important}
+.page:not(#page-home) select:focus,.page:not(#page-home) input:focus{outline:none!important;border-color:#f4de9f!important;box-shadow:0 0 0 3px rgba(240,207,122,.28)!important}
+.page:not(#page-home) .primary.small,.page:not(#page-home) .secondary,.page:not(#page-home) .secondary.small{
+  border-radius:999px!important;clip-path:none!important;font-weight:600;letter-spacing:2px;color:#fff!important;
+  background:linear-gradient(180deg,rgba(94,230,210,.62),rgba(24,150,140,.5))!important;
+  border:1.2px solid rgba(240,207,122,.8)!important;box-shadow:0 6px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35)!important;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.page:not(#page-home) .secondary,.page:not(#page-home) .secondary.small{background:rgba(6,24,36,.55)!important;color:#f4de9f!important}
+.page:not(#page-home) .primary.small:disabled{opacity:.45;filter:grayscale(.3)}
+.page:not(#page-home) .primary.small:hover:not(:disabled),.page:not(#page-home) .secondary:hover{filter:brightness(1.12)}
+.page:not(#page-home) .field,.page:not(#page-home) .form-actions{border-color:rgba(240,207,122,.2)!important}
+/* 修正:面板金边改用遮罩描边,避免金色渗进半透明底 */
+.page:not(#page-home) .panel{border:0!important;position:relative;
+  background:linear-gradient(rgba(6,20,34,.62),rgba(6,20,34,.52))!important;
+  box-shadow:inset 0 0 0 6px rgba(201,162,77,.0),0 14px 40px rgba(0,0,0,.35)!important}
+.page:not(#page-home) .panel::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.7px;pointer-events:none;
+  background:linear-gradient(145deg,#f0cf7a,#c08a2e 40%,#7a5418 65%,#f0cf7a);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.page:not(#page-home) .panel::before{content:"";position:absolute;inset:6px;border-radius:22px;border:1px solid rgba(201,162,77,.22);pointer-events:none;background:none!important}
+/* 面板金边:改用阴影环,稳定;底色更通透 */
+.page:not(#page-home) .panel{
+  background:linear-gradient(rgba(6,20,34,.50),rgba(6,20,34,.40))!important;
+  box-shadow:0 0 0 1.6px #d2a94f,0 0 0 3px rgba(122,84,24,.45),inset 0 0 0 6px rgba(6,20,34,.0),inset 0 0 0 7px rgba(201,162,77,.28),0 14px 40px rgba(0,0,0,.38)!important}
+.page:not(#page-home) .panel::after,.page:not(#page-home) .panel::before{display:none!important}
+/* ===== 内页收尾:输入框/链接/开关/统计块 ===== */
+.page:not(#page-home) .path-box,.page:not(#page-home) .copy-row code,.page:not(#page-home) .copy-row input,.page:not(#page-home) .cheat-toolbar input,.page:not(#page-home) input[type=search]{
+  border:1px solid rgba(240,207,122,.45)!important;border-radius:12px!important;clip-path:none!important;background:rgba(4,14,26,.6)!important;color:#fff!important}
+.page:not(#page-home) .text-button,.page:not(#page-home) .panel a{color:#f0cf7a!important}
+.page:not(#page-home) .text-button:hover{color:#fff4cf!important}
+.page:not(#page-home) .cheat-stats>*,.page:not(#page-home) .coverage>*,.page:not(#page-home) .service{
+  border:1px solid rgba(240,207,122,.32)!important;border-radius:16px!important;clip-path:none!important;background:rgba(4,14,26,.5)!important}
+.page:not(#page-home) .cheat-stats small,.page:not(#page-home) .cheat-stats span{color:rgba(247,232,184,.8)!important}
+.page:not(#page-home) .qr-wrap>*{border-color:rgba(240,207,122,.4)!important;border-radius:16px!important}
+.page:not(#page-home) .switch{border:1px solid rgba(240,207,122,.55)!important;border-radius:999px!important;clip-path:none!important;background:rgba(4,14,26,.6)!important}
+.page:not(#page-home) .switch *{border-radius:999px!important;clip-path:none!important}
+.page:not(#page-home) .switch i,.page:not(#page-home) .switch span,.page:not(#page-home) .switch::after{background:#f0cf7a!important}
+.page:not(#page-home) .step-no,.page:not(#page-home) .steps b,.page:not(#page-home) .steps span:first-child{color:#f0cf7a!important}
+.page:not(#page-home) .secondary:disabled,.page:not(#page-home) .secondary.small:disabled{opacity:.5}
+/* ===== 手机连接页:紧凑双栏,不浪费空间 ===== */
+#page-devices .share-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 180px!important;gap:24px!important;align-items:start}
+#page-devices .qr-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0!important}
+#page-devices .qr-wrap img{width:168px!important;height:168px!important;border-radius:14px}
+#page-devices #qr-off{width:168px;height:168px;display:grid;place-items:center}
+#page-devices .steps{margin-bottom:10px}
+#page-devices .caption{margin-top:12px}
+#page-devices .panel{padding:20px 24px!important}
+#page-devices .code-row strong{font-size:clamp(22px,2.4vw,30px)}
+@media(min-width:900px){
+  #page-devices.page:not([hidden]){display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:20px;align-items:start;align-content:start}
+  #page-devices .page-heading{grid-column:1/-1}
+}
+.page:not(#page-home) .page-heading{margin-bottom:14px!important}
+.page:not(#page-home) .panel+.panel{margin-top:16px}
+#page-devices .panel+.panel{margin-top:0}
+.page [hidden]{display:none!important}
+/* 手机连接页:两个面板等高、顶部对齐 */
+@media(min-width:900px){#page-devices.page:not([hidden]){align-items:stretch!important}}
+#page-devices .panel,#page-devices .panel.subtle{margin:0!important;height:auto;align-self:stretch;display:flex;flex-direction:column;box-sizing:border-box}
+#page-devices .panel.subtle>h2{color:#f4de9f!important;letter-spacing:2px;font-size:18px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid rgba(240,207,122,.4)}
+#page-devices .panel .share-layout{flex:1}
+#page-devices .panel .inline-note{margin-top:auto}
+/* 存档页:编辑器内嵌 */
+#page-save .editor-panel{padding:10px 12px 12px!important}
+#page-save .editor-panel .panel-heading{margin:4px 8px 8px}
+#save-editor-frame{display:block;width:100%;height:max(560px,calc(100vh - 360px));border:0;border-radius:18px;background:transparent}
+#page-save .panel:not(.editor-panel) .path-box{margin-bottom:4px}
+#save-editor-frame{color-scheme:dark}
+#save-editor-frame{height:max(600px,calc(100vh - 250px))!important}
+/* ===== 返回按钮:低调的小号玻璃胶囊,与内容左边对齐 ===== */
+.back{top:max(54px,calc(env(safe-area-inset-top) + 18px))!important;left:max(26px,calc((100vw - 1180px)/2 + 4px))!important;
+  padding:6px 14px 6px 11px!important;font-size:13px!important;letter-spacing:1px!important;font-weight:500;color:rgba(247,232,184,.92)!important;
+  background:rgba(6,20,34,.34)!important;border:1px solid rgba(240,207,122,.4)!important;border-radius:999px!important;
+  box-shadow:none!important;-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);opacity:.82;transition:opacity .15s,background .15s,border-color .15s}
+.back::before,.back::after{display:none!important}
+.back:hover{opacity:1;background:rgba(240,207,122,.16)!important;border-color:rgba(240,207,122,.8)!important}
+
+/* 存档编辑器:去掉外框,整页铺开,内容直接是玻璃方块 */
+#page-save:not([hidden]) .page-heading{display:none!important}
+#page-save:not([hidden]) .editor-panel{position:fixed!important;inset:0!important;z-index:5!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:hidden}
+#page-save:not([hidden]) .editor-panel>.panel-heading{display:none!important}
+#page-save:not([hidden]) .editor-panel::before,#page-save:not([hidden]) .editor-panel::after{display:none!important}
+#page-save:not([hidden]) #save-editor-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important}
+#page-save:not([hidden]) ~ footer,body:has(#page-save:not([hidden])) footer{display:none!important}
+.back{z-index:2000!important}
+</style><script>(function(){
+var back=document.getElementById('back');
+function sync(){var h=location.hash.slice(1)||'home';back.hidden=(h==='home');document.body.style.overflow=(h==='home')?'':'hidden'}
+window.addEventListener('companion-page',sync);window.addEventListener('hashchange',sync);sync();
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!back.hidden)back.click()});
+// 手柄/键盘:方向键在大图标间移动,回车确认
+var dks=[].slice.call(document.querySelectorAll('.dk'));
+document.addEventListener('keydown',function(e){if(!back.hidden)return;var i=dks.indexOf(document.activeElement);
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){var side=e.key==='ArrowLeft'?0:3;dks[(i>=0?(i%3):0)+side].focus();e.preventDefault()}
+ else if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(i<0){dks[0].focus()}else{var base=i<3?0:3,n=(i%3+(e.key==='ArrowDown'?1:2))%3;dks[base+n].focus()}e.preventDefault()}});
+})();
+// 副标题两行与「王国之泪」等宽:用字间距把每一行拉到标题字形宽度
+(function(){var ttl=document.querySelector('h1.ttl');if(!ttl)return;
+function fit(){var tn=[].slice.call(ttl.childNodes).find(function(n){return n.nodeType===3});if(!tn)return;
+ var r=document.createRange();r.selectNodeContents(tn);var lsT=parseFloat(getComputedStyle(ttl).letterSpacing)||0;
+ var target=r.getBoundingClientRect().width-lsT;
+ [].forEach.call(ttl.querySelectorAll('small .zh,small .en'),function(el){
+  el.style.cssText='display:inline-block;letter-spacing:0;padding-left:0;margin:0;width:auto;box-sizing:border-box;text-align:left';
+  var n=el.textContent.length,w0=el.getBoundingClientRect().width,ls=Math.max(0,(target-w0)/(n-1));
+  el.style.cssText='display:block;box-sizing:border-box;text-align:left;margin:0;letter-spacing:'+ls+'px;padding-left:'+ls+'px;width:'+(target+2*ls)+'px';
+  var er=el.getBoundingClientRect();var tc=r.getBoundingClientRect().left+target/2,ec=er.left+ls+target/2;el.style.transform='translateX('+(tc-ec)+'px)'})}
+fit();window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,400)})();
+// 原生壳里:返回按钮通知原生回到原生主页
+(function(){var b=document.getElementById('back');if(!b)return;
+b.addEventListener('click',function(){try{window.webkit.messageHandlers.companion.postMessage({action:'home'})}catch(e){}},true)})();
+</script><script>(function(){function load(){var f=document.getElementById('save-editor-frame');if(!f||f.getAttribute('src'))return;f.setAttribute('src',location.protocol==='file:'?'editor/zelda-totk/index.html':'/editor/zelda-totk/index.html')}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-page="save"]');if(b)setTimeout(load,50)});
+window.addEventListener('hashchange',function(){if(location.hash==='#save')load()});if(location.hash==='#save')load();
+window.addEventListener('companion-page',function(e){if(e.detail==='save'||(e.detail&&e.detail.page==='save'))load()})})()</script></body></html>

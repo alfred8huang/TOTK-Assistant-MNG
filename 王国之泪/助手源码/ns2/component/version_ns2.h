@@ -1,0 +1,110 @@
+#pragma once
+#include <stdint.h>
+#include <string.h>
+#define NS2_PATCHED_SHA256 "af463aa007fe31714ae201a2b9df25e1eb48ef23215530a24d23db0e2a5b5019"
+#define NS2_BUILD_ID "6FC84352F8FF29908D3E708F11BE183A9593C8E6"
+#define NS2_MAIN_SIZE 72057244u
+enum {
+ NS2_SCENE_ROOT=0x3c28300, NS2_SCENE=0x2b0, NS2_COUNT=0x50, NS2_COMPONENTS=0x58,
+ NS2_RESIDENT=0x68, NS2_LINK_COUNT=0x20, NS2_LINKS=0x28, NS2_STRIDE=0x70,
+ NS2_LINK_DATA=8, NS2_ACTOR=0x40, NS2_NAME=0x218, NS2_POS=0x2b4, NS2_ROT=0x2c0,
+ // Static evidence only. No calls, writes or hooks enabled.
+ NS2_SCALAR_ROOT=0x3c21540, NS2_WEATHER_ROOT=0x3bce8a0, NS2_WORLD_SLOT=0x2380,
+ NS2_WISH_ROOT=0x3c222e0, NS2_ENERGY_STORE_A=0x6af6bc, NS2_ENERGY_STORE_B=0x6af708,
+ NS2_LIFE=0x1830, NS2_MAX_LIFE=0x1838, NS2_STAMINA_STORE=0x336ec,
+ NS2_LIFE_VTABLE=0x37d2038, NS2_STAMINA_VTABLE=0x37d1ff0,
+ NS2_LIFE_KEY=0x31ab5580, NS2_MAX_LIFE_KEY=0xfbe01da1, NS2_RUPEE_KEY=0xa77921d7,
+ NS2_LIFE_VALUE=8, NS2_LIFE_HASH=12, NS2_STAMINA_VALUE=0x74, NS2_ENERGY_VALUE=0x44,
+ NS2_FRAME=0x6ae034,
+ NS2_FRAME_RETURN=0x6ae058,
+ NS2_CREATE=0x5be24c,
+ NS2_INT_GET=0x5bed90,
+ NS2_INT_SET=0x307b40,
+ NS2_FLOAT_GET=0x7c43e8,
+ NS2_FLOAT_SET=0x33874,
+ NS2_WEATHER_SET=0x2278250,
+ NS2_WEATHER_RESET=0x22782d4,
+ NS2_SCENE_GET=0xa13a34,
+ NS2_COMPONENT_GET=0x3b81a4,
+ NS2_RESIDENT_GET=0x205c328,
+};
+typedef struct { uint32_t rva, words[4]; } NS2Signature;
+static const NS2Signature ns2_signatures[] = {
+ {NS2_FRAME,{0xf940b668,0x39404109,0x34000709,0xf9403d00}},
+ {NS2_FRAME_RETURN,{0x310006df,0x54000180,0xb94162a9,0x9102e2a8}},
+ {NS2_CREATE,{0xd503237f,0xa9ba7bfd,0xa9016ffc,0x910003fd}},
+ {NS2_INT_GET,{0x34000b42,0xd503237f,0xd100c3ff,0xa9017bfd}},
+ {NS2_INT_SET,{0xd503237f,0xd10103ff,0xa9017bfd,0xf90013f5}},
+ {NS2_FLOAT_GET,{0x340007e2,0xd503237f,0xd100c3ff,0xa9017bfd}},
+ {NS2_FLOAT_SET,{0xd503237f,0xd100c3ff,0xa9017bfd,0xa9024ff4}},
+ {NS2_WEATHER_SET,{0xd503237f,0xa9bd7bfd,0xa90157f6,0xa9024ff4}},
+ {NS2_WEATHER_RESET,{0xd503237f,0xa9bd7bfd,0xf9000bf5,0xa9024ff4}},
+ {NS2_SCENE_GET,{0xf9415a60,0x17fffffc,0xf9400008,0xb40000a8}},
+ {NS2_COMPONENT_GET,{0xf9415a88,0xb4ffffa8,0xb9405109,0x6b13013f}},
+ {NS2_RESIDENT_GET,{0xb9402009,0x340005c9,0xf9401408,0x9000d240}},
+};
+static inline int ns2_image_matches(const void *base,size_t size,const char *hash){
+ if(!base || !hash || size!=NS2_MAIN_SIZE || strcmp(hash,NS2_PATCHED_SHA256))return 0;
+ for(size_t i=0;i<sizeof(ns2_signatures)/sizeof(*ns2_signatures);i++){
+  const NS2Signature *s=ns2_signatures+i;
+  if(s->rva>size-sizeof s->words || memcmp((const char*)base+s->rva,s->words,sizeof s->words))return 0;
+ }
+ return 1;
+}
+typedef struct { unsigned group, rva, original; } NS2CheatSite;
+// Group numbers follow the 28-row audit. 19 has no verified pointer chain.
+static const NS2CheatSite ns2_cheat_sites[] = {
+ {1,0x02c9bf00,0x00000000},
+ {1,0x02c9bf04,0x00000000},
+ {1,0x02c9bf08,0x00000000},
+ {1,0x02c9bf0c,0x00000000},
+ {1,0x02c9bf10,0x00000000},
+ {1,0x001a6c4c,0xf9400008},
+ {2,0x000336e4,0x1f080800},
+ {3,0x006af6bc,0xbd004668},
+ {3,0x006af708,0xbd004668},
+ {4,0x023e426c,0x71000508},
+ {5,0x00213684,0x1e204100},
+ {5,0x00219108,0x1e200c20},
+ {6,0x00037244,0xb9400008},
+ {6,0x00751188,0x1a9f57e0},
+ {6,0x0075147c,0xbd400009},
+ {7,0x001a7a64,0x1a89c115},
+ {7,0x001a7a84,0x52800095},
+ {8,0x006d4a0c,0x1e212000},
+ {8,0x006da780,0x1e280400},
+ {8,0x00639ff8,0x1e212000},
+ {9,0x0246bfb0,0x1e204100},
+ {10,0x0246cf28,0x2d1f8260},
+ {11,0x00042bb0,0x1e2e1008},
+ {11,0x00042c14,0xbd400008},
+ {12,0x00042bb0,0x1e2e1008},
+ {12,0x00042c14,0xbd400008},
+ {13,0x025c1908,0x5a980715},
+ {14,0x01bf0a34,0x12800001},
+ {15,0x0214e8b0,0x12800001},
+ {16,0x00e708f4,0x1e201c42},
+ {17,0x0214f95c,0x12800001},
+ {17,0x0214fa34,0x54fffe2c},
+ {18,0x02c9bf20,0x00000000},
+ {18,0x02c9bf24,0x00000000},
+ {18,0x02c9bf28,0x00000000},
+ {18,0x0001dca4,0xbd415e80},
+ {20,0x00c09fac,0x1e211c41},
+ {21,0x024a1bec,0x97dc5251},
+ {22,0x0087d3c8,0x94906f52},
+ {23,0x000336e4,0x1f080800},
+ {24,0x01c84694,0xb9401268},
+ {25,0x00926cb4,0x1e2e1003},
+ {26,0x00926cb4,0x1e2e1003},
+ {27,0x0206642c,0x1e2e1001},
+ {28,0x02293978,0x1b09a148},
+ {28,0x02c9bf40,0x00000000},
+ {28,0x02c9bf44,0x00000000},
+ {28,0x02c9bf48,0x00000000},
+ {28,0x0054f608,0xb9400901},
+ {28,0x02c9bf60,0x00000000},
+ {28,0x02c9bf64,0x00000000},
+ {28,0x02c9bf68,0x00000000},
+ {28,0x0054f1a4,0xb9400901},
+};

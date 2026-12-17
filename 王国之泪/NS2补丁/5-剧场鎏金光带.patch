@@ -1,0 +1,206 @@
+diff --git a/games/totk/runtime/cache_progress_native.h b/games/totk/runtime/cache_progress_native.h
+new file mode 100644
+index 0000000..d83a439
+--- /dev/null
++++ b/games/totk/runtime/cache_progress_native.h
+@@ -0,0 +1,151 @@
++#pragma once
++#import <QuartzCore/QuartzCore.h>
++
++static NSString *front_cache_background_path(void) {
++    NSBundle *bundle=NSBundle.mainBundle;
++    return [bundle pathForResource:@"LoadingWallpaper" ofType:@"png"] ?:
++           [bundle pathForResource:@"cache-background" ofType:@"jpg"] ?:
++           [bundle pathForResource:@"cache-background" ofType:@"jpg" inDirectory:@"totk"];
++}
++static NSColor *ribbonColor(unsigned rgb, CGFloat alpha){
++    return [NSColor colorWithSRGBRed:((rgb>>16)&255)/255. green:((rgb>>8)&255)/255. blue:(rgb&255)/255. alpha:alpha];
++}
++static id gold(unsigned rgb, CGFloat alpha){return (__bridge id)ribbonColor(rgb,alpha).CGColor;}
++static CAGradientLayer *ribbonGradient(CALayer *parent,NSArray *colors,BOOL horizontal){
++    CAGradientLayer *g=[CAGradientLayer layer];
++    g.colors=colors;g.startPoint=horizontal?CGPointMake(0,.5):CGPointMake(.5,1);
++    g.endPoint=horizontal?CGPointMake(1,.5):CGPointMake(.5,0);
++    [parent addSublayer:g];return g;
++}
++static void ribbonSweep(CALayer *layer,CGFloat from,CGFloat to,CGFloat duration,BOOL reverse){
++    CABasicAnimation *a=[CABasicAnimation animationWithKeyPath:@"transform.translation.x"];
++    a.fromValue=@(from);a.toValue=@(to);a.duration=duration;a.autoreverses=reverse;
++    a.timingFunction=[CAMediaTimingFunction functionWithName:kCAMediaTimingFunctionEaseInEaseOut];
++    a.repeatCount=HUGE_VALF;[layer addAnimation:a forKey:@"sweep"];
++}
++static CAEmitterCell *ribbonDust(unsigned rgb){
++    NSImage *im=[NSImage imageWithSize:NSMakeSize(14,14) flipped:NO drawingHandler:^BOOL(NSRect rect){
++        NSGradient *g=[[NSGradient alloc] initWithStartingColor:ribbonColor(rgb,1) endingColor:ribbonColor(rgb,0)];
++        [g drawInRect:rect relativeCenterPosition:NSZeroPoint];return YES;
++    }];
++    CAEmitterCell *c=[CAEmitterCell emitterCell];
++    c.contents=(__bridge id)[im CGImageForProposedRect:NULL context:nil hints:nil];
++    c.birthRate=1.5;c.lifetime=8;c.velocity=19;c.velocityRange=7;
++    c.emissionLongitude=M_PI_2;c.emissionRange=.38;c.scale=.36;c.scaleRange=.14;
++    c.color=ribbonColor(0xffffff,.15).CGColor;c.alphaSpeed=.2;
++    CAEmitterCell *fade=[CAEmitterCell emitterCell];
++    fade.contents=c.contents;fade.birthRate=12;fade.duration=.1;fade.beginTime=2;
++    fade.lifetime=6;fade.alphaSpeed=-.092;fade.scale=1;
++    c.lifetime=2.1;c.emitterCells=@[fade];
++    return c;
++}
++@interface TK2Caption : CATextLayer
++@property(nonatomic,copy) NSString *stringValue;
++@property(nonatomic,copy) NSDictionary *captionStyle;
++@end
++@implementation TK2Caption
++-(void)setStringValue:(NSString *)text {
++    _stringValue=[text copy];
++    self.string=[[NSAttributedString alloc] initWithString:text attributes:self.captionStyle];
++}
++@end
++static TK2Caption *ribbonLabel(NSView *view,NSString *text,CGFloat size,unsigned color,CGFloat alpha,BOOL digits){
++    TK2Caption *f=[TK2Caption layer];
++    NSFont *font=digits?[NSFont monospacedDigitSystemFontOfSize:size weight:size>20?NSFontWeightMedium:NSFontWeightRegular]:
++        ([NSFont fontWithName:@"PingFangSC-Regular" size:size]?:[NSFont systemFontOfSize:size]);
++    f.captionStyle=@{NSFontAttributeName:font,NSForegroundColorAttributeName:ribbonColor(color,alpha),NSKernAttributeName:@(size==13.5?1.2:0)};
++    f.contentsScale=2;f.truncationMode=kCATruncationEnd;f.stringValue=text;
++    f.actions=@{@"contents":NSNull.null,@"string":NSNull.null};
++    [view.layer addSublayer:f];return f;
++}
++@interface TK2GoldRibbon : NSView
++@property(nonatomic) BOOL indeterminate;
++@property(nonatomic) double doubleValue;
++@property(nonatomic,strong) TK2Caption *stageLabel,*detailLabel;
++-(void)startAnimation:(id)sender;
++@end
++@implementation TK2GoldRibbon {
++    CALayer *_poster,*_track,*_clip,*_flare;
++    CAGradientLayer *_shade,*_title,*_fill,*_shine;
++    CAEmitterLayer *_dust,*_trail;
++    TK2Caption *_percent,*_hint;
++    CGFloat _lastWidth;
++}
++-(instancetype)initWithFrame:(NSRect)frame {
++    if(!(self=[super initWithFrame:frame]))return nil;
++    self.wantsLayer=YES;self.layer.backgroundColor=ribbonColor(0x100f10,1).CGColor;
++    _poster=[CALayer layer];_poster.contentsGravity=kCAGravityResizeAspectFill;_poster.masksToBounds=YES;
++    NSString *path=front_cache_background_path();
++    NSImage *image=path?[[NSImage alloc] initWithContentsOfFile:path]:nil;
++    _poster.contents=(__bridge id)[image CGImageForProposedRect:NULL context:nil hints:nil];
++    [self.layer addSublayer:_poster];
++    _shade=ribbonGradient(self.layer,@[gold(0x0a0c10,0),gold(0x0a0c10,.42),gold(0x0a0c10,.8),gold(0x080a0e,.94)],NO);
++    _shade.locations=@[@0,@.38,@.72,@1];
++    _dust=[CAEmitterLayer layer];_dust.emitterShape=kCAEmitterLayerLine;
++    _dust.emitterCells=@[ribbonDust(0xf6d88b),ribbonDust(0xe5b85c)];[self.layer addSublayer:_dust];
++    CALayer *shadow=[CALayer layer];[self.layer addSublayer:shadow];
++    shadow.shadowColor=NSColor.blackColor.CGColor;shadow.shadowOpacity=.65;shadow.shadowRadius=10;shadow.shadowOffset=CGSizeMake(0,-2);
++    _title=ribbonGradient(shadow,@[gold(0xfff5d6,1),gold(0xe8c46a,1),gold(0xb98932,1)],NO);
++    CATextLayer *mask=[CATextLayer layer];mask.contentsScale=2;
++    NSFont *font=[NSFontManager.sharedFontManager fontWithFamily:@"Songti SC" traits:NSBoldFontMask weight:9 size:38]?:[NSFont fontWithName:@"STSong" size:38]?:[NSFont fontWithName:@"PingFangSC-Semibold" size:38]?:[NSFont boldSystemFontOfSize:38];
++    mask.string=[[NSAttributedString alloc] initWithString:@"塞尔达传说 王国之泪" attributes:@{NSFontAttributeName:font,NSKernAttributeName:@1.5}];
++    _title.mask=mask;
++    CALayer *glow=[CALayer layer];[shadow insertSublayer:glow below:_title];
++    glow.shadowColor=ribbonColor(0xe8c46a,1).CGColor;glow.shadowOpacity=.28;glow.shadowRadius=5;glow.shadowOffset=CGSizeZero;
++    CATextLayer *lit=[CATextLayer layer];lit.contentsScale=2;lit.string=mask.string;lit.opacity=.45;[glow addSublayer:lit];
++    _stageLabel=ribbonLabel(self,@"首次启动 · 正在准备缓存",13.5,0xd7c7a3,.82,NO);
++    _detailLabel=ribbonLabel(self,@"正在准备游戏环境",12.5,0xc8c2b4,.78,YES);
++    _percent=ribbonLabel(self,@"",24,0xf2d58b,1,YES);_percent.alignmentMode=kCAAlignmentRight;
++    _percent.shadowOpacity=.45;_percent.shadowRadius=3;
++    _hint=ribbonLabel(self,@"首次启动需要一些时间，请保持应用在前台运行",11.5,0x9e9789,.65,NO);
++    _hint.alignmentMode=kCAAlignmentRight;
++    _track=[CALayer layer];_track.cornerRadius=1.5;_track.backgroundColor=ribbonColor(0xfff0c8,.14).CGColor;
++    _track.borderWidth=.5;_track.borderColor=ribbonColor(0xfff0c8,.16).CGColor;[self.layer addSublayer:_track];
++    _fill=ribbonGradient(_track,@[gold(0x9e7226,1),gold(0xe6be62,1),gold(0xfff1c1,1)],YES);
++    _fill.cornerRadius=1.5;_fill.shadowColor=ribbonColor(0xf4cb6e,1).CGColor;_fill.shadowOpacity=.65;_fill.shadowRadius=6;_fill.shadowOffset=CGSizeZero;
++    _clip=[CALayer layer];_clip.masksToBounds=YES;[_fill addSublayer:_clip];
++    _shine=ribbonGradient(_clip,@[gold(0xfff4cf,0),gold(0xfffce8,1),gold(0xfff4cf,0)],YES);
++    _shine.startPoint=CGPointMake(0,.4);_shine.endPoint=CGPointMake(1,.6);
++    _flare=[CALayer layer];[_fill addSublayer:_flare];
++    CAGradientLayer *halo=ribbonGradient(_flare,@[gold(0xf5c85f,.55),gold(0xf5c85f,0)],NO);
++    halo.type=kCAGradientLayerRadial;halo.startPoint=CGPointMake(.5,.5);halo.endPoint=CGPointMake(1,1);halo.frame=CGRectMake(-12,-12,24,24);
++    CAShapeLayer *core=[CAShapeLayer layer];CGPathRef disc=CGPathCreateWithEllipseInRect(CGRectMake(-3,-3,6,6),NULL);
++    core.path=disc;CGPathRelease(disc);core.fillColor=ribbonColor(0xfffdf5,1).CGColor;[_flare addSublayer:core];
++    ribbonGradient(_flare,@[gold(0xfffdf5,0),gold(0xfffdf5,1),gold(0xfffdf5,0)],YES).frame=CGRectMake(-18,-.75,36,1.5);
++    _trail=[CAEmitterLayer layer];CAEmitterCell *spark=ribbonDust(0xffda78);spark.emitterCells=nil;
++    spark.birthRate=5;spark.lifetime=.6;spark.alphaSpeed=-.7;spark.color=ribbonColor(0xffda78,.45).CGColor;
++    spark.emissionLongitude=M_PI;spark.emissionRange=.8;spark.scale=.16;spark.scaleRange=.06;
++    _trail.emitterCells=@[spark];[_flare addSublayer:_trail];
++    _indeterminate=YES;return self;
++}
++-(void)setDoubleValue:(double)value{_doubleValue=fmax(0,fmin(100,value));self.needsLayout=YES;}
++-(void)setIndeterminate:(BOOL)value{
++    if(_indeterminate!=value){_indeterminate=value;_lastWidth=0;self.needsLayout=YES;}
++}
++-(void)startAnimation:(id)sender{(void)sender;self.needsLayout=YES;}
++-(void)layout {
++    [super layout];[CATransaction begin];[CATransaction setDisableActions:YES];
++    CGFloat w=self.bounds.size.width,h=self.bounds.size.height,x=MIN(44,w*.045),width=w-2*x;
++    _poster.frame=self.bounds;_shade.frame=CGRectMake(0,0,w,h*.48);
++    _dust.emitterPosition=CGPointMake(w/2,20);_dust.emitterSize=CGSizeMake(w,1);
++    _title.superlayer.frame=CGRectMake(x,108,width,54);
++    _title.frame=_title.superlayer.bounds;_title.mask.frame=_title.bounds;
++    CALayer *glow=_title.superlayer.sublayers.firstObject;glow.frame=_title.frame;glow.sublayers.firstObject.frame=glow.bounds;
++    _stageLabel.frame=NSMakeRect(x,80,MAX(0,width-104),20);
++    _percent.frame=NSMakeRect(w-x-100,77,100,32);_percent.hidden=_indeterminate;
++    _percent.stringValue=[NSString stringWithFormat:@"%.0f%%",_doubleValue];
++    _detailLabel.frame=NSMakeRect(x,36,width<620?width:width-305,17);
++    _hint.hidden=width<620;_hint.frame=NSMakeRect(w-x-300,36,300,17);
++    _track.frame=CGRectMake(x,65,width,3);
++    CGFloat length=width*(_indeterminate?.28:_doubleValue/100.);
++    _fill.bounds=CGRectMake(0,0,length,3);_fill.position=CGPointMake(length/2,1.5);
++    _clip.frame=_fill.bounds;_flare.position=CGPointMake(length,1.5);_flare.hidden=_indeterminate||length<1;
++    _shine.bounds=CGRectMake(0,0,86,3);_shine.position=CGPointMake(0,1.5);
++    if(_lastWidth!=width){
++        _lastWidth=width;[_fill removeAnimationForKey:@"sweep"];
++        if(_indeterminate)ribbonSweep(_fill,0,width-length,1.8,YES);
++        ribbonSweep(_shine,-44,width+44,2.4,NO);
++    }
++    [CATransaction commit];
++}
++@end
+diff --git a/games/totk/runtime/frontend.m b/games/totk/runtime/frontend.m
+index 17b8a24..ff174e9 100644
+--- a/games/totk/runtime/frontend.m
++++ b/games/totk/runtime/frontend.m
+@@ -180,8 +180,14 @@ void runtime_front_hdr_set(int enabled){if(NSThread.isMainThread)front_hdr_apply
+ void runtime_front_hdr_toggle(void){dispatch_async(dispatch_get_main_queue(),^{front_hdr_apply(!front_hdr_enabled());});}
+ 
+ static NSView *bootOverlay;
++#if defined(GAME_TOTK2)
++#import "cache_progress_native.h"
++static TK2Caption *bootStage,*bootDetail;
++static TK2GoldRibbon *bootProgress;
++#else
+ static NSTextField *bootStage,*bootDetail;
+ static NSProgressIndicator *bootProgress;
++#endif
+ static NSView *hudBox;   /* the FPS / shader / load box (TOTKHudBox), nil with TOTK_HUD=corners */
+ static NSView *fpsGraphBox;
+ static int fpsGraphEnabled;
+@@ -302,6 +308,9 @@ void runtime_boot_count(const char *stage,uint64_t done,uint64_t total){
+   if(!bootOverlay||bootOverlay.hidden)return;
+   bootStage.stringValue=s;bootDetail.stringValue=[NSString stringWithFormat:@"%llu / %llu",(unsigned long long)done,(unsigned long long)total];
+   if(total){bootProgress.indeterminate=NO;bootProgress.doubleValue=(double)done/(double)total*100.0;}
++#if defined(GAME_TOTK2)
++  else bootProgress.indeterminate=YES;
++#endif
+  });
+ }
+ void runtime_boot_status(const char *stage,const char *detail){
+@@ -858,6 +867,11 @@ void runtime_front_run(void(*callback)(void)){
+   }
+   metalLayer.drawableSize=CGSizeMake(ww,wh);runtime_aspect_view(ww,wh);
+   metalLayer.framebufferOnly=NO;window.contentView.wantsLayer=YES;window.contentView.layer=metalLayer;
++#if defined(GAME_TOTK2)
++  bootProgress=[[TK2GoldRibbon alloc] initWithFrame:window.contentView.bounds];
++  bootOverlay=bootProgress;bootOverlay.autoresizingMask=NSViewWidthSizable|NSViewHeightSizable;
++  bootStage=bootProgress.stageLabel;bootDetail=bootProgress.detailLabel;
++#else
+   bootOverlay=[[NSView alloc] initWithFrame:window.contentView.bounds];bootOverlay.autoresizingMask=NSViewWidthSizable|NSViewHeightSizable;
+   bootOverlay.wantsLayer=YES;bootOverlay.layer.backgroundColor=[NSColor colorWithCalibratedRed:0.035 green:0.075 blue:0.09 alpha:1].CGColor;
+   bootStage=[NSTextField labelWithString:@(TOTK_UI("正在启动海拉鲁","Starting Hyrule"))];
+@@ -869,6 +883,7 @@ void runtime_front_run(void(*callback)(void)){
+   bootProgress=[[NSProgressIndicator alloc] initWithFrame:NSMakeRect(ww/2-140,wh/2-55,280,10)];
+   bootProgress.minValue=0;bootProgress.maxValue=100;bootProgress.indeterminate=YES;bootProgress.autoresizingMask=NSViewMinXMargin|NSViewMaxXMargin|NSViewMinYMargin|NSViewMaxYMargin;
+   [bootOverlay addSubview:bootStage];[bootOverlay addSubview:bootDetail];[bootOverlay addSubview:bootProgress];
++#endif
+   [window.contentView addSubview:bootOverlay];[bootProgress startAnimation:nil];
+   front_menubar_fps();
+   settings_restore_start();

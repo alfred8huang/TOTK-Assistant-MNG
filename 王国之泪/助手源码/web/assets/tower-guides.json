@@ -1,0 +1,280 @@
+{
+"Tower01": {
+"how": "海拉鲁城堡下方的起点塔，无需解谜。",
+"steps": [
+"完成主线「海拉鲁城堡危机」后，普尔亚会替你激活这座塔。",
+"这是多数人最先到达的塔，直接走到塔底使用发射台即可。"
+],
+"tips": "没解锁时先去推主线，不用自己找入口。",
+"en": {
+"how": "Starting tower below Hyrule Castle; no puzzle.",
+"steps": [
+"Unlocked for you by Purah after the main quest Crisis at Hyrule Castle.",
+"Usually the first tower you reach; just use the launch pad at the base."
+],
+"tips": "If it is not unlocked yet, progress the main quest first."
+}
+},
+"Tower02": {
+"how": "位于监视堡垒西北、新瑟雷纳驿站附近，塔立在一片湖水中央的小岛上。",
+"steps": [
+"到湖岸，用究极手把几块木板拼成一根长木板。",
+"把长木板架到湖中的岩石上，走过去再爬上塔基。",
+"也可以从高处滑翔落到塔上，但体力要充足。"
+],
+"tips": "攀爬前把体力吃满；木板不够就多拼一块。",
+"en": {
+"how": "Northwest of Lookout Landing near New Serenna Stable; the tower stands on an island in a lake.",
+"steps": [
+"At the shore, use Ultrahand to join planks into one long plank.",
+"Lay it across to the rock, walk over and climb the tower base.",
+"Or glide down from above if you have enough stamina."
+],
+"tips": "Start climbing with full stamina; add another plank if short."
+}
+},
+"Tower03": {
+"how": "地图西北角的雪山上，塔建在一座大蘑菇状石柱的顶部。",
+"steps": [
+"最省事：从赫布拉山区高处用滑翔伞飞到塔顶。",
+"从下方走：石柱一侧有一条没修完的木梯，用究极手给断口接上木板，继续往上爬。",
+"途中体力紧张，吃体力料理或用营火加松果制造上升气流。"
+],
+"tips": "准备防寒食物和体力料理，雪山行进较慢。",
+"en": {
+"how": "Far northwest on a snowy mountain, on top of a large stone pillar.",
+"steps": [
+"Easiest: paraglide from the Hebra mountains onto the summit.",
+"From below: use Ultrahand to attach planks to the unfinished ladder or broken bridge and climb.",
+"Stamina is tight: eat a stamina meal mid-climb or make a campfire with a pine cone for an updraft."
+],
+"tips": "Bring cold protection and stamina meals."
+}
+},
+"Tower04": {
+"how": "东北方的山上，从南面的斜坡往上走。",
+"steps": [
+"塔门被落石堵住，要从上方进入。",
+"找到天上落下的、带绿色轨迹的碎石，用倒转乾坤让它升到塔上方。",
+"从塔顶的洞滑翔进去，拨动里面的开关，门就开了。"
+],
+"tips": "也可以直接爬到塔顶：靠体力料理和加速药，总之到顶就行。",
+"en": {
+"how": "Northeast on a mountain; climb the slope from the south.",
+"steps": [
+"Rubble blocks the door, so enter from the top.",
+"Find the falling debris with a green trail and Recall it high above the tower.",
+"Glide down through the roof opening and flip the switch inside to open the door."
+],
+"tips": "Any way of reaching the top works: stamina meals and Haste elixirs help."
+}
+},
+"Tower05": {
+"how": "东北方，塔的终端被一只空中怪物叼走了。",
+"steps": [
+"用追踪箭射中绕塔飞行的怪物：箭头融合奇怪鸟（Keese）眼球或其他追踪类眼球。",
+"捡起掉落的终端，放回塔上的底座。",
+"维修工会自动完成修理，之后就能激活。"
+],
+"tips": "多备几支融合眼球的箭，射偏了还能再试。",
+"en": {
+"how": "Northeast; the console was stolen by a flying monster circling the tower.",
+"steps": [
+"Shoot it with a homing arrow (Keese or other homing eyeball fused).",
+"Pick up the dropped console and place it on its perch.",
+"The repairman fixes it automatically."
+],
+"tips": "Bring several homing arrows."
+}
+},
+"Tower06": {
+"how": "东方的山坡上，塔门打不开，要从下面的洞窟绕进去。",
+"steps": [
+"进入塔下方的萨哈斯拉斜坡洞窟（悬崖上有两个入口）。",
+"把武器和岩石融合做成大锤，砸开褐色岩石，朝地图上的塔图标方向挖。",
+"如果挖到有敌人的房间，说明方向错了。",
+"到塔正下方有三块大白石，用穿天向上穿过天花板进塔。",
+"用究极手取下推拉门旁的两根木棍，维修工就会修好终端。"
+],
+"tips": "挖掘时随时看小地图上的塔位置。",
+"en": {
+"how": "East; the gate is shut, so go in through the cave below.",
+"steps": [
+"Enter Sahasra Slope Cave (two entrances on the cliffs).",
+"Fuse a weapon with a boulder for a hammer; smash the brown rocks and dig toward the tower icon.",
+"If you reach a room with enemies, you went the wrong way.",
+"Under the tower, Ascend through the ceiling past three large white stones.",
+"Remove the two sticks by the sliding door with Ultrahand; the repairman fixes the console."
+],
+"tips": "Watch the minimap while digging."
+}
+},
+"Tower07": {
+"how": "东方拉尼鲁地区的山上，可从伊尔多峡谷方向滑翔一大段后再爬墙。",
+"steps": [
+"塔门被黏稠污泥堵住。",
+"从附近树上摘溅水果，放到污泥旁，用武器击打让它炸开，水会把污泥冲掉。",
+"门打开后进塔激活终端。"
+],
+"tips": "塔前被困在污泥里的人有支线「淤泥缠身」，顺手做掉。",
+"en": {
+"how": "East, Lanayru region, on a mountain; glide from Eldin Canyon then climb.",
+"steps": [
+"Sludge blocks the gate.",
+"Take Splash Fruit from nearby trees, place it by the sludge and hit it to wash the sludge away.",
+"Enter and activate the console."
+],
+"tips": "Do the side quest Mired in Muck with the man stuck in the goo."
+}
+},
+"Tower08": {
+"how": "监视堡垒南边的小山丘，四周围着木桩，有一个波克布林营地（含头目）。",
+"steps": [
+"先手动存档。从塔东面的木阶梯上山。",
+"敌人沿路分布，桥上有炸药桶和滚动的刺球；尽量用远程一个个引开。",
+"敌人靠近时射爆炸药桶；或从桥边落到下一层躲开爆炸。",
+"打开栅门后，抓紧用底座和发射台，别让敌人追上。"
+],
+"tips": "准备好箭矢和回复食物，正面硬打不划算。",
+"en": {
+"how": "South of Lookout Landing on a hill ringed with wooden spikes; a Bokoblin camp with a boss guards it.",
+"steps": [
+"Save first. Take the wooden stairs east of the tower.",
+"Enemies line the path; the bridge has explosive barrels and a rolling spiked ball.",
+"Shoot barrels when enemies are close, or drop down a level to avoid the blast.",
+"Open the gate, then quickly use the pedestal and launch pad."
+],
+"tips": "Bring arrows and healing food; don't fight head-on."
+}
+},
+"Tower09": {
+"how": "西南方的格鲁德峡谷，终端坏了，维修工被困在悬崖下的升降梯上。",
+"steps": [
+"塔前脚手架上有个金属钩，升降梯需要配重。",
+"用究极手把三个方块（金属箱）粘到钩子上，越重升得越高。",
+"按住方向键把方块推远一点再粘上，升降梯升起来后与维修工对话，终端就修好了。"
+],
+"tips": "方块不够就找附近的金属箱。",
+"en": {
+"how": "Southwest, Gerudo Canyon; the console is broken and the repairman is on a cliff elevator.",
+"steps": [
+"The elevator needs counterweight on the metal hook in front of the tower.",
+"Use Ultrahand to stick three square blocks (metal crates) to the hook.",
+"Push blocks far enough before attaching; talk to the repairman when the elevator rises."
+],
+"tips": "Find more crates nearby if short."
+}
+},
+"Tower10": {
+"how": "西南的雪原，入口被积雪埋住，融雪不行，需绕地下河进入。",
+"steps": [
+"准备热辣食物防寒。",
+"从塔北侧找到梅德拉山洞，沿地下河游到尽头，从瀑布落下。",
+"水里有一块木板，用究极手把它横靠在两根木柱上，站上去用穿天进塔。",
+"路上的泡泡青蛙可射下来获得泡泡宝石。"
+],
+"tips": "体力和防寒要充足，雪地行进很慢。",
+"en": {
+"how": "Southwest snowfield; entrance buried in snow, so go around via an underground river.",
+"steps": [
+"Bring warming food.",
+"Find Meadela's Mantle Cave north of the tower; swim the river to the end and drop over the waterfall.",
+"Use Ultrahand to lean the wooden plank against the pillars, stand on it and Ascend into the tower.",
+"Shoot the Bubbulfrog on the way for a Bubbul Gem."
+],
+"tips": "Stamina and cold protection matter here."
+}
+},
+"Tower11": {
+"how": "东南方，塔被荆棘包围，一直下雨会浇灭火焰。",
+"steps": [
+"先烧有小屋檐遮雨的荆棘进入庭院。",
+"门口的荆棘没有遮挡：从建筑工位取三块最大的木板，用究极手拼成长板，架在脚手架之间做成雨棚。",
+"在雨棚下用火焰果等烧掉荆棘，开门激活终端。"
+],
+"tips": "火源别忘了，雨天最好带防雨措施。",
+"en": {
+"how": "Southeast; thorns surround the tower and constant rain puts out fire.",
+"steps": [
+"Burn thorns under small roofs first to reach the courtyard.",
+"For the door thorns, join three of the largest planks and span the scaffolds to make a roof.",
+"Burn the thorns with a Fire Fruit, open the door and activate the console."
+],
+"tips": "Bring a fire source and shelter from the rain."
+}
+},
+"Tower12": {
+"how": "北方的遗迹，塔被四块浮空平台围着，顶上被堵住了。",
+"steps": [
+"站到塔后方的墙上，把最低的那块平台拉下来。",
+"在平台下方装向上的火箭，点燃后把平台托起，升到塔上方。",
+"滑翔到塔顶下方的金色圆环处，用究极手把挡在塔顶的平台移开，触发过场。",
+"回到塔里和维修工对话，再激活终端。"
+],
+"tips": "火箭方向要朝上；摔下来重来即可。",
+"en": {
+"how": "North ruins; four floating platforms surround the tower and one blocks the roof.",
+"steps": [
+"Stand on the wall behind the tower and pull down the lowest platform.",
+"Attach upward rockets, fire them, and launch the platform above the tower.",
+"Glide to the golden ring under the blocking platform and move it with Ultrahand to trigger a cutscene.",
+"Talk to the repairman inside, then activate the console."
+],
+"tips": "Point rockets upward; retry if you fall."
+}
+},
+"Tower13": {
+"how": "南方的山丘，塔本身开着，但终端坏了，需要解救被困的维修工埃尔默森。",
+"steps": [
+"沿塔南侧的悬崖下到附近的波普拉丘陵挖掘现场洞窟。",
+"在维修工所在的栅栏处踩住地板开关，把他放出来。",
+"回到塔下（可以从洞窟天花板用穿天回去），修好的终端就能激活。"
+],
+"tips": "洞窟离塔只有几米。",
+"en": {
+"how": "South; the tower is open but the console is broken, so free the trapped repairman.",
+"steps": [
+"Drop down the cliffs south of the tower to Popla Foothills Excavation Site.",
+"Stand on the floor plate by the repairman's gate.",
+"Return to the tower (Ascend through the cave ceiling) and activate the repaired console."
+],
+"tips": "The cave is only a few meters from the tower."
+}
+},
+"Tower14": {
+"how": "东南的拉尼鲁山，沿盘山路一直往上。",
+"steps": [
+"没有解谜，进塔激活即可。",
+"山上很冷，带耐寒食物（如烤辣椒，可在大天空岛的洞窟入口附近弄到）。",
+"怪物较多，也可以用倒转乾坤借落石快速抄近道。"
+],
+"tips": "带足武器和防寒装备，路程长。",
+"en": {
+"how": "Southeast; follow the spiral road up the mountain.",
+"steps": [
+"No puzzle: enter and activate the tower.",
+"It is cold; bring warming food such as cooked Spicy Peppers.",
+"Many enemies; Recall rubble for a shortcut."
+],
+"tips": "Bring weapons and cold protection; it is a long climb."
+}
+},
+"Tower15": {
+"how": "北方赫布拉地区的山顶，入口被带刺的藤蔓挡住。",
+"steps": [
+"沿山脚的梯子再爬山壁。",
+"用火焰果或火焰发射器烧掉藤蔓。",
+"也可以爬到树上，再滑翔到门口。"
+],
+"tips": "别忘了带火源；防寒食物备一份。",
+"en": {
+"how": "Hebra region mountaintop; spiky vines block the entrance.",
+"steps": [
+"Climb the ladders at the base, then the mountain walls.",
+"Burn the vines with a Fire Fruit or flame emitter.",
+"Alternatively climb a tree and glide to the door."
+],
+"tips": "Carry a fire source and cold protection."
+}
+}
+}

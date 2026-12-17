@@ -1,0 +1,70 @@
+diff --git a/games/totk/runtime/frontend.m b/games/totk/runtime/frontend.m
+index ff174e9..b430a9d 100644
+--- a/games/totk/runtime/frontend.m
++++ b/games/totk/runtime/frontend.m
+@@ -275,9 +275,38 @@ static void note_window_screen(void){
+ }
+ /* The start-up screen goes once a frame was presented and the warm-up is done, or lets the title come before it ends
+    (runtime_warm_title): the player sees the game from here on. */
++#ifdef GAME_TOTK2
++#include "position_ns2.h"
++extern uintptr_t tk2_position_base(void);
++static void tk2_start_tracking(void){
++ const char *dir=getenv("TOTK2_FRAME_DIR");
++ uintptr_t base=tk2_position_base();
++ if(!dir || !*dir || !base)return;
++ NSString *path=[[NSString stringWithUTF8String:dir] stringByAppendingPathComponent:@"position.plist"];
++ static dispatch_source_t sampling;
++ if(sampling)return;
++ sampling=dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER,0,0,dispatch_queue_create("tk2.position",DISPATCH_QUEUE_SERIAL));
++ dispatch_source_set_timer(sampling,DISPATCH_TIME_NOW,200*NSEC_PER_MSEC,20*NSEC_PER_MSEC);
++ dispatch_source_set_event_handler(sampling,^{
++  @autoreleasepool {
++   NS2Position p;
++   BOOL live=ns2_position_read(base,&p);
++   NSMutableDictionary *record=[@{@"time":@([NSDate date].timeIntervalSince1970),
++      @"pid":@(getpid()),@"status":live?@"live":@"no_player"} mutableCopy];
++   if(live)[record addEntriesFromDictionary:@{@"x":@(p.xyz[0]),@"y":@(p.xyz[1]),@"z":@(p.xyz[2]),@"heading":@(p.heading)}];
++   [record writeToFile:path atomically:YES];
++  }
++ });
++ dispatch_resume(sampling);
++}
++#endif
+ static void boot_overlay_hide(void){
+  if(!bootOverlay||bootOverlay.hidden)return;
+  bootOverlay.hidden=YES;
++#ifdef GAME_TOTK2
++ [bootOverlay removeFromSuperview];bootOverlay=nil;bootStage=nil;bootDetail=nil;bootProgress=nil;
++ tk2_start_tracking();
++#endif
+  fprintf(stderr,"[totk-boot] %.3f start-up screen hidden\n",(runtime_now_ns()-bootStartNS)/1e9);
+  if(totk_sr_picture)totk_sr_picture(window.isKeyWindow,runtime_front_window_visible()!=0);
+ }
+diff --git a/games/totk/runtime/loader.c b/games/totk/runtime/loader.c
+index ed5e3b9..74824f4 100644
+--- a/games/totk/runtime/loader.c
++++ b/games/totk/runtime/loader.c
+@@ -33,6 +33,11 @@ static void need(bool c,const char *m) { if(!c) runtime_fail(m); }
+ /* main first, then the subsdk modules the title ships, sdk last: three for TotK and BotW (main, subsdk0, sdk), two for a
+    Switch 2 game such as Donkey Kong Bananza (main, sdk). The tables give the count (scripts/prepare_runtime.py). */
+ #define MAX_MODULES 12
++#ifdef GAME_TOTK2
++#include "version_ns2.h"
++static uintptr_t verified_tk2_base;
++uintptr_t tk2_position_base(void){return verified_tk2_base;}
++#endif
+ static Module modules[MAX_MODULES];
+ static unsigned module_count;
+ #define NM module_count
+@@ -285,6 +290,10 @@ static void map_module(Module *m,const char *dir) {
+  unsigned char digest[32];CC_SHA256(m->base,(CC_LONG)m->file_size,digest);char hex[65];
+  for(unsigned i=0;i<32;i++)snprintf(hex+i*2,3,"%02x",digest[i]);
+  need(!strcmp(hex,m->digest),"image SHA256 differs from verified rewrite");
++#ifdef GAME_TOTK2
++ if(!strcmp(m->name,"main"))
++  verified_tk2_base=ns2_image_matches(m->base,m->file_size,hex)?(uintptr_t)m->base:0;
++#endif
+  need(m->key_off%0x4000==0&&m->key_off+0x4000<=m->patch_off&&m->patch_off<m->size,"key and patch layout");
+  uint64_t *key=(void *)(m->base+m->key_off);
+  for(unsigned i=0;i<8;i++)key[i]=runtime_keys[i]*8;

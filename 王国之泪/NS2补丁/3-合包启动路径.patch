@@ -1,0 +1,89 @@
+--- a/games/totk/app/launcher.m
++++ b/games/totk/app/launcher.m
+@@ -30,6 +30,27 @@
+ #include "../third_party/d2r_gfx/gfx/nvn/totk_shader_contrib.h"
+ #include "../third_party/d2r_gfx/gfx/nvn/totk_contrib_upload.h"
+ 
++static NSString *combinedPath;
++static NSString *combinedResources;
++static NSDictionary *combinedMetadata;
++
++static void resolveCombinedApp(const char *executable) {
++    NSString *mac = [NSString stringWithUTF8String:executable].stringByStandardizingPath.stringByDeletingLastPathComponent;
++    NSString *contents = mac.stringByDeletingLastPathComponent;
++    combinedPath = NSBundle.mainBundle.bundlePath;
++    combinedResources = NSBundle.mainBundle.resourcePath;
++    if (![mac.lastPathComponent isEqual:@"MacOS"] || ![contents.lastPathComponent isEqual:@"Contents"]) return;
++    NSDictionary *info = [NSDictionary dictionaryWithContentsOfFile:[contents stringByAppendingPathComponent:@"Info.plist"]];
++    if ([info[@"CFBundleIdentifier"] isEqual:@"org.macnativegames.totk2"] &&
++        [info[@"CFBundleExecutable"] isEqual:@"TOTK2Launcher"]) {
++        combinedMetadata = info;
++        combinedPath = contents.stringByDeletingLastPathComponent;
++        combinedResources = [contents stringByAppendingPathComponent:@"Resources"];
++    }
++}
++
++static NSDictionary *combinedInfo(void) { return combinedMetadata ?: NSBundle.mainBundle.infoDictionary; }
++
+ static void show_error(NSString *detail) {
+     NSAlert *alert = [NSAlert new];
+     alert.messageText = @"The game could not start";
+@@ -147,7 +168,7 @@
+ static NSString *contrib_file(NSString *data) {
+     NSFileManager *fm = NSFileManager.defaultManager;
+     NSString *old = [data stringByAppendingPathComponent:@"shader-list-contribution.txt"];
+-    NSString *folder = [NSBundle.mainBundle objectForInfoDictionaryKey:@"MNGContributionFolder"];
++    NSString *folder = combinedInfo()[@"MNGContributionFolder"];
+     if (![folder isKindOfClass:NSString.class] || !folder.length || ![fm fileExistsAtPath:folder.stringByDeletingLastPathComponent]) return old;
+     if (![fm createDirectoryAtPath:folder withIntermediateDirectories:YES attributes:nil error:nil]) return old;
+     // the Mac's file (an iPhone / iPad contributes its own, totk_contrib_upload.h). Each game its own file: Tears of the
+@@ -200,7 +221,7 @@
+         p = slash ? slash + 1 : p + seg;
+     }
+     char bundleResolved[PATH_MAX];
+-    const char *bundlePath = NSBundle.mainBundle.bundlePath.fileSystemRepresentation;
++    const char *bundlePath = combinedPath.fileSystemRepresentation;
+     const char *bundle = (bundlePath && realpath(bundlePath, bundleResolved)) ? bundleResolved : bundlePath;
+     if (bundle && path_is_inside_bundle(normalized, bundle)) {
+         if (errorOut) *errorOut = @"DM_SAVE must be outside the app bundle.";
+@@ -283,14 +304,15 @@
+ /* Returns -1 with *boot set to the arguments the game boots with (rewritten folder, "boot"), or the status to exit with. */
+ int runtime_app_launch(int argc, char **argv, char ***boot) {
+     @autoreleasepool {
+-        NSString *root = [NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:@"totk"];
++        resolveCombinedApp(argv[0]);
++        NSString *root = [combinedResources stringByAppendingPathComponent:@"totk"];
+         NSString *binary = [root stringByAppendingPathComponent:@"rewritten/" TOTK_GAME_DIR "/main.patched.bin"];   // the game's code
+         /* --check (build_app.py, once after packaging): only look that the game is there and exit. The first run of a new
+            app is when macOS scans the whole bundle (minutes for 16 GB, with nothing on screen); doing it during the build
+            makes the player's first start immediate. */
+         if (argc > 1 && !strcmp(argv[1], "--check")) {
+             int ok = access(binary.fileSystemRepresentation, R_OK) == 0;
+-            NSString *declared = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
++            NSString *declared = combinedInfo()[@"CFBundleShortVersionString"];
+             ok = ok && [declared isEqualToString:@TOTK_GAME_VERSION];
+             printf("%s: game version %s\n", ok ? "ok" : "missing game files or version mismatch", TOTK_GAME_VERSION);
+             return ok ? 0 : 1;
+@@ -377,7 +399,7 @@
+             if (!size) { show_error(@"The game files are missing from this app. Build it again with build_app.py."); return 1; }
+             NSMutableArray<NSString *> *places = [NSMutableArray array];
+             for (id place in @[[NSUserDefaults.standardUserDefaults stringForKey:@"MNGGameDataFolder." TOTK_GAME_DIR] ?: @"",
+-                               [NSBundle.mainBundle objectForInfoDictionaryKey:@"MNGGameDataFolder"] ?: @"",
++                               combinedInfo()[@"MNGGameDataFolder"] ?: @"",
+                                [data stringByAppendingPathComponent:@"GameData"]])
+                 if ([place isKindOfClass:NSString.class] && [place length] && ![places containsObject:place]) [places addObject:place];
+             NSString *library = nil;
+@@ -417,11 +439,11 @@
+         setenv("TOTK_SLOT_OWNER", "user", 0);
+         setenv("TOTK_SLOT_PURPOSE", "player", 0);
+         /* The commit the app was built from (build_app.py MNGSourceCommit): the HUD box shows it (runtime/frontend.m). */
+-        NSString *commit = [NSBundle.mainBundle objectForInfoDictionaryKey:@"MNGSourceCommit"];
++        NSString *commit = combinedInfo()[@"MNGSourceCommit"];
+         if ([commit isKindOfClass:NSString.class] && commit.length) setenv("TOTK_SOURCE_COMMIT", commit.UTF8String, 1);
+         /* The MNG Launcher that built or last updated the app (build_app.py MNGLauncherVersion): before the commit in the
+            HUD box's build line (shared/runtime/hud_box.h hud_build_text). */
+-        NSString *builder = [NSBundle.mainBundle objectForInfoDictionaryKey:@"MNGLauncherVersion"];
++        NSString *builder = combinedInfo()[@"MNGLauncherVersion"];
+         if ([builder isKindOfClass:NSString.class] && builder.length) setenv("TOTK_LAUNCHER_VERSION", builder.UTF8String, 1);
+         NSString *contrib = totk_inbox_claim(env_or("TOTK_SHADER_CONTRIB", contrib_file(data)));   // this game's file only
+         setenv("TOTK_SHADER_CONTRIB", contrib.fileSystemRepresentation, 1);

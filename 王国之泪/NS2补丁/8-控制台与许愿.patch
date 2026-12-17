@@ -1,0 +1,50 @@
+--- a/games/totk/third_party/d2r_gfx/gfx/nvn/hle_nvn.c
++++ b/games/totk/third_party/d2r_gfx/gfx/nvn/hle_nvn.c
+@@ -115,6 +115,13 @@ void *nvn_slot_fn(const char *name) {
+     for (unsigned i = 0; i < NVN_NFUNC; i++) if (!strcmp(nvn_names[i], name)) return nvn_slot[i].fn;
+     die("nvn_slot_fn: unknown %s", name);
+ }
++#ifdef GAME_TOTK2
++void **runtime_companion_syncwait_slot(void) {
++    nvn_init_slots();
++    for (unsigned i = 0; i < NVN_NFUNC; i++) if (!strcmp(nvn_names[i], "nvnSyncWait")) return &nvn_slot[i].fn;
++    return NULL;
++}
++#endif
+ void *runtime_hle_wrap(void *fn);   // runtime/hle_stack.c: run on the calling guest thread's host stack
+ void *runtime_hle_wrap_named(void *fn, const char *name);   // the same, with the NVN name for diagnostics (hletrace)
+ /* names.txt holds the Switch 1 NVN names first (523, up to nvnDeviceSetCheckpointMaxCallStacksDepth), then the Switch 2's
+--- a/games/totk/runtime/frontend.m
++++ b/games/totk/runtime/frontend.m
+@@ -277,7 +277,7 @@ static void note_window_screen(void){
+ /* The start-up screen goes once a frame was presented and the warm-up is done, or lets the title come before it ends
+    (runtime_warm_title): the player sees the game from here on. */
+ #ifdef GAME_TOTK2
+-#include "position_ns2.h"
++#include "wish_ns2.h"
+ extern uintptr_t tk2_position_base(void);
+ extern int tk2_cheat_start(void),runtime_cheats_state(int),runtime_cheats_set(int,int);
+ extern const char *runtime_cheats_name(int);
+@@ -309,7 +309,8 @@ static void tk2_start_tracking(void){
+  const char *dir=getenv("TOTK2_FRAME_DIR");
+  uintptr_t base=tk2_position_base();
+  if(!dir || !*dir || !base)return;
+- NSString *path=[[NSString stringWithUTF8String:dir] stringByAppendingPathComponent:@"position.plist"];
++ NSString *folder=[NSString stringWithUTF8String:dir];
++ NSString *path=[folder stringByAppendingPathComponent:@"position.plist"];
+  static dispatch_source_t sampling;
+  if(sampling)return;
+  sampling=dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER,0,0,dispatch_queue_create("tk2.position",DISPATCH_QUEUE_SERIAL));
+@@ -322,10 +323,11 @@ static void tk2_start_tracking(void){
+       @"pid":@(getpid()),@"status":live?@"live":@"no_player"} mutableCopy];
+    if(live)[record addEntriesFromDictionary:@{@"x":@(p.xyz[0]),@"y":@(p.xyz[1]),@"z":@(p.xyz[2]),@"heading":@(p.heading)}];
+    [record writeToFile:path atomically:YES];
++   ns2_wish_poll(folder.UTF8String,base,live?1:0);
+   }
+  });
+  dispatch_resume(sampling);
+- NSString *folder=[NSString stringWithUTF8String:dir], *session=NSUUID.UUID.UUIDString;
++ NSString *session=NSUUID.UUID.UUIDString;
+  // Same queue as the native cheat tab and reload. A blocked main queue cannot accumulate requests.
+  static dispatch_source_t controls;
+  controls=dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER,0,0,dispatch_get_main_queue());

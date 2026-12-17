@@ -1,0 +1,62 @@
+diff --git a/games/totk/companion/position-reader.c b/games/totk/companion/position-reader.c
+--- a/games/totk/companion/position-reader.c
++++ b/games/totk/companion/position-reader.c
+@@ -19,8 +19,10 @@
+ // The current runtime keeps three module records at this image offset. Its
+ // exported lookup calls strcmp on uninitialized records during startup.
+ static uintptr_t safe_module(uintptr_t image) {
+- for (unsigned i=0;i<3;i++) {
+-  uintptr_t entry=image+0x253000+(uintptr_t)i*0xc0, name=ptr(entry); char n[5];
++ /* 0x253000: earlier host build; 0x2e8008: host build with runtime_module_base at 0x17a4. */
++ static const uintptr_t tables[2]={0x253000,0x2e8008};
++ for (unsigned t=0;t<2;t++) for (unsigned i=0;i<3;i++) {
++  uintptr_t entry=image+tables[t]+(uintptr_t)i*0xc0, name=ptr(entry); char n[5];
+   if (name && rd(name,n,sizeof n) && !memcmp(n,"main",5)) return ptr(entry+0xa8);
+  }
+  return 0;
+@@ -54,11 +56,17 @@
+  companion_cheat_get = (int (*)(int))dlsym(RTLD_DEFAULT,"runtime_companion_cheat_get");
+  companion_cheat_set = (int (*)(int,int))dlsym(RTLD_DEFAULT,"runtime_companion_cheat_set");
+  companion_experimental = companion_main_base && companion_stamina_ready && companion_stamina_get && companion_stamina_set && companion_cheat_get && companion_cheat_set;
+- if(!companion_experimental && (uintptr_t)lookup-image!=0x182c) return NULL;
++ uintptr_t lookup_off=(uintptr_t)lookup-image;
++ if(!companion_experimental && lookup_off!=0x182c && lookup_off!=0x17a4){
++  FILE *f=fopen(output,"w"); if(f){fprintf(f,"{\"status\":\"waiting\",\"time\":0,\"pid\":%d,\"message\":\"游戏程序版本不匹配(接口位置 0x%lx)\"}\n",getpid(),(unsigned long)lookup_off);fclose(f);} return NULL;
++ }
+  // Refuse other host builds: the record offset is specific to this binary.
+  const unsigned char expected[]={0xf4,0x4f,0xbe,0xa9,0xfd,0x7b,0x01,0xa9,0xfd,0x43,0x00,0x91,0xf3,0x03,0x00,0xaa,0x94,0x12,0x00,0xd0,0x94,0x02,0x00,0x91};
+  unsigned char actual[sizeof expected];
+- if(!companion_experimental && (!rd(image+0x182c,actual,sizeof actual)||memcmp(actual,expected,sizeof actual))) {
++ const unsigned char expected_b[]={0xf6,0x57,0xbd,0xa9,0xf4,0x4f,0x01,0xa9,0xfd,0x7b,0x02,0xa9,0xfd,0x83,0x00,0x91};
++ int match=lookup_off==0x182c ? (rd(image+0x182c,actual,sizeof actual)&&!memcmp(actual,expected,sizeof actual))
++                               : (rd(image+0x17a4,actual,sizeof expected_b)&&!memcmp(actual,expected_b,sizeof expected_b));
++ if(!companion_experimental && !match) {
+   FILE *f=fopen(output,"w"); if(f){fprintf(f,"{\"status\":\"waiting\",\"time\":0,\"pid\":%d,\"message\":\"游戏程序版本校验未通过\"}\n",getpid());fclose(f);} return NULL;
+  }
+  wish_init();
+@@ -81,6 +89,7 @@
+ #ifdef HC_EMBEDDED_COMPANION
+ /* Older assistants can inject their own copy; do not start a second worker. */
+ __attribute__((used)) const char runtime_embedded_companion_marker[]="HC_EMBEDDED_COMPANION_V1";
++__attribute__((used)) const char runtime_embedded_companion_launch_contract[]="HC_EMBEDDED_COMPANION_V2";
+ static int externally_injected_companion(void){
+  const char *list=getenv("DYLD_INSERT_LIBRARIES");
+  if(!list)return 0;
+@@ -98,12 +107,11 @@
+  if(externally_injected_companion())return;
+ #endif
+  const char *p=getenv("TOTK_LIVE_MAP_STATE");if(!p||!*p||strlen(p)>=sizeof output)return;
+- const char *name=getprogname(); if(!name || strcmp(name,"totk-native"))return;
+- /* The experimental instant-switch veneers patch ~30 game instructions at launch
+-  * whether or not any switch is on, and they replace cheats/cheats.txt. The console
+-  * (position, wish, weather, values) does not need them, so they are no longer
+-  * forced on here. An explicit HC_EXPERIMENTAL_STAMINA=1 from outside still works. */
+-
++#ifndef HC_EMBEDDED_COMPANION
++ const char *name=getprogname();
++ if(!name || (strcmp(name,"totk-native") && strcmp(name,"TOTK")))return;
++#endif
++ /* Experimental veneers replace the native catalogue. Require explicit opt-in. */
+  const char *required=getenv("HC_WISH_TEST_PROFILE");
+  if(required&&*required){
+   const char *actual=getenv("TOTK_PROFILE_DIR");char want[PATH_MAX],have[PATH_MAX];

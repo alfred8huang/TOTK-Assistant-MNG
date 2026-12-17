@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>王国之泪 NS2 · 冒险助手</title>
+  <link rel="stylesheet" href="/ns2-launcher.css">
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true"></div>
+  <div class="bg-veil" aria-hidden="true"></div>
+
+  <div class="overlay-shell" id="overlay-shell">
+    <nav class="subnav" aria-label="功能切换">
+      <div class="subnav-primary">
+        <button class="back" id="back" type="button" aria-label="返回原生首页">‹ 返回</button>
+        <span class="subnav-sep" aria-hidden="true"></span>
+        <button class="subnav-pill" type="button" data-page="settings">画质与渲染</button>
+        <button class="subnav-pill" type="button" data-page="cheats">金手指</button>
+        <button class="subnav-pill" type="button" data-page="devices">手机连接</button>
+      </div>
+      <div class="subnav-secondary" aria-label="次级工具与外链">
+        <button class="subnav-pill is-secondary" type="button" data-page="save">存档编辑</button>
+        <button class="subnav-pill is-secondary" type="button" data-page="resources">离线资源</button>
+        <button class="subnav-pill is-secondary" type="button" data-page="capabilities">伴侣能力</button>
+        <span class="subnav-sep" aria-hidden="true"></span>
+        <a class="subnav-link is-secondary" href="/">地图与攻略 ↗</a>
+        <a class="subnav-link is-secondary" href="/blueprints.html">蓝图库 ↗</a>
+      </div>
+    </nav>
+
+    <div class="alert-bar" id="error-banner" role="alert" hidden>
+      <span class="alert-icon" aria-hidden="true">!</span>
+      <span id="error"></span>
+      <button class="alert-dismiss" id="error-dismiss" type="button" aria-label="关闭提示">×</button>
+    </div>
+
+    <main class="pages">
+      <!-- 画质与渲染 -->
+      <section class="page" id="page-settings">
+        <header class="page-heading">
+          <span class="eyebrow">LAUNCH &amp; GRAPHICS · NS2 EDITION</span>
+          <h1>画质与渲染</h1>
+          <p>一键切换渲染场景预设，实时评估像素负载与功耗，并管理语言、分辨率、画质模式与实时锁帧。</p>
+        </header>
+
+        <div class="panel" id="render-preset-panel">
+          <div class="panel-heading">
+            <h2>一键渲染预设与负载分析</h2>
+            <span class="badge" id="render-load-badge">读取中…</span>
+          </div>
+
+          <div class="preset-grid" id="render-preset-group" role="group" aria-label="一键渲染预设">
+            <button class="preset-card" type="button" data-preset="eco">
+              <div class="preset-card-top">
+                <strong>低温省电 / iPad 甜点</strong>
+                <span class="preset-tag">轻量</span>
+              </div>
+              <small>1280×720 · MetalFX · 60 Hz · 锁帧 60</small>
+            </button>
+            <button class="preset-card" type="button" data-preset="balanced">
+              <div class="preset-card-top">
+                <strong>NS2 原生均衡</strong>
+                <span class="preset-tag">均衡</span>
+              </div>
+              <small>2048×1152 · MetalFX · 60 Hz · 自动锁帧</small>
+            </button>
+            <button class="preset-card" type="button" data-preset="max" id="preset-max" hidden>
+              <div class="preset-card-top">
+                <strong>桌面满血 4K/5K</strong>
+                <span class="preset-tag">高负载</span>
+              </div>
+              <small id="preset-max-desc">高分辨率模式 · 60 Hz</small>
+            </button>
+          </div>
+
+          <div class="render-analysis-bar" id="render-analysis-bar" aria-live="polite">
+            <div class="analysis-cell">
+              <span class="analysis-label">实际生效渲染分辨率</span>
+              <strong id="analysis-res">—</strong>
+              <small id="analysis-res-note">读取中…</small>
+            </div>
+            <div class="analysis-cell">
+              <span class="analysis-label">单帧像素量倍率</span>
+              <strong id="analysis-scale">—</strong>
+              <small id="analysis-scale-note">相对 720p 基准</small>
+            </div>
+            <div class="analysis-cell">
+              <span class="analysis-label">目标与实时锁帧</span>
+              <strong id="analysis-fps">—</strong>
+              <small id="analysis-fps-note">帧率上限</small>
+            </div>
+            <div class="analysis-cell">
+              <span class="analysis-label">预估功耗 / 发热等级</span>
+              <strong id="analysis-load">—</strong>
+              <small id="analysis-load-note">负载评估中</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>游戏偏好</h2>
+            <span class="badge">下次启动生效</span>
+          </div>
+
+          <div class="settings-grid">
+            <div class="setting-field">
+              <div class="field-label-row">
+                <label class="field-label" for="setting-language">游戏语言</label>
+                <span class="field-meta">12 语种 · 下次启动生效</span>
+              </div>
+              <select class="select-input" id="setting-language" aria-label="游戏语言">
+                <option value="zh-Hans">简体中文（zh-Hans）</option>
+                <option value="zh-Hant">繁體中文（zh-Hant）</option>
+                <option value="en-US">English（en-US）</option>
+                <option value="ja">日本語（ja）</option>
+                <option value="ko">한국어（ko）</option>
+                <option value="fr">Français（fr）</option>
+                <option value="de">Deutsch（de）</option>
+                <option value="es">Español（es）</option>
+                <option value="it">Italiano（it）</option>
+                <option value="nl">Nederlands（nl）</option>
+                <option value="ru">Русский（ru）</option>
+                <option value="pt-BR">Português (Brasil)（pt-BR）</option>
+              </select>
+            </div>
+
+            <div class="setting-field">
+              <div class="field-label-row">
+                <span class="field-label">渲染分辨率</span>
+                <span class="field-meta" id="res-meta">下次启动生效</span>
+              </div>
+              <div class="seg-track seg-3" id="res-group" role="radiogroup" aria-label="渲染分辨率">
+                <button class="seg-opt" type="button" role="radio" aria-checked="false" data-res="1280x720">
+                  <strong>1280×720</strong>
+                  <small>720p 轻量</small>
+                </button>
+                <button class="seg-opt" type="button" role="radio" aria-checked="false" data-res="2048x1152">
+                  <strong>2048×1152</strong>
+                  <small>NS2 原生画布</small>
+                </button>
+                <button class="seg-opt" type="button" role="radio" aria-checked="false" data-res="2560x1440">
+                  <strong>2560×1440</strong>
+                  <small>1440p 高清</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-field setting-field-spaced">
+            <div class="field-label-row">
+              <span class="field-label">目标帧率上限（fps）</span>
+              <span class="field-meta">下次启动生效</span>
+            </div>
+            <div class="seg-track seg-5" id="target-fps-group" role="radiogroup" aria-label="目标帧率上限">
+              <button class="seg-opt" type="button" role="radio" aria-checked="false" data-target-fps="30">
+                <strong>30</strong>
+                <small>Hz</small>
+              </button>
+              <button class="seg-opt" type="button" role="radio" aria-checked="false" data-target-fps="40">
+                <strong>40</strong>
+                <small>Hz</small>
+              </button>
+              <button class="seg-opt" type="button" role="radio" aria-checked="false" data-target-fps="60">
+                <strong>60</strong>
+                <small>Hz</small>
+              </button>
+              <button class="seg-opt" type="button" role="radio" aria-checked="false" data-target-fps="90">
+                <strong>90</strong>
+                <small>Hz</small>
+              </button>
+              <button class="seg-opt" type="button" role="radio" aria-checked="false" data-target-fps="120">
+                <strong>120</strong>
+                <small>Hz</small>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>NS2 画质模式</h2>
+            <span class="badge" id="graphics-badge">读取中…</span>
+          </div>
+
+          <div class="graphics-grid" id="graphics-group" role="radiogroup" aria-label="画质模式"></div>
+
+          <p class="inline-note" id="graphics-note">
+            <code>native4k</code> / <code>mfx5k</code> / <code>native5k</code> 会覆盖上方渲染分辨率，下次启动生效，最终是否生效仍以游戏支持位为准。
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>实时锁帧（fpslock）</h2>
+            <div class="badge-group">
+              <span class="badge is-ok">实时生效</span>
+              <span class="badge" id="current">等待游戏连接</span>
+            </div>
+          </div>
+
+          <div class="fps-track" id="fps-group" role="radiogroup" aria-label="实时锁帧挡位">
+            <button class="fps-opt" type="button" role="radio" aria-checked="false" data-fps="auto">
+              <strong>自动</strong>
+              <small>沿用原生</small>
+            </button>
+            <button class="fps-opt" type="button" role="radio" aria-checked="false" data-fps="0">
+              <strong>不限</strong>
+              <small>解除上限</small>
+            </button>
+            <button class="fps-opt" type="button" role="radio" aria-checked="false" data-fps="30">
+              <strong>30</strong>
+              <small>FPS</small>
+            </button>
+            <button class="fps-opt" type="button" role="radio" aria-checked="false" data-fps="40">
+              <strong>40</strong>
+              <small>FPS</small>
+            </button>
+            <button class="fps-opt" type="button" role="radio" aria-checked="false" data-fps="60">
+              <strong>60</strong>
+              <small>FPS</small>
+            </button>
+          </div>
+
+          <div class="mfx-notice" id="mfx-notice" hidden>
+            <span class="mfx-dot" aria-hidden="true"></span>
+            <div>
+              <strong>MetalFX 补帧控制中</strong>
+              <p>当前帧率由 MetalFX 补帧接管，手动锁帧已暂时锁定以避免冲突（HTTP 409）。退出补帧后可重新切换。</p>
+            </div>
+          </div>
+
+          <p class="inline-note" id="fps-foot">选择「自动」将恢复游戏启动时的原生帧率设置。</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>快速启动与手柄</h2>
+            <span class="badge is-ok" id="service-badge">本机服务已就绪</span>
+          </div>
+          <div class="launch-row">
+            <div>
+              <p class="description" id="launch-note">以当前语言、分辨率、画质与锁帧配置启动王国之泪 NS2。进入游戏后可在菜单中启用 Switch 2 蓝牙手柄。</p>
+            </div>
+            <button class="primary" id="start-game" type="button">
+              <span id="start-label">启动游戏</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- NS2 金手指 -->
+      <section class="page" id="page-cheats" hidden>
+        <header class="page-heading">
+          <span class="eyebrow">NS2 RUNTIME CHEATS · 27 GROUPS</span>
+          <h1>NS2 金手指</h1>
+          <p>支持游戏启动前预设（进游戏自动生效）与运行时实时回执同步；互斥条目（如伤害倍率、去雾/复雾）自动联动。</p>
+        </header>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>预设与实时开关列表</h2>
+            <div class="badge-group">
+              <span class="badge" id="cheat-status-badge">读取中…</span>
+            </div>
+          </div>
+
+          <div class="cheat-toolbar">
+            <input
+              class="search-input"
+              id="cheat-search"
+              type="search"
+              placeholder="搜索金手指名称或编号（0–26）…"
+              autocomplete="off"
+              aria-label="搜索金手指"
+            >
+            <span class="badge cheat-count-badge" id="cheat-count-badge">已开启 0 / 27</span>
+            <button class="secondary btn-compact btn-warn" id="cheat-clear-all" type="button" disabled>一键全关</button>
+            <button class="secondary btn-compact" id="cheat-refresh" type="button">刷新状态</button>
+          </div>
+
+          <div class="empty-state" id="cheat-empty">
+            <strong>等待 NS2 游戏运行时就绪</strong>
+            <p>进入游戏后自动就绪，每次运行默认关闭，第 19 组月球跳暂未接入。</p>
+          </div>
+
+          <ul class="cheat-list" id="cheat-list" hidden></ul>
+
+          <p class="inline-note" id="cheat-foot">
+            每次仅下发一条指令；收到游戏回执（ack）后落定开关状态。若存在冲突或不可用条目，将在对应行内标明原因。
+          </p>
+        </div>
+      </section>
+
+      <!-- 手机连接 -->
+      <section class="page" id="page-devices" hidden>
+        <header class="page-heading">
+          <span class="eyebrow">A SECOND SCREEN FOR YOUR JOURNEY</span>
+          <h1>地图，就在手边</h1>
+          <p>在同一局域网或私人 Tailscale 隧道中，用手机或平板输入 8 位访问密码只读查看地图与攻略。</p>
+        </header>
+
+        <div class="devices-grid">
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>允许局域网只读访问</h2>
+              <label class="switch" title="开启或关闭局域网只读共享">
+                <input id="lan" type="checkbox" aria-label="局域网只读共享地图与攻略">
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="access-code-card" id="access-code-card">
+              <div class="access-code-main">
+                <span class="caption">8 位访问密码（远端登录必填）</span>
+                <div class="access-code-value" id="access-code" aria-label="8 位访问密码">—— ——</div>
+              </div>
+              <div class="access-code-actions">
+                <button class="secondary btn-compact" id="copy-code" type="button">复制密码</button>
+                <button class="secondary btn-compact" id="rotate-code" type="button">更换密码</button>
+              </div>
+            </div>
+            <p class="code-warning">更换密码或关闭共享将立即清除已登录会话并断开全部远端设备；HTTP 明文传输，请仅在可信网络使用。</p>
+
+            <div class="share-layout">
+              <div class="share-info">
+                <div class="steps">
+                  <span>01</span><p>手机与 Mac 接入同一可信 Wi-Fi，或登录同一 Tailscale 网络。</p>
+                  <span>02</span><p>开启右上角开关，扫码或复制地址，输入上方 8 位密码登录。</p>
+                  <span>03</span><p>关窗后助手会在菜单栏后台常驻，不会中断手机副屏连接。</p>
+                </div>
+
+                <div class="lan-status-row">
+                  <span class="badge" id="lan-state-badge">已关闭</span>
+                  <span class="caption-tag">只读 · 默认关闭 · 会话绑定 IP</span>
+                </div>
+
+                <label class="caption">局域网访问地址</label>
+                <div class="lan-empty" id="lan-empty">
+                  <p id="lan-empty-text">共享已关闭。开启后将自动列出当前 Mac 的可用局域网地址。</p>
+                </div>
+                <ul class="url-list" id="urls" hidden></ul>
+              </div>
+
+              <div class="qr-wrap">
+                <img id="qr" width="168" height="168" alt="连接局域网离线地图的二维码" hidden>
+                <div class="qr-off" id="qr-off">共享已关闭</div>
+                <p id="qr-caption">开启后用手机相机扫码</p>
+              </div>
+            </div>
+
+            <p class="inline-note" id="share-hint">Mac 需保持开机；关闭主窗口不会退出服务，可在顶部菜单栏「王泪 NS2」快速开关共享。</p>
+          </div>
+
+          <div class="panel subtle">
+            <h2>只读安全边界</h2>
+            <p class="description">局域网共享默认关闭，远端设备登录校验通过后仅可只读浏览离线地图与攻略。</p>
+            <ul class="rules-list">
+              <li>登录需输入 <strong>8 位访问密码</strong>（60 秒内错码 10 次触发 429 限流）。</li>
+              <li>远端仅可访问地图静态资源与<strong>已缓存瓦片</strong>，未缓存瓦片返回 404 且不触发在线拉取。</li>
+              <li>启动设置、金手指、存档编辑与状态接口均严格限制在本机回环。</li>
+              <li>自动过滤 <code>169.254.*</code> 链路本地地址，并自动识别 <code>100.64/10</code> Tailscale 隧道地址。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel tailscale-panel" id="tailscale-panel" hidden>
+          <div class="panel-heading">
+            <h2>Tailscale 远程访问</h2>
+            <span class="badge is-ok">100.64/10 隧道识别</span>
+          </div>
+          <p class="description">已检测到本机 Tailscale 虚拟网段（100.64.0.0/10）地址，可在外网通过私人隧道只读访问，同样需使用上方 8 位访问密码。</p>
+          <div class="share-layout tailscale-layout">
+            <div class="share-info">
+              <label class="caption">Tailscale 隧道地址</label>
+              <ul class="url-list" id="tailscale-urls"></ul>
+            </div>
+            <div class="qr-wrap">
+              <img id="tailscale-qr" width="168" height="168" alt="Tailscale 远程访问二维码" hidden>
+              <div class="qr-off" id="tailscale-qr-off">无隧道地址</div>
+              <p id="tailscale-qr-caption">Tailscale 客户端连通后扫码</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 离线资源 -->
+      <section class="page" id="page-resources" hidden>
+        <header class="page-heading">
+          <span class="eyebrow">OFFLINE MAPS &amp; TILES</span>
+          <h1>离线资源</h1>
+          <p>地图底图在浏览时自动缓存；也可以按需选择精简或完整清晰度一次性缓存，随时暂停与续下补缺。</p>
+        </header>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>清晰度与缓存模式</h2>
+            <span class="badge" id="offline-mode-badge">读取中…</span>
+          </div>
+
+          <div class="seg-track seg-2" id="offline-mode-group" role="radiogroup" aria-label="离线地图模式">
+            <button class="seg-opt" type="button" role="radio" aria-checked="false" data-offline-mode="lite">
+              <strong>精简模式（0–5 级）</strong>
+              <small>4,095 张瓦片 · 体积更小，推荐日常使用</small>
+            </button>
+            <button class="seg-opt" type="button" role="radio" aria-checked="false" data-offline-mode="full">
+              <strong>完整模式（0–6 级）</strong>
+              <small>16,383 张瓦片 · 最高放大倍率全量缓存</small>
+            </button>
+          </div>
+          <p class="inline-note" id="offline-path-note">缓存目录读取中…</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>三层离线瓦片缓存</h2>
+            <div class="badge-group">
+              <span class="badge" id="offline-size">—</span>
+              <span class="badge" id="guides-badge" hidden>攻略 —</span>
+              <span class="badge is-ok" id="tiles-badge">读取中…</span>
+            </div>
+          </div>
+
+          <div class="meter" role="progressbar" aria-label="离线地图下载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tiles-progress">
+            <i class="meter-fill" id="tiles-meter"></i>
+          </div>
+
+          <p class="inline-note" id="tiles-note">读取中…</p>
+
+          <ul class="coverage" id="coverage">
+            <li><span>底图 · 地表</span><strong id="layer-surface">—</strong></li>
+            <li><span>底图 · 天空</span><strong id="layer-sky">—</strong></li>
+            <li><span>底图 · 地底</span><strong id="layer-depths">—</strong></li>
+          </ul>
+
+          <div class="button-row">
+            <button class="primary" id="download-tiles" type="button">下载离线地图</button>
+            <button class="secondary btn-warn" id="cancel-tiles" type="button" hidden>暂停下载</button>
+            <a class="secondary" href="/">打开实时地图 ↗</a>
+            <a class="secondary" href="/?panel=guide">查看攻略 ↗</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>地图快捷入口</h2>
+            <span class="badge" id="map-mode-badge">检测中</span>
+          </div>
+          <div class="quick-grid">
+            <a class="quick-card" href="/">
+              <strong id="entry-map-title">实时地图与神殿图</strong>
+              <small id="entry-map-sub">天空、地表、地底三层交互地图与神殿结构</small>
+            </a>
+            <a class="quick-card" href="/?panel=guide">
+              <strong>冒险攻略</strong>
+              <small>神庙、鸟望台、破魔之根与进度标记</small>
+            </a>
+            <a class="quick-card" href="/?panel=route">
+              <strong>路书规划</strong>
+              <small>自定义探索路线与关键点位</small>
+            </a>
+            <a class="quick-card" href="/?panel=search">
+              <strong>地标搜寻</strong>
+              <small>按名称快速检索海拉鲁各地标</small>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 存档编辑 -->
+      <section class="page page-save" id="page-save" hidden>
+        <div class="save-bar" id="save-status-bar">
+          <div class="save-bar-info">
+            <div class="save-bar-top">
+              <span class="badge" id="save-found-badge">读取存档状态…</span>
+              <strong class="save-slot-name" id="save-slot-name">TOTK2 存档槽位</strong>
+              <span class="save-mtime" id="save-mtime"></span>
+            </div>
+            <div class="save-slot-path" id="save-slot-path">正在检索已验证格式的 TOTK2 存档…</div>
+            <p class="save-safety-note">仅支持已验证格式的 NS2 存档；写入前请先退出游戏，保存时自动生成时间戳备份。</p>
+          </div>
+          <div class="save-bar-actions">
+            <button class="secondary btn-compact" id="save-refresh" type="button">刷新状态</button>
+          </div>
+        </div>
+
+        <div class="save-frame-wrap">
+          <iframe
+            id="save-editor-frame"
+            title="王国之泪 NS2 存档编辑器"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- 伴侣能力 -->
+      <section class="page" id="page-capabilities" hidden>
+        <header class="page-heading">
+          <span class="eyebrow">LIVE CAPABILITIES · /API/STATE</span>
+          <h1>伴侣能力</h1>
+          <p>按本机 <code>/api/state</code> 实时能力表动态渲染，未完成游戏主线程实机验证的能力保持禁用。</p>
+        </header>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>NS2 能力状态</h2>
+            <div class="badge-group">
+              <span class="badge is-ok" id="live-coords" hidden></span>
+              <span class="badge" id="cap-summary">检测中…</span>
+            </div>
+          </div>
+
+          <div class="cap-actions" id="cap-actions" hidden></div>
+
+          <ul class="cap-list" id="cap-list">
+            <li class="cap-item" data-cap="position">
+              <span class="cap-dot"></span>
+              <div class="cap-info">
+                <strong>实时地图定位</strong>
+                <small id="cap-position-desc">三层地图自动跟随林克坐标、朝向与图层（进入游戏大地图后实时显示）</small>
+              </div>
+              <span class="cap-tag">检测中</span>
+            </li>
+            <li class="cap-item" data-cap="fpslock">
+              <span class="cap-dot"></span>
+              <div class="cap-info">
+                <strong>宿主锁帧控制</strong>
+                <small>自动 / 不限 / 30 / 40 / 60 FPS 与 MetalFX 补帧互斥</small>
+              </div>
+              <span class="cap-tag">检测中</span>
+            </li>
+            <li class="cap-item" data-cap="cheats">
+              <span class="cap-dot"></span>
+              <div class="cap-info">
+                <strong>NS2 金手指（27 组）</strong>
+                <small>独立偏移校验、实时开关与回执确认（进入游戏后自动点亮）</small>
+              </div>
+              <span class="cap-tag">待进游戏</span>
+            </li>
+            <li class="cap-item" data-cap="console">
+              <span class="cap-dot"></span>
+              <div class="cap-info">
+                <strong>控制台与环境控制</strong>
+                <small>等待游戏主线程实机验证（暂未开放）</small>
+              </div>
+              <span class="cap-tag">暂未开放</span>
+            </li>
+            <li class="cap-item" data-cap="wish">
+              <span class="cap-dot"></span>
+              <div class="cap-info">
+                <strong>许愿系统</strong>
+                <small>等待游戏主线程实机验证（暂未开放）</small>
+              </div>
+              <span class="cap-tag">暂未开放</span>
+            </li>
+          </ul>
+
+          <p class="inline-note" id="footer-msg">正在同步 NS2 伴侣状态…</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/ns2-launcher.js"></script>
+</body>
+</html>

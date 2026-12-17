@@ -1,0 +1,125 @@
+/* 希卡石板皮肤 · 只覆盖外观，不改任何功能。启动页和地图共用。
+   想关掉：把 launcher.html / index.html 里引用 sheikah.css 的那一行删掉即可。 */
+:root{
+  --bg:#050b10;--side:#070f15;--card:#0a161e;--card2:#0e202b;--line:#16313d;--text:#e8f4f6;--muted:#8aa5ae;
+  --gold:#e6cf93;--mint:#5ef2ff;--jade:#46c6d8;--input:#12303c;
+  --ink:#050e14;--surface:#0e202b;--ctl:#16384a;--sand:#b9a165;--panel:#050e14f5;
+  --glow:#5ef2ff;--glow-soft:#5ef2ff26;--glow-line:#5ef2ff55;
+  --chamfer:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+}
+body{
+  background:
+    radial-gradient(1100px 600px at 82% -10%,#0d2a36 0%,transparent 60%),
+    radial-gradient(900px 500px at -10% 110%,#0a1f2b 0%,transparent 55%),
+    var(--bg);
+}
+/* 极淡的电路纹理 */
+.main,.shell{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%235ef2ff' stroke-opacity='.045' stroke-width='1'%3E%3Cpath d='M30 0l30 17v35L30 69 0 52V17zM90 35l30 17v35l-30 17-30-17V52z'/%3E%3Cpath d='M60 52h30M30 69v35'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* —— 侧栏 —— */
+.sidebar{background:linear-gradient(180deg,#08121a,#060d13);border-right:1px solid var(--line);box-shadow:inset -1px 0 0 #5ef2ff0d}
+.brand strong{color:var(--gold);text-shadow:0 0 14px #e6cf9340}
+.brand small,.nav-caption{font-family:ui-monospace,Menlo,monospace;letter-spacing:3px;color:#5f8590}
+.nav{border-radius:3px;position:relative;color:#b9cfd5;transition:background .15s,color .15s}
+.nav:hover{background:#5ef2ff0f;color:#e8f4f6}
+.nav.active{background:linear-gradient(90deg,#5ef2ff1f,#5ef2ff04);box-shadow:none;color:#ffffff}
+.nav.active:before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:2px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+.nav.active svg{color:var(--glow);filter:drop-shadow(0 0 4px var(--glow))}
+.service i.online{background:var(--glow);box-shadow:0 0 9px var(--glow)}
+.status.live i{background:var(--glow);box-shadow:0 0 9px var(--glow)}
+.version{color:#4f727c}
+.topbar{background:linear-gradient(#050b10 70%,#050b1000);font-family:ui-monospace,Menlo,monospace;letter-spacing:1px}
+.status{border-radius:3px;background:#0a1a23;border:1px solid var(--line)}
+
+/* —— 角标：卡片、面板、英雄区 —— */
+.shell .panel,.tool,.summary button,.progress-card,.checklist button{position:relative}
+.shell .panel,.tool,.summary button,.progress-card{
+  background:linear-gradient(180deg,#0c1b25,#09151d);border:1px solid var(--line);border-radius:4px;
+  box-shadow:inset 0 1px 0 #5ef2ff0f,0 8px 24px #0006}
+.shell .panel:not(.subtle):before,.tool:before,.progress-card:before{
+  content:'';position:absolute;left:-1px;top:-1px;width:14px;height:14px;border-left:2px solid var(--glow-line);border-top:2px solid var(--glow-line);pointer-events:none}
+.shell .panel:not(.subtle):after,.tool:after,.progress-card:after{
+  content:'';position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-right:2px solid var(--glow-line);border-bottom:2px solid var(--glow-line);pointer-events:none}
+.tool:hover,.summary button:hover{border-color:#2b6b7a;background:linear-gradient(180deg,#0f2330,#0a1a24);box-shadow:inset 0 0 0 1px #5ef2ff14,0 0 22px #5ef2ff14}
+.tool-icon{border-radius:3px;background:#0f2a35;border:1px solid #1d4b5a;color:var(--glow)}
+.tool-icon svg{filter:drop-shadow(0 0 4px #5ef2ff80)}
+.tool-link{color:var(--jade);font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:1px}
+.shell .panel h2,.section-title h2,.progress-card h3{letter-spacing:1px}
+.section-title{border-bottom:1px solid var(--line);padding-bottom:8px}
+.section-title span{font-family:ui-monospace,Menlo,monospace;letter-spacing:2px;font-size:10px}
+.summary strong{color:var(--glow);text-shadow:0 0 12px #5ef2ff55;font-family:ui-monospace,Menlo,monospace}
+.page-heading h1{letter-spacing:2px}
+.page-heading .eyebrow,.hero-eyebrow{font-family:ui-monospace,Menlo,monospace;color:#5f8590}
+
+.hero{border-radius:4px;border:1px solid #1d4b5a;box-shadow:0 0 0 1px #5ef2ff0d,0 18px 50px #0009}
+.hero:after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.hero:before{content:'';position:absolute;left:12px;top:12px;width:26px;height:26px;border-left:2px solid var(--glow);border-top:2px solid var(--glow);z-index:2;opacity:.8;pointer-events:none}
+.hero-coordinate{font-family:ui-monospace,Menlo,monospace;color:var(--glow);text-shadow:0 0 8px #5ef2ff80}
+.hero h1{text-shadow:0 2px 18px #000c,0 0 30px #5ef2ff1a}
+.eyebrow span{background:var(--glow);box-shadow:0 0 6px var(--glow)}
+.picture-chip{border-radius:2px;border-color:#2b6b7a;color:#bfeff5;font-family:ui-monospace,Menlo,monospace}
+
+/* —— 按钮 —— */
+.primary{
+  background:linear-gradient(180deg,#8ff7ff,#3fd6e8);color:#04222b;border-radius:0;clip-path:var(--chamfer);
+  font-weight:700;letter-spacing:1px;box-shadow:0 0 18px #5ef2ff40}
+.primary:hover:not(:disabled){background:linear-gradient(180deg,#b3fbff,#5ee6f5)}
+#start-game{animation:slate-pulse 2.6s ease-in-out infinite}
+@keyframes slate-pulse{0%,100%{filter:drop-shadow(0 0 4px #5ef2ff55)}50%{filter:drop-shadow(0 0 14px #5ef2ffb0)}}
+.secondary{border-radius:0;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);background:#0f2a35;border:0;box-shadow:inset 0 0 0 1px #1f5160;color:#d7f6fa}
+.secondary:hover:not(:disabled){background:#14394a}
+.text-button{color:var(--jade)}
+.badge{border-radius:2px;background:#0d2630;color:#bff4fa;border:1px solid #1f5160;font-family:ui-monospace,Menlo,monospace}
+.badge.neutral{background:#2a2412;color:#ead9a2;border-color:#5a4c28}
+
+/* —— 表单控件 —— */
+select,input[type=search],input[type=text]{border-radius:3px;background:#0c1f29;border:1px solid #1d4150}
+select:focus,input:focus{border-color:var(--glow);box-shadow:0 0 0 3px #5ef2ff1c}
+.switch span{border-radius:3px;background:#17313c}.switch span:before{border-radius:2px;background:#6f929c}
+.switch input:checked+span{background:#1c6f80}.switch input:checked+span:before{background:var(--glow);box-shadow:0 0 8px var(--glow)}
+.segmented,.mode-switch{border-radius:3px}.segmented button,.mode-switch button{border-radius:2px}
+.segmented button.on,.mode-switch button.on{background:#14505e;color:#eaffff}
+.meter{border-radius:1px;background:#0f2430}.meter i{background:linear-gradient(90deg,#2aa9bd,var(--glow));box-shadow:0 0 10px #5ef2ff80}
+.pbar{border-radius:1px;background:#0f2430}.pbar i{background:linear-gradient(90deg,#2aa9bd,var(--glow));box-shadow:0 0 8px #5ef2ff70}
+kbd{border-radius:2px;background:#0f2a35;border-color:#1f5160;color:var(--gold)}
+.path-box,.copy-row code,.phone-info code{border-radius:2px;background:#071a22;border-color:#16313d}
+.checklist button{border-radius:3px;background:#081820}
+.checklist .ok .mark{background:var(--glow);color:#042027;box-shadow:0 0 8px #5ef2ff90}
+.toast{border-radius:3px;background:#08202bf2;border-color:#2b6b7a;box-shadow:0 0 28px #5ef2ff1f,0 8px 30px #0008}
+.shortcut-grid div{border-radius:3px;background:#081820}
+footer{font-family:ui-monospace,Menlo,monospace}
+
+/* —— 地图页（style.css）—— */
+.badge i{background:#e4c281}.badge.live i{background:var(--glow);box-shadow:0 0 9px var(--glow)}
+header .badge{background:#050e14ee;border:1px solid #1f5160;box-shadow:0 0 20px #5ef2ff14,0 2px 10px #0008}
+.tool-group{background:#050e14ea;border:1px solid #16313d;border-radius:6px;box-shadow:0 6px 18px #0007}
+.tools button:hover{background:#5ef2ff14}
+.tools .selected{color:var(--glow)}.tools .selected svg{filter:drop-shadow(0 0 5px var(--glow))}
+.bottom{background:linear-gradient(180deg,#071820f8,#050e14fc);border-top:1px solid #1f5160;box-shadow:0 -8px 30px #0008}
+.bottom button{position:relative;font-family:ui-monospace,Menlo,monospace;letter-spacing:1px}
+.bottom button.active{color:var(--glow)}
+.bottom button.active:before{content:'';position:absolute;top:0;left:22%;right:22%;height:2px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+.bottom button.active svg{filter:drop-shadow(0 0 5px var(--glow))}
+#panel.panel{background:var(--panel);border:1px solid #1f5160;border-radius:6px;box-shadow:0 0 0 1px #5ef2ff0d,0 14px 40px #000a,inset 0 1px 0 #5ef2ff12;scrollbar-color:#2b6b7a transparent}
+#panel.panel:before,#panel.panel:after{content:none}
+#panel.panel h2{letter-spacing:1px;text-shadow:0 0 14px #e6cf9335}
+#panel.panel .close{border-radius:3px;border-color:#2b6b7a}
+.panel input[type=search],.panel input[type=text],.panel select,.panel input[type=number]{border-radius:3px;background:#0c1f29;border:1px solid #1d4150}
+.panel input:focus,.panel select:focus{border-color:var(--glow)}
+#panel .primary{width:100%}
+.panel .section{border-bottom-color:#16313d}
+.toggle{border-radius:3px;background:#17313c}.toggle:before{border-radius:2px;background:#0b1f29}.toggle.on:before{background:var(--glow);box-shadow:0 0 8px var(--glow)}
+.check{accent-color:var(--glow)}
+.result .dot{background:var(--glow);box-shadow:0 0 6px var(--glow)}
+.segmented{background:#0c1f29}
+.leaflet-popup-content-wrapper{border-radius:4px;background:#07141b;border:1px solid #1f5160;box-shadow:0 0 22px #5ef2ff1c,0 6px 20px #000a}
+.leaflet-popup-tip{background:#07141b;border:1px solid #1f5160}
+#toast{border-radius:3px;background:#08202bf2;border-color:#2b6b7a;box-shadow:0 0 24px #5ef2ff1c}
+.poi-shape{border-radius:4px;background:#08202bdd;border-color:#5ef2ffaa;color:#5ef2ff}
+.poi-shape.gold{border-color:#e6cf9399;color:#f4dca2;background:#2f2813dd}
+.player-shape{filter:drop-shadow(0 0 6px #5ef2ff)}
+.label-map{text-shadow:0 1px 3px #000000,0 0 8px #000000}
+.launcher-home{border-radius:3px}
+
+@media (prefers-reduced-motion:reduce){#start-game{animation:none}}
